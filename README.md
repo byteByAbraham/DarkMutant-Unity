@@ -52,4 +52,4 @@ docs/            GDD, arquitectura, guías y documentación del proyecto
 ## 🔀 Flujo de trabajo (resumen)
 
 `main` (releases) ← `develop` (integración) ← `feature/*`. **Nadie sube directo a `main` ni a `develop`.**
-Detalle completo en [CONTRIBUTING.md](https://www.google.com/search?q=CONTRIBUTING.md).
+Detalle completo en [CONTRIBUTING.md](CONTRIBUTING.md).
