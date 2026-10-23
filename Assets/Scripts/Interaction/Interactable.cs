@@ -10,9 +10,11 @@ namespace DarkMutant
 
         public string ObjectName => objectName;
 
+
         public virtual void Interact()
         {
-            Debug.Log("You interacted with: " + objectName);
+            GameEvents.ShowMessage("You interacted with: " + objectName);
         }
+
     }
 }
