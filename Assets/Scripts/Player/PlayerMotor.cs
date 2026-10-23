@@ -264,5 +264,26 @@ namespace DarkMutant
                 cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
         }
+
+        public void ResetForRespawn()
+        {
+            isHidden = false;
+            crouched = false;
+            running = false;
+            pitch = 0f;
+            verticalVelocity = 0f;
+            currentHeight = standingHeight;
+            currentEyeHeight = standingEyeHeight;
+
+            controller.height = standingHeight;
+            controller.center = new Vector3(0f, standingHeight / 2f, 0f);
+
+            if (cameraRoot != null)
+            {
+                cameraRoot.localPosition = new Vector3(0f, standingEyeHeight, 0f);
+                cameraRoot.localRotation = Quaternion.identity;
+            }
+        }
+
     }
 }

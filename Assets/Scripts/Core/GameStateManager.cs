@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 
@@ -6,13 +7,13 @@ namespace DarkMutant
     public enum GameState
     {
         Playing,
-        Paused
+        Paused,
+        Captured
     }
 
     public class GameStateManager : MonoBehaviour
     {
         public static GameStateManager Instance { get; private set; }
-
         public static event Action<GameState> StateChanged;
 
         public GameState State { get; private set; } = GameState.Playing;
@@ -54,7 +55,7 @@ namespace DarkMutant
             {
                 if (State == GameState.Playing)
                     Pause();
-                else
+                else if (State == GameState.Paused)
                     Resume();
             }
         }
@@ -74,6 +75,18 @@ namespace DarkMutant
         public void Resume()
         {
             if (State != GameState.Paused) return;
+            SetState(GameState.Playing);
+        }
+
+        public void SetCaptured()
+        {
+            if (State == GameState.Captured) return;
+            SetState(GameState.Captured);
+        }
+
+        public void Restart()
+        {
+            if (State != GameState.Captured) return;
             SetState(GameState.Playing);
         }
 
@@ -106,8 +119,7 @@ namespace DarkMutant
             inputActions?.Dispose();
         }
 
-        [RuntimeInitializeOnLoadMethod(
-            RuntimeInitializeLoadType.SubsystemRegistration)]
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             StateChanged = null;
