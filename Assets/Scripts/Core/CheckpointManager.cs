@@ -40,6 +40,7 @@ namespace DarkMutant
         {
             PlayerRig rig = PlayerRig.Instance;
             GameStateManager gameState = GameStateManager.Instance;
+            CreatureAI creature = FindAnyObjectByType<CreatureAI>();
 
             if (rig == null || gameState == null || !hasCheckpoint) return;
             if (gameState.State != GameState.Captured) return;
@@ -54,6 +55,8 @@ namespace DarkMutant
                 rig.Flashlight.ForceOff();
                 rig.Flashlight.EnsureRespawnMinimum();
             }
+
+            if (creature != null) creature.ResetToStart();
 
             gameState.Restart();
         }
