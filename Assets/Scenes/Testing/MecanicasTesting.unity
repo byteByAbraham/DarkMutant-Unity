@@ -12995,6 +12995,9 @@ MonoBehaviour:
   lookSensitivity: 0.1
   maxPitch: 85
   gravity: -20
+  walkStepInterval: 0.5
+  runStepInterval: 0.3
+  crouchStepInterval: 0.75
 --- !u!114 &555342181
 MonoBehaviour:
   m_ObjectHideFlags: 0

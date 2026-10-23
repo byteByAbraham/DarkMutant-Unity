@@ -28,6 +28,14 @@ namespace DarkMutant
         [Header("Physics")]
         [SerializeField] private float gravity = -20f;
 
+        [Header("Footsteps")]
+        [SerializeField, Min(0.1f)]
+        private float walkStepInterval = 0.5f;
+        [SerializeField, Min(0.1f)]
+        private float runStepInterval = 0.3f;
+        [SerializeField, Min(0.1f)]
+        private float crouchStepInterval = 0.75f;
+
         private CharacterController controller;
         private PlayerInputController input;
 
@@ -35,6 +43,7 @@ namespace DarkMutant
         private float verticalVelocity;
         private float currentHeight;
         private float currentEyeHeight;
+        private float footstepTimer;
 
         private bool crouched;
         private bool running;
@@ -82,8 +91,7 @@ namespace DarkMutant
 
             if (cameraRoot != null)
             {
-                cameraRoot.localPosition =
-                    new Vector3(0f, standingEyeHeight, 0f);
+                cameraRoot.localPosition = new Vector3(0f, standingEyeHeight, 0f);
             }
         }
 
@@ -92,6 +100,7 @@ namespace DarkMutant
             if (GameStateManager.Instance != null &&
                 GameStateManager.Instance.State != GameState.Playing)
             {
+                footstepTimer = 0f;
                 return;
             }
 
@@ -101,6 +110,11 @@ namespace DarkMutant
             {
                 HandleCrouch();
                 HandleMovement();
+            }
+            else
+            {
+                footstepTimer = 0f;
+                running = false;
             }
 
             UpdatePosture();
@@ -160,9 +174,7 @@ namespace DarkMutant
         {
             Vector2 move = input.Move;
 
-            Vector3 direction =
-                transform.right * move.x +
-                transform.forward * move.y;
+            Vector3 direction = transform.right * move.x + transform.forward * move.y;
 
             direction = Vector3.ClampMagnitude(direction, 1f);
 
@@ -182,6 +194,30 @@ namespace DarkMutant
             Vector3 velocity = direction * speed + Vector3.up * verticalVelocity;
 
             controller.Move(velocity * Time.deltaTime);
+
+            HandleFootsteps(moving);
+        }
+
+        private void HandleFootsteps(bool moving)
+        {
+            if (!moving || !controller.isGrounded || isHidden)
+            {
+                footstepTimer = 0f;
+                return;
+            }
+
+            float interval = crouched ? crouchStepInterval : running ? runStepInterval : walkStepInterval;
+
+            footstepTimer += Time.deltaTime;
+
+            if (footstepTimer >= interval)
+            {
+                float radius = NoiseEmitter.FootstepRadius(crouched, running, WeatherState.IsRaining);
+
+                NoiseEmitter.Emit(transform.position, radius, NoiseKind.Footstep);
+
+                footstepTimer = 0f;
+            }
         }
 
         private void UpdatePosture()
@@ -193,7 +229,6 @@ namespace DarkMutant
             float t = 1f - Mathf.Exp(-postureLerpSpeed * Time.deltaTime);
 
             currentHeight = Mathf.Lerp(currentHeight, targetHeight, t);
-
             currentEyeHeight = Mathf.Lerp(currentEyeHeight, targetEyeHeight, t);
 
             controller.height = currentHeight;
@@ -219,6 +254,8 @@ namespace DarkMutant
             controller.enabled = wasEnabled;
 
             verticalVelocity = 0f;
+
+            footstepTimer = 0f;
         }
 
         public void EnterHidden(
@@ -238,8 +275,7 @@ namespace DarkMutant
                 hiddenPitchLimit
             );
 
-            transform.rotation = Quaternion.Euler(0f, yaw, 0f
-            );
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
 
             if (cameraRoot != null)
             {
@@ -248,6 +284,8 @@ namespace DarkMutant
 
             verticalVelocity = 0f;
             running = false;
+
+            footstepTimer = 0f;
         }
 
         public void ExitHidden(bool restoreCrouch)
@@ -255,9 +293,7 @@ namespace DarkMutant
             isHidden = false;
             crouched = restoreCrouch;
 
-            pitch = Mathf.Clamp(
-                pitch, -maxPitch, maxPitch
-            );
+            pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
 
             verticalVelocity = 0f;
 
@@ -265,6 +301,8 @@ namespace DarkMutant
             {
                 cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
+
+            footstepTimer = 0f;
         }
 
         public void ResetForRespawn()
@@ -276,6 +314,7 @@ namespace DarkMutant
             verticalVelocity = 0f;
             currentHeight = standingHeight;
             currentEyeHeight = standingEyeHeight;
+            footstepTimer = 0f;
 
             controller.height = standingHeight;
             controller.center = new Vector3(0f, standingHeight / 2f, 0f);
@@ -286,6 +325,5 @@ namespace DarkMutant
                 cameraRoot.localRotation = Quaternion.identity;
             }
         }
-
     }
 }
