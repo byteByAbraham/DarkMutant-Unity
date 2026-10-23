@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 namespace DarkMutant
@@ -8,10 +9,11 @@ namespace DarkMutant
 
         private PlayerInputController input;
         private PlayerMotor motor;
-
+        private PlayerHiding hiding;
 
         public PlayerInputController Input => input ? input : (input = GetComponent<PlayerInputController>());
         public PlayerMotor Motor => motor ? motor : (motor = GetComponent<PlayerMotor>());
+        public PlayerHiding Hiding => hiding ? hiding : (hiding = GetComponent<PlayerHiding>());
         private void Awake()
         {
             Instance = this;
@@ -19,7 +21,8 @@ namespace DarkMutant
 
         private void OnDestroy()
         {
-            if (Instance == this) Instance = null;
+            if (Instance == this)
+                Instance = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

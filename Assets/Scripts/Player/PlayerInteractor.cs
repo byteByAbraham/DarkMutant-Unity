@@ -26,12 +26,14 @@ namespace DarkMutant
             {
                 Camera playerCamera = GetComponentInChildren<Camera>();
 
-                if (playerCamera != null) cameraTransform = playerCamera.transform;
+                if (playerCamera != null)
+                    cameraTransform = playerCamera.transform;
             }
 
             if (interactionPrompt != null)
             {
-                promptText = interactionPrompt.GetComponent<TextMeshProUGUI>();
+                promptText =
+                    interactionPrompt.GetComponent<TextMeshProUGUI>();
 
                 interactionPrompt.SetActive(false);
             }
@@ -45,6 +47,8 @@ namespace DarkMutant
         private void OnDisable()
         {
             inputActions?.Movement.Disable();
+            currentInteractable = null;
+            UpdatePrompt();
         }
 
         private void OnDestroy()
@@ -54,6 +58,24 @@ namespace DarkMutant
 
         private void Update()
         {
+            if (GameStateManager.Instance != null && GameStateManager.Instance.State != GameState.Playing)
+            {
+                currentInteractable = null;
+                UpdatePrompt();
+                return;
+            }
+
+            PlayerRig player = PlayerRig.Instance;
+
+            if (player != null &&
+                player.Hiding != null &&
+                player.Hiding.IsHidden)
+            {
+                currentInteractable = null;
+                UpdatePrompt();
+                return;
+            }
+
             if (GameStateManager.Instance != null &&
                 GameStateManager.Instance.State != GameState.Playing)
             {
@@ -111,7 +133,7 @@ namespace DarkMutant
                 }
                 else if (previousInteractable != null)
                 {
-                    Debug.Log("You aren't watching an interactive object");
+                    Debug.Log("You aren't watching an interactive object.");
                 }
 
                 previousInteractable = currentInteractable;
@@ -120,31 +142,35 @@ namespace DarkMutant
 
         private void UpdatePrompt()
         {
-            if (interactionPrompt == null)
-                return;
+            if (interactionPrompt == null) return;
 
-            bool hasInteractable = currentInteractable != null;
+            bool canShowPrompt = currentInteractable != null && !string.IsNullOrWhiteSpace(currentInteractable.Prompt);
 
-            interactionPrompt.SetActive(hasInteractable);
+            interactionPrompt.SetActive(canShowPrompt);
 
-            if (hasInteractable && promptText != null)
+            if (canShowPrompt && promptText != null)
             {
-                promptText.text = currentInteractable.ObjectName + " - [E] Interactuar";
+                promptText.text = currentInteractable.Prompt + " - [E]";
             }
         }
 
         private void HandleInteraction()
         {
-            if (inputActions == null)
-                return;
+            if (inputActions == null || !inputActions.Movement.Interact.WasPressedThisFrame()) return;
 
-            if (!inputActions.Movement.Interact.WasPressedThisFrame())
-                return;
+            if (currentInteractable == null) return;
 
-            if (currentInteractable == null)
-                return;
+            PlayerRig player = PlayerRig.Instance;
 
-            currentInteractable.Interact();
+            if (player == null) return;
+
+            if (!currentInteractable.CanInteract(player,out string failMessage))
+            {
+                if (!string.IsNullOrWhiteSpace(failMessage)) GameEvents.ShowMessage(failMessage);
+                return;
+            }
+
+            currentInteractable.Interact(player);
         }
     }
 }

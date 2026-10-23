@@ -35,11 +35,18 @@ namespace DarkMutant
         private float verticalVelocity;
         private float currentHeight;
         private float currentEyeHeight;
+
         private bool crouched;
         private bool running;
+        private bool isHidden;
+
+        private float hiddenBaseYaw;
+        private float hiddenYawLimit;
+        private float hiddenPitchLimit;
 
         public bool IsCrouched => crouched;
         public bool IsRunning => running;
+        public bool IsHidden => isHidden;
 
         private void Awake()
         {
@@ -60,9 +67,7 @@ namespace DarkMutant
 
                     if (cam != null)
                     {
-                        cameraRoot = cam.transform.parent != transform
-                            ? cam.transform.parent
-                            : cam.transform;
+                        cameraRoot = cam.transform.parent != transform ? cam.transform.parent : cam.transform;
                     }
                 }
             }
@@ -71,9 +76,7 @@ namespace DarkMutant
             currentEyeHeight = standingEyeHeight;
 
             controller.height = standingHeight;
-            controller.center = new Vector3(
-                0f, standingHeight / 2f, 0f
-            );
+            controller.center = new Vector3(0f, standingHeight / 2f, 0f);
 
             if (cameraRoot != null)
             {
@@ -91,8 +94,13 @@ namespace DarkMutant
             }
 
             HandleLook();
-            HandleCrouch();
-            HandleMovement();
+
+            if (!isHidden)
+            {
+                HandleCrouch();
+                HandleMovement();
+            }
+
             UpdatePosture();
         }
 
@@ -100,18 +108,41 @@ namespace DarkMutant
         {
             Vector2 look = input.Look * lookSensitivity;
 
-            transform.Rotate(0f, look.x, 0f);
+            if (isHidden)
+            {
+                float currentYawOffset = Mathf.DeltaAngle(
+                    hiddenBaseYaw,
+                    transform.eulerAngles.y
+                );
+
+                float targetYawOffset = Mathf.Clamp(
+                    currentYawOffset + look.x,
+                    -hiddenYawLimit,
+                    hiddenYawLimit
+                );
+
+                transform.rotation = Quaternion.Euler(
+                    0f,
+                    hiddenBaseYaw + targetYawOffset,
+                    0f
+                );
+            }
+            else
+            {
+                transform.Rotate(0f, look.x, 0f);
+            }
+
+            float pitchLimit = isHidden ? hiddenPitchLimit : maxPitch;
 
             pitch = Mathf.Clamp(
                 pitch - look.y,
-                -maxPitch,
-                maxPitch
+                -pitchLimit,
+                pitchLimit
             );
 
             if (cameraRoot != null)
             {
-                cameraRoot.localRotation =
-                    Quaternion.Euler(pitch, 0f, 0f);
+                cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
         }
 
@@ -137,9 +168,7 @@ namespace DarkMutant
 
             running = moving && !crouched && input.RunHeld;
 
-            float speed = crouched
-                ? crouchSpeed
-                : running ? runSpeed : walkSpeed;
+            float speed = crouched ? crouchSpeed : running ? runSpeed : walkSpeed;
 
             if (controller.isGrounded && verticalVelocity < 0f)
             {
@@ -148,45 +177,91 @@ namespace DarkMutant
 
             verticalVelocity += gravity * Time.deltaTime;
 
-            Vector3 velocity =
-                direction * speed +
-                Vector3.up * verticalVelocity;
+            Vector3 velocity = direction * speed + Vector3.up * verticalVelocity;
 
             controller.Move(velocity * Time.deltaTime);
         }
 
         private void UpdatePosture()
         {
-            float targetHeight = crouched
-                ? crouchHeight
-                : standingHeight;
+            float targetHeight = crouched ? crouchHeight : standingHeight;
 
-            float targetEyeHeight = crouched
-                ? crouchEyeHeight
-                : standingEyeHeight;
+            float targetEyeHeight = crouched ? crouchEyeHeight : standingEyeHeight;
 
-            float t = 1f - Mathf.Exp(
-                -postureLerpSpeed * Time.deltaTime
-            );
+            float t = 1f - Mathf.Exp(-postureLerpSpeed * Time.deltaTime);
 
-            currentHeight = Mathf.Lerp(
-                currentHeight, targetHeight, t
-            );
+            currentHeight = Mathf.Lerp(currentHeight, targetHeight, t);
 
-            currentEyeHeight = Mathf.Lerp(
-                currentEyeHeight, targetEyeHeight, t
-            );
+            currentEyeHeight = Mathf.Lerp(currentEyeHeight, targetEyeHeight, t);
 
             controller.height = currentHeight;
-            controller.center = new Vector3(
-                0f, currentHeight / 2f, 0f
+            controller.center = new Vector3(0f, currentHeight / 2f, 0f);
+
+            if (cameraRoot != null)
+            {
+                cameraRoot.localPosition = new Vector3(0f, currentEyeHeight, 0f);
+            }
+        }
+
+        public void TeleportTo(Vector3 position, float yaw)
+        {
+            bool wasEnabled = controller.enabled;
+
+            controller.enabled = false;
+
+            transform.SetPositionAndRotation(
+                position,
+                Quaternion.Euler(0f, yaw, 0f)
+            );
+
+            controller.enabled = wasEnabled;
+
+            verticalVelocity = 0f;
+        }
+
+        public void EnterHidden(
+            float yaw,
+            float yawLimit,
+            float pitchLimit)
+        {
+            isHidden = true;
+
+            hiddenBaseYaw = yaw;
+            hiddenYawLimit = Mathf.Max(0f, yawLimit);
+            hiddenPitchLimit = Mathf.Clamp(pitchLimit, 0f, maxPitch);
+
+            pitch = Mathf.Clamp(
+                pitch,
+                -hiddenPitchLimit,
+                hiddenPitchLimit
+            );
+
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f
             );
 
             if (cameraRoot != null)
             {
-                cameraRoot.localPosition = new Vector3(
-                    0f, currentEyeHeight, 0f
-                );
+                cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }
+
+            verticalVelocity = 0f;
+            running = false;
+        }
+
+        public void ExitHidden(bool restoreCrouch)
+        {
+            isHidden = false;
+            crouched = restoreCrouch;
+
+            pitch = Mathf.Clamp(
+                pitch, -maxPitch, maxPitch
+            );
+
+            verticalVelocity = 0f;
+
+            if (cameraRoot != null)
+            {
+                cameraRoot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
         }
     }
