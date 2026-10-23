@@ -805,6 +805,8 @@ GameObject:
   - component: {fileID: 555342180}
   - component: {fileID: 555342179}
   - component: {fileID: 555342184}
+  - component: {fileID: 555342185}
+  - component: {fileID: 555342186}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -931,6 +933,32 @@ MonoBehaviour:
   m_DefaultActionMap: Movement
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &555342185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555342178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d7e99764e4001418d45354f5565baf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.PlayerInteractor
+  maxDistance: 2
+  cameraTransform: {fileID: 0}
+--- !u!114 &555342186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555342178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 222c5bc03b6721a47a634138661092bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.GameStateManager
 --- !u!1 &596020055
 GameObject:
   m_ObjectHideFlags: 0
