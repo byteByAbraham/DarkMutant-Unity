@@ -20,10 +20,13 @@ namespace DarkMutant
 
         public event Action<bool, HidingSpot> HiddenChanged;
 
+        private Flashlight flashlight;
+
         private void Awake()
         {
             motor = GetComponent<PlayerMotor>();
             inputActions = new PlayerInputActions();
+            flashlight = GetComponent<Flashlight>();
         }
 
         private void OnEnable()
@@ -67,12 +70,9 @@ namespace DarkMutant
 
         public bool TryEnter(HidingSpot spot)
         {
-            if (spot == null || IsHidden)
-                return false;
+            if (spot == null || IsHidden) return false;
 
-            if (GameStateManager.Instance != null &&
-                GameStateManager.Instance.State != GameState.Playing)
-                return false;
+            if (GameStateManager.Instance != null && GameStateManager.Instance.State != GameState.Playing) return false;
 
             if (spot.Occupied)
             {
@@ -88,16 +88,11 @@ namespace DarkMutant
 
             wasCrouched = motor.IsCrouched;
 
-            motor.TeleportTo(
-                spot.HidePoint.position,
-                spot.HidePoint.eulerAngles.y
-            );
+            if (flashlight != null) flashlight.ForceOff();
+            
+            motor.TeleportTo(spot.HidePoint.position, spot.HidePoint.eulerAngles.y);
 
-            motor.EnterHidden(
-                spot.HidePoint.eulerAngles.y,
-                spot.YawLimit,
-                spot.PitchLimit
-            );
+            motor.EnterHidden(spot.HidePoint.eulerAngles.y, spot.YawLimit, spot.PitchLimit);
 
             spot.Occupied = true;
             current = spot;
@@ -111,18 +106,14 @@ namespace DarkMutant
 
         public void Exit()
         {
-            if (!IsHidden)
-                return;
+            if (!IsHidden) return;
 
             HidingSpot spot = current;
 
             current = null;
             spot.Occupied = false;
 
-            motor.TeleportTo(
-                spot.ExitPoint.position,
-                spot.ExitPoint.eulerAngles.y
-            );
+            motor.TeleportTo(spot.ExitPoint.position, spot.ExitPoint.eulerAngles.y);
 
             motor.ExitHidden(wasCrouched);
 
