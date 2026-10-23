@@ -1,0 +1,422 @@
+
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace DarkMutant
+{
+    public enum CreatureState
+    {
+        Patrol,
+        Investigate,
+        Chase,
+        Search,
+        Captured
+    }
+
+    [RequireComponent(typeof(NavMeshAgent))]
+    public class CreatureAI : MonoBehaviour
+    {
+        [Header("Patrol")]
+        [SerializeField] private Transform[] patrolPoints;
+        [SerializeField] private float patrolWait = 2f;
+        [SerializeField] private float patrolPointTolerance = 0.5f;
+
+        [Header("Perception")]
+        [SerializeField] private float visionAngle = 70f;
+        [SerializeField] private float dryVisionRange = 10f;
+        [SerializeField] private float rainVisionRange = 7f;
+        [SerializeField] private float standingConfirmTime = 0.8f;
+        [SerializeField] private float crouchedConfirmTime = 1.2f;
+        [SerializeField] private float loseSightTime = 3f;
+        [SerializeField] private LayerMask obstacleMask = ~0;
+
+        [Header("Investigation")]
+        [SerializeField] private float investigateWait = 4f;
+        [SerializeField] private float searchRadius = 3f;
+        [SerializeField] private float searchDuration = 6f;
+
+        [Header("Chase and Capture")]
+        [SerializeField] private float captureDistance = 1.2f;
+        [SerializeField] private float captureTime = 0.6f;
+
+        public CreatureState State { get; private set; } = CreatureState.Patrol;
+
+        private NavMeshAgent agent;
+        private PlayerRig player;
+        private PlayerMotor motor;
+        private PlayerHiding hiding;
+
+        private Vector3 startPosition;
+        private Quaternion startRotation;
+        private Vector3 lastKnownPosition;
+        private Vector3 investigationPosition;
+
+        private int patrolIndex;
+        private float waitTimer;
+        private float sightTimer;
+        private float lostSightTimer;
+        private float stateTimer;
+        private float captureTimer;
+        private float nextSearchMoveTime;
+        private bool hasTarget;
+        private bool subscribedToHiding;
+
+        private void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+            startPosition = transform.position;
+            startRotation = transform.rotation;
+        }
+
+        private void OnEnable()
+        {
+            NoiseEmitter.NoiseEmitted += OnNoise;
+        }
+
+        private void Start()
+        {
+            ResolvePlayer();
+
+            if (agent.isOnNavMesh)
+                EnterPatrol();
+            else
+                Debug.LogWarning("CreatureAI: la criatura no está sobre un NavMesh.", this);
+        }
+
+        private void Update()
+        {
+            GameStateManager gameState = GameStateManager.Instance;
+
+            if (gameState != null && gameState.State != GameState.Playing)
+                return;
+
+            if (!agent.isOnNavMesh)
+                return;
+
+            ResolvePlayer();
+
+            if (player == null || motor == null)
+                return;
+
+            bool hidden = hiding != null && hiding.IsHidden;
+            bool visible = !hidden && CanSeePlayer();
+
+            if (visible)
+            {
+                lastKnownPosition = GetPlayerPosition();
+                hasTarget = true;
+                lostSightTimer = 0f;
+
+                sightTimer += Time.deltaTime;
+                float confirmTime = motor.IsCrouched
+                    ? crouchedConfirmTime
+                    : standingConfirmTime;
+
+                if (sightTimer >= confirmTime && State != CreatureState.Chase)
+                    EnterChase();
+            }
+            else
+            {
+                sightTimer = 0f;
+
+                if (State == CreatureState.Chase)
+                {
+                    lostSightTimer += Time.deltaTime;
+
+                    if (lostSightTimer >= loseSightTime)
+                        EnterSearch();
+                }
+            }
+
+            switch (State)
+            {
+                case CreatureState.Patrol:
+                    UpdatePatrol();
+                    break;
+
+                case CreatureState.Investigate:
+                    UpdateInvestigate();
+                    break;
+
+                case CreatureState.Chase:
+                    UpdateChase(visible);
+                    break;
+
+                case CreatureState.Search:
+                    UpdateSearch();
+                    break;
+
+                case CreatureState.Captured:
+                    agent.isStopped = true;
+                    break;
+            }
+        }
+
+        private void ResolvePlayer()
+        {
+            player = PlayerRig.Instance;
+
+            if (player == null)
+                return;
+
+            motor = player.Motor;
+            hiding = player.Hiding;
+
+            if (hiding != null && !subscribedToHiding)
+            {
+                hiding.HiddenChanged += OnHiddenChanged;
+                subscribedToHiding = true;
+            }
+        }
+
+        private Vector3 GetPlayerPosition()
+        {
+            return motor != null ? motor.transform.position : player.transform.position;
+        }
+
+        private bool CanSeePlayer()
+        {
+            if (player == null || motor == null)
+                return false;
+
+            Vector3 origin = transform.position + Vector3.up * 1.5f;
+            Vector3 target = motor.CameraRoot != null
+                ? motor.CameraRoot.position
+                : GetPlayerPosition() + Vector3.up;
+
+            Vector3 direction = target - origin;
+            float distance = direction.magnitude;
+            float range = WeatherState.IsRaining ? rainVisionRange : dryVisionRange;
+
+            if (distance > range || distance <= 0.01f)
+                return false;
+
+            if (Vector3.Angle(transform.forward, direction) > visionAngle * 0.5f)
+                return false;
+
+            if (Physics.Raycast(origin, direction.normalized, out RaycastHit hit,
+                distance, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.transform != player.transform &&
+                    !hit.transform.IsChildOf(player.transform))
+                    return false;
+            }
+
+            Flashlight flashlight = player.Flashlight;
+
+            if (flashlight != null && flashlight.IsOn)
+            {
+                Transform beam = flashlight.BeamTransform;
+
+                if (beam != null &&
+                    Vector3.Distance(transform.position, beam.position) <= Flashlight.DetectionRange)
+                {
+                    Vector3 toCreature = transform.position - beam.position;
+
+                    if (Vector3.Angle(beam.forward, toCreature) < flashlight.BeamAngle * 0.5f)
+                        return true;
+                }
+            }
+
+            return true;
+        }
+
+        private void UpdatePatrol()
+        {
+            if (patrolPoints == null || patrolPoints.Length == 0)
+                return;
+
+            if (agent.pathPending)
+                return;
+
+            if (agent.remainingDistance <= patrolPointTolerance)
+            {
+                waitTimer += Time.deltaTime;
+
+                if (waitTimer >= patrolWait)
+                {
+                    waitTimer = 0f;
+                    patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
+                    MoveTo(patrolPoints[patrolIndex].position);
+                }
+            }
+        }
+
+        private void UpdateInvestigate()
+        {
+            if (!agent.pathPending && agent.remainingDistance <= patrolPointTolerance)
+            {
+                stateTimer += Time.deltaTime;
+
+                if (stateTimer >= investigateWait)
+                    EnterSearch();
+            }
+        }
+
+        private void UpdateChase(bool visible)
+        {
+            if (visible)
+                MoveTo(GetPlayerPosition());
+
+            if (hiding != null && hiding.IsHidden)
+            {
+                EnterSearch();
+                return;
+            }
+
+            if (visible && Vector3.Distance(transform.position, GetPlayerPosition()) <= captureDistance)
+            {
+                captureTimer += Time.deltaTime;
+
+                if (captureTimer >= captureTime)
+                    CapturePlayer();
+            }
+            else
+            {
+                captureTimer = 0f;
+            }
+        }
+
+        private void UpdateSearch()
+        {
+            stateTimer += Time.deltaTime;
+
+            if (Time.time >= nextSearchMoveTime && !agent.pathPending &&
+                agent.remainingDistance <= patrolPointTolerance)
+            {
+                Vector3 randomPoint = lastKnownPosition + Random.insideUnitSphere * searchRadius;
+                randomPoint.y = lastKnownPosition.y;
+
+                if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, searchRadius, NavMesh.AllAreas))
+                    MoveTo(hit.position);
+
+                nextSearchMoveTime = Time.time + 1.5f;
+            }
+
+            if (stateTimer >= searchDuration)
+                EnterPatrol();
+        }
+
+        private void OnNoise(Vector3 position, float radius, NoiseKind kind)
+        {
+            if (State == CreatureState.Captured || !agent.isOnNavMesh)
+                return;
+
+            if (ProtectedZone.IsProtected(position) || ProtectedZone.IsProtected(transform.position))
+                return;
+
+            if (Vector3.Distance(transform.position, position) > radius)
+                return;
+
+            if (State == CreatureState.Chase)
+                return;
+
+            investigationPosition = position;
+            lastKnownPosition = position;
+            stateTimer = 0f;
+            State = CreatureState.Investigate;
+            agent.isStopped = false;
+            MoveTo(investigationPosition);
+        }
+
+        private void OnHiddenChanged(bool isHidden, HidingSpot spot)
+        {
+            if (isHidden && State == CreatureState.Chase)
+                EnterSearch();
+        }
+
+        private void EnterPatrol()
+        {
+            State = CreatureState.Patrol;
+            stateTimer = 0f;
+            captureTimer = 0f;
+            agent.isStopped = false;
+
+            if (patrolPoints != null && patrolPoints.Length > 0)
+            {
+                patrolIndex %= patrolPoints.Length;
+
+                if (patrolPoints[patrolIndex] != null)
+                    MoveTo(patrolPoints[patrolIndex].position);
+            }
+        }
+
+        private void EnterChase()
+        {
+            State = CreatureState.Chase;
+            captureTimer = 0f;
+            lostSightTimer = 0f;
+            agent.isStopped = false;
+            MoveTo(lastKnownPosition);
+        }
+
+        private void EnterSearch()
+        {
+            State = CreatureState.Search;
+            stateTimer = 0f;
+            captureTimer = 0f;
+            agent.isStopped = false;
+            MoveTo(lastKnownPosition);
+        }
+
+        private void MoveTo(Vector3 position)
+        {
+            if (agent.isOnNavMesh)
+                agent.SetDestination(position);
+        }
+
+        private void CapturePlayer()
+        {
+            if (State == CreatureState.Captured)
+                return;
+
+            State = CreatureState.Captured;
+            agent.isStopped = true;
+
+            if (GameStateManager.Instance != null)
+                GameStateManager.Instance.SetCaptured();
+        }
+
+        public void Configure(Transform[] points)
+        {
+            patrolPoints = points;
+        }
+
+        public void ResetToStart()
+        {
+            sightTimer = 0f;
+            lostSightTimer = 0f;
+            captureTimer = 0f;
+            stateTimer = 0f;
+            waitTimer = 0f;
+            hasTarget = false;
+
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = false;
+                agent.Warp(startPosition);
+                transform.rotation = startRotation;
+                EnterPatrol();
+            }
+        }
+
+        private void OnDisable()
+        {
+            NoiseEmitter.NoiseEmitted -= OnNoise;
+
+            if (hiding != null && subscribedToHiding)
+                hiding.HiddenChanged -= OnHiddenChanged;
+
+            subscribedToHiding = false;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, WeatherState.IsRaining ? rainVisionRange : dryVisionRange);
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, captureDistance);
+        }
+    }
+}
