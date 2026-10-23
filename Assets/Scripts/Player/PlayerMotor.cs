@@ -40,6 +40,8 @@ namespace DarkMutant
         private bool running;
         private bool isHidden;
 
+        public Transform CameraRoot => cameraRoot;
+
         private float hiddenBaseYaw;
         private float hiddenYawLimit;
         private float hiddenPitchLimit;
