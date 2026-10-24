@@ -12998,6 +12998,7 @@ MonoBehaviour:
   walkStepInterval: 0.5
   runStepInterval: 0.3
   crouchStepInterval: 0.75
+  showNoiseDebug: 1
 --- !u!114 &555342181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20382,6 +20383,11 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  showVisionDebug: 1
+  showDestinationDebug: 1
+  showStateDebug: 1
+  showNoiseDebug: 1
+  noiseDebugDuration: 5
   investigateWait: 4
   searchRadius: 3
   searchDuration: 6

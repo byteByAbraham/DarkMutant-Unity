@@ -34,8 +34,17 @@ namespace DarkMutant
         [SerializeField] private bool showVisionDebug = true;
         [SerializeField] private bool showDestinationDebug = true;
         [SerializeField] private bool showStateDebug = true;
-
         private bool debugCanSeePlayer;
+
+        [Header("Noise Debug")]
+        [SerializeField] private bool showNoiseDebug = true;
+        [SerializeField, Min(1f)] private float noiseDebugDuration = 5f;
+
+        private Vector3 lastNoiseDebugPosition;
+        private float lastNoiseDebugRadius;
+        private NoiseKind lastNoiseDebugKind;
+        private float lastNoiseDebugTime;
+        private bool hasNoiseDebug;
 
         [Header("Investigation")]
         [SerializeField] private float investigateWait = 4f;
@@ -319,6 +328,13 @@ namespace DarkMutant
             if (State == CreatureState.Chase)
                 return;
 
+            // Guardar informacion para debug visual
+            lastNoiseDebugPosition = position;
+            lastNoiseDebugRadius = radius;
+            lastNoiseDebugKind = kind;
+            lastNoiseDebugTime = Time.time;
+            hasNoiseDebug = true;
+
             investigationPosition = position;
             lastKnownPosition = position;
             stateTimer = 0f;
@@ -490,6 +506,34 @@ namespace DarkMutant
                     Gizmos.DrawSphere(navAgent.destination, 0.15f);
                 }
             }
+
+            if (showNoiseDebug &&
+                Application.isPlaying &&
+                hasNoiseDebug &&
+                Time.time - lastNoiseDebugTime <= noiseDebugDuration)
+            {
+                // Esfera que representa el alcance del ultimo ruido
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(
+                    lastNoiseDebugPosition,
+                    lastNoiseDebugRadius
+                );
+
+                // Punto donde se origino el ruido
+                Gizmos.color = Color.white;
+                Gizmos.DrawSphere(
+                    lastNoiseDebugPosition,
+                    0.15f
+                );
+
+                // Linea entre la criatura y el origen del ruido
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawLine(
+                    transform.position,
+                    lastNoiseDebugPosition
+                );
+            }
+
         }
 
         private void OnGUI()
@@ -510,6 +554,11 @@ namespace DarkMutant
             float screenY = Screen.height - screenPosition.y;
 
             string stateText = State.ToString();
+
+            if (hasNoiseDebug && Time.time - lastNoiseDebugTime <= noiseDebugDuration)
+            {
+                stateText += "\nRuido: " + lastNoiseDebugKind;
+            }
 
             if (debugCanSeePlayer) stateText += "\nVIENDO JUGADOR";
 
