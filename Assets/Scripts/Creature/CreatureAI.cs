@@ -30,6 +30,12 @@ namespace DarkMutant
         [SerializeField] private float loseSightTime = 3f;
         [SerializeField] private LayerMask obstacleMask = ~0;
 
+        [Header("Visual Debug")]
+        [SerializeField] private bool showVisionDebug = true;
+        [SerializeField] private bool showDestinationDebug = true;
+
+        private bool debugCanSeePlayer;
+
         [Header("Investigation")]
         [SerializeField] private float investigateWait = 4f;
         [SerializeField] private float searchRadius = 3f;
@@ -100,6 +106,7 @@ namespace DarkMutant
 
             bool hidden = hiding != null && hiding.IsHidden;
             bool visible = !hidden && CanSeePlayer();
+            debugCanSeePlayer = visible;
 
             if (visible)
             {
@@ -404,19 +411,85 @@ namespace DarkMutant
         {
             NoiseEmitter.NoiseEmitted -= OnNoise;
 
-            if (hiding != null && subscribedToHiding)
-                hiding.HiddenChanged -= OnHiddenChanged;
+            if (hiding != null && subscribedToHiding) hiding.HiddenChanged -= OnHiddenChanged;
 
             subscribedToHiding = false;
         }
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, WeatherState.IsRaining ? rainVisionRange : dryVisionRange);
+            float range = WeatherState.IsRaining ? rainVisionRange : dryVisionRange;
 
+            Vector3 origin = transform.position + Vector3.up * 1.5f;
+
+            if (showVisionDebug)
+            {
+                // Alcanec maximo de la vision
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(origin, range);
+
+                // Limites del cono de vision
+                Vector3 leftDirection = Quaternion.Euler(0f, -visionAngle * 0.5f, 0f) * transform.forward;
+
+                Vector3 rightDirection = Quaternion.Euler(0f, visionAngle * 0.5f, 0f) * transform.forward;
+
+                Gizmos.color = Color.cyan;
+
+                Gizmos.DrawLine(origin, origin + leftDirection * range);
+
+                Gizmos.DrawLine(origin, origin + rightDirection * range);
+
+                // Rayos interiores 
+                for (int i = 1; i < 8; i++)
+                {
+                    float angle = Mathf.Lerp(
+                        -visionAngle * 0.5f,
+                        visionAngle * 0.5f,
+                        i / 8f
+                    );
+
+                    Vector3 direction = Quaternion.Euler(0f, angle, 0f) * transform.forward;
+
+                    Gizmos.DrawLine(origin, origin + direction * range);
+                }
+
+                // Linea hacia el jugador
+                if (Application.isPlaying && PlayerRig.Instance != null)
+                {
+                    PlayerMotor motor = PlayerRig.Instance.Motor;
+
+                    if (motor != null)
+                    {
+                        Vector3 target = motor.CameraRoot != null ? motor.CameraRoot.position : motor.transform.position + Vector3.up;
+
+                        Gizmos.color = debugCanSeePlayer ? Color.green : Color.red;
+
+                        Gizmos.DrawLine(origin, target);
+                    }
+                }
+            }
+
+            // Distancia de captura
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, captureDistance);
+
+            // Destino actual del NavMeshAgent
+            if (showDestinationDebug &&
+                Application.isPlaying)
+            {
+                NavMeshAgent navAgent = GetComponent<NavMeshAgent>();
+
+                if (navAgent != null &&
+                    navAgent.isOnNavMesh &&
+                    navAgent.hasPath)
+                {
+                    Gizmos.color = Color.magenta;
+                    Gizmos.DrawLine(transform.position, navAgent.destination);
+
+                    Gizmos.DrawSphere(navAgent.destination, 0.15f);
+                }
+            }
         }
+
     }
 }
