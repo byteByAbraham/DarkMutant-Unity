@@ -33,6 +33,7 @@ namespace DarkMutant
         [Header("Visual Debug")]
         [SerializeField] private bool showVisionDebug = true;
         [SerializeField] private bool showDestinationDebug = true;
+        [SerializeField] private bool showStateDebug = true;
 
         private bool debugCanSeePlayer;
 
@@ -491,5 +492,70 @@ namespace DarkMutant
             }
         }
 
+        private void OnGUI()
+        {
+            if (!showStateDebug || !Application.isPlaying)
+                return;
+
+            Camera cam = Camera.main;
+
+            if (cam == null) return;
+
+            Vector3 worldPosition = transform.position + Vector3.up * 2.2f;
+
+            Vector3 screenPosition = cam.WorldToScreenPoint(worldPosition);
+
+            if (screenPosition.z <= 0f) return;
+
+            float screenY = Screen.height - screenPosition.y;
+
+            string stateText = State.ToString();
+
+            if (debugCanSeePlayer) stateText += "\nVIENDO JUGADOR";
+
+            Color previousColor = GUI.color;
+
+            switch (State)
+            {
+                case CreatureState.Patrol:
+                    GUI.color = Color.cyan;
+                    break;
+
+                case CreatureState.Investigate:
+                    GUI.color = Color.yellow;
+                    break;
+
+                case CreatureState.Chase:
+                    GUI.color = Color.red;
+                    break;
+
+                case CreatureState.Search:
+                    GUI.color = new Color(1f, 0.5f, 0f);
+                    break;
+
+                case CreatureState.Captured:
+                    GUI.color = Color.gray;
+                    break;
+            }
+
+            GUIStyle style = new GUIStyle(GUI.skin.box);
+            style.alignment = TextAnchor.MiddleCenter;
+            style.fontSize = 14;
+            style.fontStyle = FontStyle.Bold;
+            style.normal.textColor = GUI.color;
+
+            GUI.Box(
+                new Rect(
+                    screenPosition.x - 65f,
+                    screenY - 20f,
+                    160f,
+                    52f
+                ),
+                stateText,
+                style
+            );
+
+            GUI.color = previousColor;
+        }
     }
 }
