@@ -36,6 +36,11 @@ namespace DarkMutant
         [SerializeField, Min(0.1f)]
         private float crouchStepInterval = 0.75f;
 
+        [Header("Noise Debug")]
+        [SerializeField] private bool showNoiseDebug = true;
+
+        private float lastNoiseRadius;
+
         private CharacterController controller;
         private PlayerInputController input;
 
@@ -203,6 +208,7 @@ namespace DarkMutant
             if (!moving || !controller.isGrounded || isHidden)
             {
                 footstepTimer = 0f;
+                lastNoiseRadius = 0f;
                 return;
             }
 
@@ -213,6 +219,7 @@ namespace DarkMutant
             if (footstepTimer >= interval)
             {
                 float radius = NoiseEmitter.FootstepRadius(crouched, running, WeatherState.IsRaining);
+                lastNoiseRadius = radius;
 
                 NoiseEmitter.Emit(transform.position, radius, NoiseKind.Footstep);
 
@@ -325,5 +332,22 @@ namespace DarkMutant
                 cameraRoot.localRotation = Quaternion.identity;
             }
         }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (!showNoiseDebug || !Application.isPlaying)
+                return;
+
+            if (lastNoiseRadius <= 0f)
+                return;
+
+            Gizmos.color = new Color(1f, 0.55f, 0f, 1f);
+
+            Gizmos.DrawWireSphere(
+                transform.position,
+                lastNoiseRadius
+            );
+        }
+
     }
 }
