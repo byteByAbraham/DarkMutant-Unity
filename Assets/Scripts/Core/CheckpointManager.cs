@@ -10,6 +10,7 @@ namespace DarkMutant
         private Vector3 checkpointPosition;
         private float checkpointYaw;
         private bool hasCheckpoint;
+        private GameProgress.Snapshot checkpointProgress;
 
         private void Awake()
         {
@@ -33,6 +34,7 @@ namespace DarkMutant
         {
             checkpointPosition = position;
             checkpointYaw = yaw;
+            checkpointProgress = GameProgress.TakeSnapshot();
             hasCheckpoint = true;
         }
 
@@ -46,6 +48,8 @@ namespace DarkMutant
             if (gameState.State != GameState.Captured) return;
 
             if (rig.Hiding != null && rig.Hiding.IsHidden) rig.Hiding.Exit();
+            
+            GameProgress.Restore(checkpointProgress);
 
             rig.Motor.ResetForRespawn();
             rig.Motor.TeleportTo(checkpointPosition, checkpointYaw);
