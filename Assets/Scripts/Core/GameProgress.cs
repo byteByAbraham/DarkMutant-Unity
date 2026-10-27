@@ -1,0 +1,176 @@
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+
+namespace DarkMutant
+{
+    [Serializable]
+    public struct ArchiveEntry
+    {
+        public string Id;
+        public string Title;
+        public string Body;
+
+        public ArchiveEntry(string id, string title, string body)
+        {
+            Id = id;
+            Title = title;
+            Body = body;
+        }
+    }
+
+    public static class GameProgress
+    {
+        public sealed class Snapshot
+        {
+            public readonly HashSet<string> Flags;
+
+            public Snapshot(HashSet<string> flags)
+            {
+                Flags = flags;
+            }
+        }
+
+        public const string RainFlag = "weather.rain";
+
+        private static readonly HashSet<string> flags = new HashSet<string>();
+        private static readonly List<ArchiveEntry> notes = new List<ArchiveEntry>();
+        private static readonly List<ArchiveEntry> keys = new List<ArchiveEntry>();
+
+        public static event Action Changed;
+        public static event Action Restored;
+        public static event Action<ArchiveEntry> NoteAdded;
+        public static event Action<ArchiveEntry> KeyAdded;
+
+        public static IReadOnlyList<ArchiveEntry> Notes => notes;
+        public static IReadOnlyList<ArchiveEntry> Keys => keys;
+
+        public static bool HasFlag(string id)
+        {
+            return !string.IsNullOrEmpty(id) && flags.Contains(id);
+        }
+
+        public static bool SetFlag(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !flags.Add(id)) return false;
+
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static bool ClearFlag(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !flags.Remove(id)) return false;
+
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static string PickupFlag(string id) => "pickup:" + id;
+        public static string DoorUnlockedFlag(string id) => "door.unlocked:" + id;
+        public static string DoorOpenFlag(string id) => "door.open:" + id;
+
+        public static bool HasNote(string id)
+        {
+            for (int i = 0; i < notes.Count; i++)
+            {
+                if (notes[i].Id == id) return true;
+            }
+
+            return false;
+        }
+
+        public static bool AddNote(ArchiveEntry entry)
+        {
+            if (string.IsNullOrEmpty(entry.Id) || HasNote(entry.Id)) return false;
+
+            notes.Add(entry);
+            NoteAdded?.Invoke(entry);
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static bool HasKey(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+
+            for (int i = 0; i < keys.Count; i++)
+            {
+                if (keys[i].Id == id) return true;
+            }
+
+            return false;
+        }
+
+        public static bool AddKey(ArchiveEntry entry)
+        {
+            if (string.IsNullOrEmpty(entry.Id) || HasKey(entry.Id)) return false;
+
+            keys.Add(entry);
+            KeyAdded?.Invoke(entry);
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static Snapshot TakeSnapshot()
+        {
+            return new Snapshot(new HashSet<string>(flags));
+        }
+
+        public static void Restore(Snapshot snapshot)
+        {
+            if (snapshot == null) return;
+
+            flags.Clear();
+
+            foreach (string flag in snapshot.Flags)
+            {
+                flags.Add(flag);
+            }
+
+            Changed?.Invoke();
+            Restored?.Invoke();
+        }
+
+        public static void ResetAll()
+        {
+            flags.Clear();
+            notes.Clear();
+            keys.Clear();
+
+            Changed?.Invoke();
+            Restored?.Invoke();
+        }
+
+        public static string ResolveId(Component owner, string explicitId, string prefix)
+        {
+            if (!string.IsNullOrWhiteSpace(explicitId)) return explicitId.Trim();
+            if (owner == null) return prefix + ":unknown";
+
+            StringBuilder path = new StringBuilder();
+            Transform current = owner.transform;
+
+            while (current != null)
+            {
+                path.Insert(0, "/" + current.name + "#" + current.GetSiblingIndex());
+                current = current.parent;
+            }
+
+            return prefix + ":" + owner.gameObject.scene.name + path;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            flags.Clear();
+            notes.Clear();
+            keys.Clear();
+            Changed = null;
+            Restored = null;
+            NoteAdded = null;
+            KeyAdded = null;
+        }
+    }
+}
