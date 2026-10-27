@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace DarkMutant
@@ -28,7 +27,7 @@ namespace DarkMutant
 
             Transform point = respawnPoint != null ? respawnPoint : transform;
 
-            manager.SetCheckpoint(point.position, point.eulerAngles.y);
+            manager.SetCheckpoint(point);
             activated = true;
 
             GameEvents.ShowMessage("Punto de control guardado.");

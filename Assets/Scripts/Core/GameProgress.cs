@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -26,10 +25,14 @@ namespace DarkMutant
         public sealed class Snapshot
         {
             public readonly HashSet<string> Flags;
+            public readonly List<ArchiveEntry> Notes;
+            public readonly List<ArchiveEntry> Keys;
 
-            public Snapshot(HashSet<string> flags)
+            public Snapshot(HashSet<string> flags, List<ArchiveEntry> notes, List<ArchiveEntry> keys)
             {
                 Flags = flags;
+                Notes = notes;
+                Keys = keys;
             }
         }
 
@@ -55,7 +58,6 @@ namespace DarkMutant
         public static bool SetFlag(string id)
         {
             if (string.IsNullOrEmpty(id) || !flags.Add(id)) return false;
-
             Changed?.Invoke();
             return true;
         }
@@ -63,7 +65,6 @@ namespace DarkMutant
         public static bool ClearFlag(string id)
         {
             if (string.IsNullOrEmpty(id) || !flags.Remove(id)) return false;
-
             Changed?.Invoke();
             return true;
         }
@@ -75,9 +76,7 @@ namespace DarkMutant
         public static bool HasNote(string id)
         {
             for (int i = 0; i < notes.Count; i++)
-            {
                 if (notes[i].Id == id) return true;
-            }
 
             return false;
         }
@@ -97,9 +96,7 @@ namespace DarkMutant
             if (string.IsNullOrEmpty(id)) return false;
 
             for (int i = 0; i < keys.Count; i++)
-            {
                 if (keys[i].Id == id) return true;
-            }
 
             return false;
         }
@@ -116,7 +113,11 @@ namespace DarkMutant
 
         public static Snapshot TakeSnapshot()
         {
-            return new Snapshot(new HashSet<string>(flags));
+            return new Snapshot(
+                new HashSet<string>(flags),
+                new List<ArchiveEntry>(notes),
+                new List<ArchiveEntry>(keys)
+            );
         }
 
         public static void Restore(Snapshot snapshot)
@@ -124,11 +125,13 @@ namespace DarkMutant
             if (snapshot == null) return;
 
             flags.Clear();
+            flags.UnionWith(snapshot.Flags);
 
-            foreach (string flag in snapshot.Flags)
-            {
-                flags.Add(flag);
-            }
+            notes.Clear();
+            notes.AddRange(snapshot.Notes);
+
+            keys.Clear();
+            keys.AddRange(snapshot.Keys);
 
             Changed?.Invoke();
             Restored?.Invoke();

@@ -8,6 +8,7 @@ namespace DarkMutant
     {
         Playing,
         Paused,
+        Reading,
         Captured
     }
 
@@ -49,21 +50,15 @@ namespace DarkMutant
 
         private void Update()
         {
-            if (inputActions == null) return;
+            if (inputActions == null || !inputActions.Session.Pause.WasPressedThisFrame()) return;
 
-            if (inputActions.Session.Pause.WasPressedThisFrame())
-            {
-                if (State == GameState.Playing)
-                    Pause();
-                else if (State == GameState.Paused)
-                    Resume();
-            }
+            if (State == GameState.Playing) Pause();
+            else if (State == GameState.Paused || State == GameState.Reading) Resume();
         }
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (!hasFocus && State == GameState.Playing)
-                Pause();
+            if (!hasFocus && State == GameState.Playing) Pause();
         }
 
         public void Pause()
@@ -74,7 +69,20 @@ namespace DarkMutant
 
         public void Resume()
         {
-            if (State != GameState.Paused) return;
+            if (State != GameState.Paused && State != GameState.Reading) return;
+            SetState(GameState.Playing);
+        }
+
+        public bool OpenReading()
+        {
+            if (State != GameState.Playing) return false;
+            SetState(GameState.Reading);
+            return true;
+        }
+
+        public void CloseReading()
+        {
+            if (State != GameState.Reading) return;
             SetState(GameState.Playing);
         }
 
@@ -92,6 +100,8 @@ namespace DarkMutant
 
         private void SetState(GameState newState)
         {
+            if (State == newState) return;
+
             State = newState;
             ApplyState();
             StateChanged?.Invoke(State);
@@ -102,9 +112,7 @@ namespace DarkMutant
             bool playing = State == GameState.Playing;
 
             Time.timeScale = playing ? 1f : 0f;
-            Cursor.lockState = playing
-                ? CursorLockMode.Locked
-                : CursorLockMode.None;
+            Cursor.lockState = playing ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !playing;
         }
 

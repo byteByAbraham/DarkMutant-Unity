@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace DarkMutant
@@ -27,13 +26,15 @@ namespace DarkMutant
         {
             PlayerRig rig = PlayerRig.Instance;
             if (rig != null && !hasCheckpoint)
-                SetCheckpoint(rig.transform.position, rig.transform.eulerAngles.y);
+                SetCheckpoint(rig.transform);
         }
 
-        public void SetCheckpoint(Vector3 position, float yaw)
+        public void SetCheckpoint(Transform point)
         {
-            checkpointPosition = position;
-            checkpointYaw = yaw;
+            if (point == null) return;
+
+            checkpointPosition = point.position;
+            checkpointYaw = point.eulerAngles.y;
             checkpointProgress = GameProgress.TakeSnapshot();
             hasCheckpoint = true;
         }
@@ -48,7 +49,7 @@ namespace DarkMutant
             if (gameState.State != GameState.Captured) return;
 
             if (rig.Hiding != null && rig.Hiding.IsHidden) rig.Hiding.Exit();
-            
+
             GameProgress.Restore(checkpointProgress);
 
             rig.Motor.ResetForRespawn();
