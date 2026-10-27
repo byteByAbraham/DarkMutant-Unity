@@ -192,22 +192,74 @@ namespace DarkMutant
             return motor != null ? motor.transform.position : player.transform.position;
         }
 
+
         private bool CanSeePlayer()
         {
             if (player == null || motor == null)
                 return false;
 
+            Vector3 playerPosition = GetPlayerPosition();
             Vector3 origin = transform.position + Vector3.up * 1.5f;
-            Vector3 target = motor.CameraRoot != null ? motor.CameraRoot.position : GetPlayerPosition() + Vector3.up;
+            Vector3 target = motor.CameraRoot != null
+                ? motor.CameraRoot.position
+                : playerPosition + Vector3.up;
 
             Vector3 direction = target - origin;
             float distance = direction.magnitude;
-            float range = WeatherState.IsRaining ? rainVisionRange : dryVisionRange;
-            float playerDistance = Vector3.Distance(transform.position, GetPlayerPosition());
+            float playerDistance = Vector3.Distance(transform.position, playerPosition);
 
-            if (distance > range || distance <= 0.01f) return false;
+            bool rainingBetween = WeatherState.IsRainingBetween(transform.position, playerPosition);
+            float range = rainingBetween ? rainVisionRange : dryVisionRange;
 
-            if (playerDistance > closeDetectionDistance && Vector3.Angle(transform.forward, direction) > visionAngle * 0.5f) return false;
+            if (distance > 0.01f && distance <= range)
+            {
+                bool closeEnough = playerDistance <= closeDetectionDistance;
+                bool insideVisionAngle = Vector3.Angle(transform.forward, direction) <= visionAngle * 0.5f;
+
+                if ((closeEnough || insideVisionAngle) &&
+                    HasClearLine(origin, target, player.transform, transform))
+                    return true;
+            }
+
+            return CanDetectByFlashlight();
+        }
+
+        private bool CanDetectByFlashlight()
+        {
+            Flashlight flashlight = player.Flashlight;
+
+            if (flashlight == null || !flashlight.IsOn)
+                return false;
+
+            Transform beam = flashlight.BeamTransform;
+
+            if (beam == null)
+                return false;
+
+            Vector3 target = transform.position + Vector3.up;
+            Vector3 direction = target - beam.position;
+            float distance = direction.magnitude;
+
+            if (distance > Flashlight.DetectionRange || distance <= 0.01f)
+                return false;
+
+            if (Vector3.Angle(beam.forward, direction) > flashlight.BeamAngle * 0.5f)
+                return false;
+
+            return HasClearLine(beam.position, target, transform, player.transform);
+        }
+
+        private bool HasClearLine(
+            Vector3 origin,
+            Vector3 target,
+            Transform targetRoot,
+            Transform ignoredRoot)
+        {
+            Vector3 direction = target - origin;
+            float distance = direction.magnitude;
+
+            if (distance <= 0.01f)
+                return true;
 
             RaycastHit[] hits = Physics.RaycastAll(
                 origin,
@@ -224,7 +276,8 @@ namespace DarkMutant
             {
                 Transform hitTransform = hit.transform;
 
-                if (hitTransform == transform || hitTransform.IsChildOf(transform)) continue;
+                if (hitTransform == ignoredRoot || hitTransform.IsChildOf(ignoredRoot))
+                    continue;
 
                 if (!foundHit || hit.distance < closestHit.distance)
                 {
@@ -233,30 +286,12 @@ namespace DarkMutant
                 }
             }
 
-            if (foundHit &&
-                closestHit.transform != player.transform &&
-                !closestHit.transform.IsChildOf(player.transform))
-                return false;
+            if (!foundHit)
+                return true;
 
-            Flashlight flashlight = player.Flashlight;
-
-            if (flashlight != null && flashlight.IsOn)
-            {
-                Transform beam = flashlight.BeamTransform;
-
-                if (beam != null &&
-                    Vector3.Distance(transform.position, beam.position) <= Flashlight.DetectionRange)
-                {
-                    Vector3 toCreature = transform.position - beam.position;
-
-                    if (Vector3.Angle(beam.forward, toCreature) < flashlight.BeamAngle * 0.5f)
-                        return true;
-                }
-            }
-
-            return true;
+            return closestHit.transform == targetRoot ||
+                   closestHit.transform.IsChildOf(targetRoot);
         }
-
 
         private void UpdatePatrol()
         {
