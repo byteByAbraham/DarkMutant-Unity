@@ -31,14 +31,29 @@ namespace DarkMutant
         }
     }
 
+
+
     public static class WeatherState
     {
         public static bool IsRaining;
+        public static float RainIntensity;
+
+        public static bool IsRainingAt(Vector3 point)
+        {
+            return IsRaining;
+        }
+
+        public static bool IsRainingBetween(Vector3 a, Vector3 b)
+        {
+            return IsRaining;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             IsRaining = false;
+            RainIntensity = 0f;
         }
     }
+
 }

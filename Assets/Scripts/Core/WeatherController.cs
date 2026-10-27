@@ -1,0 +1,152 @@
+
+using UnityEngine;
+
+namespace DarkMutant
+{
+    public class WeatherController : MonoBehaviour
+    {
+        [Header("Transition")]
+        [SerializeField] private float transitionSeconds = 8f;
+        [SerializeField] private bool debugStartRaining;
+
+        [Header("Rain Particles")]
+        [SerializeField] private ParticleSystem rainParticles;
+        [SerializeField] private float maxEmissionRate = 800f;
+        [SerializeField] private bool followPlayer = true;
+        [SerializeField] private Vector3 followOffset = new(0f, 12f, 0f);
+
+        [Header("Rain Audio")]
+        [SerializeField] private AudioSource rainAudio;
+        [SerializeField, Range(0f, 1f)] private float maxVolume = 0.6f;
+        [SerializeField] private float volumeSmoothing = 3f;
+
+        [Header("Fog")]
+        [SerializeField] private bool changeFog = true;
+        [SerializeField] private float rainFogDensity = 0.05f;
+
+        private float intensity;
+        private float targetIntensity;
+        private float baseFogDensity;
+        private bool fogCaptured;
+
+        private void OnEnable()
+        {
+            GameProgress.Restored += OnProgressRestored;
+        }
+
+        private void Start()
+        {
+            baseFogDensity = RenderSettings.fogDensity;
+            fogCaptured = true;
+
+            if (debugStartRaining)
+                GameProgress.SetFlag(GameProgress.RainFlag);
+
+            ApplyFromProgress();
+        }
+
+        private void Update()
+        {
+            if (!Mathf.Approximately(intensity, targetIntensity))
+            {
+                float step = transitionSeconds > 0f ? Time.deltaTime / transitionSeconds : 1f;
+                intensity = Mathf.MoveTowards(intensity, targetIntensity, step);
+                PushIntensity();
+            }
+
+            UpdateAudio();
+        }
+
+        private void LateUpdate()
+        {
+            if (!followPlayer || rainParticles == null) return;
+
+            PlayerRig player = PlayerRig.Instance;
+
+            if (player != null)
+                rainParticles.transform.position = player.transform.position + followOffset;
+        }
+
+        public void StartRain()
+        {
+            if (GameProgress.HasFlag(GameProgress.RainFlag)) return;
+
+            GameProgress.SetFlag(GameProgress.RainFlag);
+            targetIntensity = 1f;
+            WeatherState.IsRaining = true;
+        }
+
+        private void OnProgressRestored()
+        {
+            ApplyFromProgress();
+        }
+
+        private void ApplyFromProgress()
+        {
+            bool raining = GameProgress.HasFlag(GameProgress.RainFlag);
+
+            targetIntensity = raining ? 1f : 0f;
+            intensity = targetIntensity;
+            WeatherState.IsRaining = raining;
+
+            PushIntensity();
+
+            if (rainAudio != null)
+            {
+                rainAudio.volume = raining ? maxVolume : 0f;
+
+                if (raining && !rainAudio.isPlaying) rainAudio.Play();
+                if (!raining && rainAudio.isPlaying) rainAudio.Stop();
+            }
+        }
+
+        private void PushIntensity()
+        {
+            WeatherState.RainIntensity = intensity;
+
+            if (rainParticles != null)
+            {
+                var emission = rainParticles.emission;
+                emission.rateOverTime = maxEmissionRate * intensity;
+
+                if (intensity > 0.001f && !rainParticles.isPlaying)
+                    rainParticles.Play();
+                else if (intensity <= 0.001f && rainParticles.isPlaying)
+                    rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            }
+
+            if (changeFog && fogCaptured && RenderSettings.fog)
+                RenderSettings.fogDensity = Mathf.Lerp(baseFogDensity, rainFogDensity, intensity);
+        }
+
+        private void UpdateAudio()
+        {
+            if (rainAudio == null) return;
+
+            float target = maxVolume * intensity;
+
+            if (target > 0.001f && !rainAudio.isPlaying)
+                rainAudio.Play();
+
+            rainAudio.volume = Mathf.Lerp(
+                rainAudio.volume,
+                target,
+                1f - Mathf.Exp(-volumeSmoothing * Time.unscaledDeltaTime)
+            );
+
+            if (target <= 0.001f && rainAudio.volume < 0.01f && rainAudio.isPlaying)
+                rainAudio.Stop();
+        }
+
+        private void OnDisable()
+        {
+            GameProgress.Restored -= OnProgressRestored;
+        }
+
+        private void OnDestroy()
+        {
+            if (changeFog && fogCaptured)
+                RenderSettings.fogDensity = baseFogDensity;
+        }
+    }
+}
