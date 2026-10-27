@@ -29,6 +29,7 @@ namespace DarkMutant
         [SerializeField] private float crouchedConfirmTime = 1.2f;
         [SerializeField] private float loseSightTime = 3f;
         [SerializeField] private LayerMask obstacleMask = ~0;
+        [SerializeField] private float closeDetectionDistance = 2.5f;
 
         [Header("Visual Debug")]
         [SerializeField] private bool showVisionDebug = true;
@@ -52,7 +53,7 @@ namespace DarkMutant
         [SerializeField] private float searchDuration = 6f;
 
         [Header("Chase and Capture")]
-        [SerializeField] private float captureDistance = 1.2f;
+        [SerializeField] private float captureDistance = 3f;
         [SerializeField] private float captureTime = 0.6f;
 
         public CreatureState State { get; private set; } = CreatureState.Patrol;
@@ -197,27 +198,45 @@ namespace DarkMutant
                 return false;
 
             Vector3 origin = transform.position + Vector3.up * 1.5f;
-            Vector3 target = motor.CameraRoot != null
-                ? motor.CameraRoot.position
-                : GetPlayerPosition() + Vector3.up;
+            Vector3 target = motor.CameraRoot != null ? motor.CameraRoot.position : GetPlayerPosition() + Vector3.up;
 
             Vector3 direction = target - origin;
             float distance = direction.magnitude;
             float range = WeatherState.IsRaining ? rainVisionRange : dryVisionRange;
+            float playerDistance = Vector3.Distance(transform.position, GetPlayerPosition());
 
-            if (distance > range || distance <= 0.01f)
-                return false;
+            if (distance > range || distance <= 0.01f) return false;
 
-            if (Vector3.Angle(transform.forward, direction) > visionAngle * 0.5f)
-                return false;
+            if (playerDistance > closeDetectionDistance && Vector3.Angle(transform.forward, direction) > visionAngle * 0.5f) return false;
 
-            if (Physics.Raycast(origin, direction.normalized, out RaycastHit hit,
-                distance, obstacleMask, QueryTriggerInteraction.Ignore))
+            RaycastHit[] hits = Physics.RaycastAll(
+                origin,
+                direction.normalized,
+                distance,
+                obstacleMask,
+                QueryTriggerInteraction.Ignore
+            );
+
+            RaycastHit closestHit = default;
+            bool foundHit = false;
+
+            foreach (RaycastHit hit in hits)
             {
-                if (hit.transform != player.transform &&
-                    !hit.transform.IsChildOf(player.transform))
-                    return false;
+                Transform hitTransform = hit.transform;
+
+                if (hitTransform == transform || hitTransform.IsChildOf(transform)) continue;
+
+                if (!foundHit || hit.distance < closestHit.distance)
+                {
+                    closestHit = hit;
+                    foundHit = true;
+                }
             }
+
+            if (foundHit &&
+                closestHit.transform != player.transform &&
+                !closestHit.transform.IsChildOf(player.transform))
+                return false;
 
             Flashlight flashlight = player.Flashlight;
 
@@ -237,6 +256,7 @@ namespace DarkMutant
 
             return true;
         }
+
 
         private void UpdatePatrol()
         {
@@ -272,26 +292,32 @@ namespace DarkMutant
 
         private void UpdateChase(bool visible)
         {
-            if (visible)
-                MoveTo(GetPlayerPosition());
-
             if (hiding != null && hiding.IsHidden)
             {
                 EnterSearch();
                 return;
             }
 
-            if (visible && Vector3.Distance(transform.position, GetPlayerPosition()) <= captureDistance)
+            if (visible)
+                MoveTo(GetPlayerPosition());
+
+            float distance = Vector3.Distance(transform.position, GetPlayerPosition());
+
+            if (visible && distance <= captureDistance)
             {
                 captureTimer += Time.deltaTime;
 
                 if (captureTimer >= captureTime)
+                {
                     CapturePlayer();
+                    return;
+                }
             }
             else
             {
                 captureTimer = 0f;
             }
+            if (showStateDebug) Debug.Log($"Chase | Visible: {visible} | Distancia: {distance:F2} | Tiempo de captura: {captureTimer:F2}");
         }
 
         private void UpdateSearch()
