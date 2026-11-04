@@ -9,7 +9,8 @@ namespace DarkMutant
         Playing,
         Paused,
         Reading,
-        Captured
+        Captured,
+        Victory
     }
 
     public class GameStateManager : MonoBehaviour
@@ -52,6 +53,9 @@ namespace DarkMutant
         {
             if (inputActions == null || !inputActions.Session.Pause.WasPressedThisFrame()) return;
 
+            // Los paneles modales (opciones, confirmaciones) consumen Esc antes que la pausa.
+            if (BackStackUI.TryHandleBack()) return;
+
             if (State == GameState.Playing) Pause();
             else if (State == GameState.Paused || State == GameState.Reading) Resume();
         }
@@ -90,6 +94,12 @@ namespace DarkMutant
         {
             if (State == GameState.Captured) return;
             SetState(GameState.Captured);
+        }
+
+        public void SetVictory()
+        {
+            if (State == GameState.Victory || State == GameState.Captured) return;
+            SetState(GameState.Victory);
         }
 
         public void Restart()

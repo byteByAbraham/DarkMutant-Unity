@@ -29,6 +29,11 @@ namespace DarkMutant
             Percent = Mathf.Min(Max, Percent + amount);
         }
 
+        public void Set(float percent)
+        {
+            Percent = Mathf.Clamp(percent, 0f, Max);
+        }
+
         public void EnsureMinimum(float minimumPercent)
         {
             if (Percent < minimumPercent) Percent = Mathf.Clamp(minimumPercent, 0f, Max);

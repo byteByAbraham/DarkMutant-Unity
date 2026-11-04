@@ -111,6 +111,13 @@ namespace DarkMutant
             ApplyLights();
         }
 
+        public void SetCharge(float percent)
+        {
+            battery.Set(percent);
+            BatteryChanged?.Invoke(battery.Percent);
+            ApplyLights();
+        }
+
         public void EnsureRespawnMinimum()
         {
             battery.EnsureMinimum(respawnMinimumPercent);

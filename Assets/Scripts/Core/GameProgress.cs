@@ -27,12 +27,14 @@ namespace DarkMutant
             public readonly HashSet<string> Flags;
             public readonly List<ArchiveEntry> Notes;
             public readonly List<ArchiveEntry> Keys;
+            public readonly string Objective;
 
-            public Snapshot(HashSet<string> flags, List<ArchiveEntry> notes, List<ArchiveEntry> keys)
+            public Snapshot(HashSet<string> flags, List<ArchiveEntry> notes, List<ArchiveEntry> keys, string objective = "")
             {
                 Flags = flags;
                 Notes = notes;
                 Keys = keys;
+                Objective = objective ?? "";
             }
         }
 
@@ -49,6 +51,23 @@ namespace DarkMutant
 
         public static IReadOnlyList<ArchiveEntry> Notes => notes;
         public static IReadOnlyList<ArchiveEntry> Keys => keys;
+
+        private static string objective = "";
+
+        // Objetivo en pantalla actual (se guarda en los checkpoints)
+        public static string Objective => objective;
+
+        public static event Action<string> ObjectiveChanged;
+
+        public static void SetObjective(string text)
+        {
+            text = text ?? "";
+            if (objective == text) return;
+
+            objective = text;
+            ObjectiveChanged?.Invoke(objective);
+            Changed?.Invoke();
+        }
 
         public static bool HasFlag(string id)
         {
@@ -116,7 +135,8 @@ namespace DarkMutant
             return new Snapshot(
                 new HashSet<string>(flags),
                 new List<ArchiveEntry>(notes),
-                new List<ArchiveEntry>(keys)
+                new List<ArchiveEntry>(keys),
+                objective
             );
         }
 
@@ -133,6 +153,9 @@ namespace DarkMutant
             keys.Clear();
             keys.AddRange(snapshot.Keys);
 
+            objective = snapshot.Objective ?? "";
+            ObjectiveChanged?.Invoke(objective);
+
             Changed?.Invoke();
             Restored?.Invoke();
         }
@@ -142,6 +165,9 @@ namespace DarkMutant
             flags.Clear();
             notes.Clear();
             keys.Clear();
+
+            objective = "";
+            ObjectiveChanged?.Invoke(objective);
 
             Changed?.Invoke();
             Restored?.Invoke();
@@ -170,6 +196,8 @@ namespace DarkMutant
             flags.Clear();
             notes.Clear();
             keys.Clear();
+            objective = "";
+            ObjectiveChanged = null;
             Changed = null;
             Restored = null;
             NoteAdded = null;
