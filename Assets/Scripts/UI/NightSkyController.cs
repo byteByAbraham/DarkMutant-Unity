@@ -1,4 +1,5 @@
 using UnityEngine;
+using DarkMutant;
 
 [ExecuteAlways]
 public class NightSkyController : MonoBehaviour
@@ -116,7 +117,8 @@ public class NightSkyController : MonoBehaviour
 
     void UpdateLightning()
     {
-        if (!enableLightning) { skyboxMaterial.SetFloat(ExposureId, baseExposure); return; }
+        // "Efectos reducidos" (accesibilidad) elimina los relámpagos.
+        if (!enableLightning || GameSettings.ReducedEffects) { skyboxMaterial.SetFloat(ExposureId, baseExposure); return; }
 
         if (lightningTimer > 0f)
         {

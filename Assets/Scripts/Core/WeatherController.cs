@@ -31,6 +31,7 @@ namespace DarkMutant
         private void OnEnable()
         {
             GameProgress.Restored += OnProgressRestored;
+            GameSettings.Changed += PushIntensity;
         }
 
         private void Start()
@@ -92,7 +93,7 @@ namespace DarkMutant
 
             if (rainAudio != null)
             {
-                rainAudio.volume = raining ? maxVolume : 0f;
+                rainAudio.volume = raining ? maxVolume * GameSettings.AmbientVolume : 0f;
 
                 if (raining && !rainAudio.isPlaying) rainAudio.Play();
                 if (!raining && rainAudio.isPlaying) rainAudio.Stop();
@@ -106,7 +107,8 @@ namespace DarkMutant
             if (rainParticles != null)
             {
                 var emission = rainParticles.emission;
-                emission.rateOverTime = maxEmissionRate * intensity;
+                float effectsScale = GameSettings.ReducedEffects ? 0.4f : 1f;
+                emission.rateOverTime = maxEmissionRate * intensity * effectsScale;
 
                 if (intensity > 0.001f && !rainParticles.isPlaying)
                     rainParticles.Play();
@@ -122,7 +124,7 @@ namespace DarkMutant
         {
             if (rainAudio == null) return;
 
-            float target = maxVolume * intensity;
+            float target = maxVolume * intensity * GameSettings.AmbientVolume;
 
             if (target > 0.001f && !rainAudio.isPlaying)
                 rainAudio.Play();
@@ -140,6 +142,7 @@ namespace DarkMutant
         private void OnDisable()
         {
             GameProgress.Restored -= OnProgressRestored;
+            GameSettings.Changed -= PushIntensity;
         }
 
         private void OnDestroy()

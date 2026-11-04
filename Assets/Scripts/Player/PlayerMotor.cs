@@ -126,7 +126,9 @@ namespace DarkMutant
 
         private void HandleLook()
         {
-            Vector2 look = input.Look * lookSensitivity;
+            Vector2 look = input.Look * lookSensitivity * GameSettings.SensitivityMultiplier;
+
+            if (GameSettings.InvertY) look.y = -look.y;
 
             if (isHidden)
             {
