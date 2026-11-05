@@ -19304,7 +19304,6 @@ GameObject:
   - component: {fileID: 555342185}
   - component: {fileID: 555342187}
   - component: {fileID: 555342188}
-  - component: {fileID: 555342189}
   - component: {fileID: 555342191}
   - component: {fileID: 555342190}
   m_Layer: 0
@@ -19491,18 +19490,6 @@ MonoBehaviour:
   drainPercentPerSecond: 0.3
   respawnMinimumPercent: 30
   flashlightAction: {fileID: 1683576369167182236, guid: f830297b34ac8c34fb63e4c5502dc59f, type: 3}
---- !u!114 &555342189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555342178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fd6a0b05fd77af44b3a575ce347d800, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.DMPlayerDiagnostics
 --- !u!114 &555342190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40163,6 +40150,7 @@ GameObject:
   - component: {fileID: 1702800559}
   - component: {fileID: 1702800558}
   - component: {fileID: 1702800557}
+  - component: {fileID: 1702800560}
   m_Layer: 0
   m_Name: PlayerCamera
   m_TagString: MainCamera
@@ -40289,6 +40277,38 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1702800560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702800555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 214ef507c1f5ba746877ca8a210246ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.PlayerCameraEffects
+  motor: {fileID: 0}
+  input: {fileID: 0}
+  characterController: {fileID: 0}
+  enableSway: 1
+  swayRollDegrees: 0.55
+  swayPitchDegrees: 0.25
+  swayPosition: 0.004
+  swaySmoothing: 11
+  inputForFullSway: 9
+  enableHeadBob: 1
+  walkBobAmplitude: 0.014
+  runBobAmplitude: 0.025
+  crouchBobAmplitude: 0.007
+  walkBobFrequency: 8
+  runBobFrequency: 12
+  crouchBobFrequency: 5
+  bobSmoothing: 10
+  minimumMotionSpeed: 0.12
+  motionIntensity: 1
+  suppressEffectsWhenHidden: 1
 --- !u!1 &1703434201
 GameObject:
   m_ObjectHideFlags: 0
