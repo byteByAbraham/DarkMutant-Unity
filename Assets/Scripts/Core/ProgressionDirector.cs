@@ -134,13 +134,6 @@ namespace DarkMutant
             return true;
         }
 
-        [ContextMenu("Depuración / Mostrar objetivo actual (Play Mode)")]
-        private void DebugStep()
-        {
-            if (!Application.isPlaying) return;
-            Debug.Log("[Dark Mutant] Progreso: paso " + currentIndex + "/" + TotalSteps + ": " + currentObjective, this);
-        }
-
 #if UNITY_EDITOR
         private void OnValidate()
         {

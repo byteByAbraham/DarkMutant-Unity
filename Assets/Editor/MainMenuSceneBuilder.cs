@@ -157,8 +157,8 @@ namespace DarkMutant.EditorTools
 
         private static void BuildConfirm(Canvas canvas)
         {
-            var confirm = canvas.GetComponent<DMConfirmCanvas>();
-            if (confirm == null) confirm = canvas.gameObject.AddComponent<DMConfirmCanvas>();
+            var confirm = canvas.GetComponent<ConfirmCanvas>();
+            if (confirm == null) confirm = canvas.gameObject.AddComponent<ConfirmCanvas>();
 
             GameObject panel = CreateNode("ConfirmPanel", canvas.transform);
             SetStretch(Rt(panel));
@@ -194,9 +194,9 @@ namespace DarkMutant.EditorTools
 
         private static void BuildSettings(Canvas canvas)
         {
-            var settings = canvas.GetComponent<DMSettingsCanvas>();
-            if (settings == null) settings = canvas.gameObject.AddComponent<DMSettingsCanvas>();
-            var confirm = canvas.GetComponent<DMConfirmCanvas>();
+            var settings = canvas.GetComponent<SettingsCanvas>();
+            if (settings == null) settings = canvas.gameObject.AddComponent<SettingsCanvas>();
+            var confirm = canvas.GetComponent<ConfirmCanvas>();
 
             GameObject panel = CreateNode("SettingsPanel", canvas.transform);
             SetStretch(Rt(panel));

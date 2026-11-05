@@ -26,8 +26,8 @@ namespace DarkMutant
         [SerializeField] private Button capturedMenuButton;
 
         [Header("Controladores existentes en Canvas")]
-        [SerializeField] private DMSettingsCanvas settings;
-        [SerializeField] private DMConfirmCanvas confirm;
+        [SerializeField] private SettingsCanvas settings;
+        [SerializeField] private ConfirmCanvas confirm;
 
         private void Awake()
         {

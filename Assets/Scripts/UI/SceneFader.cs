@@ -59,23 +59,7 @@ namespace DarkMutant
             }
             while (!op.isDone) yield return null;
         }
-        [ContextMenu("Depuración / Probar fade (Play Mode)")]
-        private void TestFade()
-        {
-            if (!Application.isPlaying) { Debug.LogWarning("Prueba el fade en Play Mode."); return; }
-            if (fadeGroup == null) { Debug.LogWarning("SceneFader: falta asignar Fade Group."); return; }
-            if (loading) return;
-            StartCoroutine(FadePreview());
-        }
 
-        private IEnumerator FadePreview()
-        {
-            loading = true;
-            yield return FadeTo(1f);
-            yield return new WaitForSecondsRealtime(0.65f);
-            yield return FadeTo(0f);
-            loading = false;
-        }
 
         private IEnumerator FadeTo(float target)
         {

@@ -35,8 +35,8 @@ namespace DarkMutant
         [Header("Paneles")]
         [SerializeField] private GameObject creditsPanel;
         [SerializeField] private Button closeCreditsButton;
-        [SerializeField] private DMSettingsCanvas settings;
-        [SerializeField] private DMConfirmCanvas confirm;
+        [SerializeField] private SettingsCanvas settings;
+        [SerializeField] private ConfirmCanvas confirm;
 
         private Action backCreditsHandler;
 
@@ -206,7 +206,7 @@ namespace DarkMutant
                 return;
             }
 
-            settings.Open(DMSettingsCanvas.Tab.Audio, RefreshContinueState);
+            settings.Open(SettingsCanvas.Tab.Audio, RefreshContinueState);
         }
 
         public void OpenCredits()

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace DarkMutant
 {
-    public sealed class DMConfirmCanvas : MonoBehaviour
+    public sealed class ConfirmCanvas : MonoBehaviour
     {
         [SerializeField] private GameObject panel;
         [SerializeField] private TMP_Text titleText;

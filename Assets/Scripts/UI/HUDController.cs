@@ -102,12 +102,5 @@ namespace DarkMutant
             }
             objectiveGroup.alpha = isPlayingState ? to : 0f;
         }
-
-        [ContextMenu("Depuración / Probar aviso de objetivo (Play Mode)")]
-        private void TestObjective()
-        {
-            if (Application.isPlaying)
-                GameProgress.SetObjective("Encuentra la entrada al laboratorio");
-        }
     }
 }

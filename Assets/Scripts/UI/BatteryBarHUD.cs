@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace DarkMutant
 {
-    public sealed class DMBatteryBarHUD : MonoBehaviour
+    public sealed class BatteryBarHUD : MonoBehaviour
     {
         [SerializeField] private RectTransform fill;
         [SerializeField] private TMP_Text percentageLabel;

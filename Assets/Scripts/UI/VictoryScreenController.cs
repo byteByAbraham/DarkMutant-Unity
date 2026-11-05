@@ -75,13 +75,5 @@ namespace DarkMutant
                 if (statusText != null) statusText.text = feedback;
             }
         }
-
-        [ContextMenu("Depuración / Activar victoria (solo Play Mode)")]
-        public void DebugTriggerVictory()
-        {
-            if (!Application.isPlaying) return;
-            var manager = GameStateManager.Instance;
-            if (manager != null && manager.State == GameState.Playing) manager.SetVictory();
-        }
     }
 }

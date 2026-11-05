@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace DarkMutant
 {
-    public sealed class DMSettingsCanvas : MonoBehaviour
+    public sealed class SettingsCanvas : MonoBehaviour
     {
         public enum Tab { Audio = 0, Video = 1, Controls = 2, Accessibility = 3 }
 
@@ -15,7 +15,7 @@ namespace DarkMutant
         [SerializeField] private Button[] tabButtons = new Button[3];
         [SerializeField] private Button closeButton;
         [SerializeField] private Button resetButton;
-        [SerializeField] private DMConfirmCanvas confirm;
+        [SerializeField] private ConfirmCanvas confirm;
 
         [Header("Audio")]
         [SerializeField] private Slider master;
@@ -148,7 +148,7 @@ namespace DarkMutant
         {
             if (confirm == null)
             {
-                Debug.LogWarning("Dark Mutant: DMConfirmCanvas no esta asignado.");
+                Debug.LogWarning("Dark Mutant: ConfirmCanvas no esta asignado.");
                 return;
             }
             confirm.Show("RESTABLECER OPCIONES", "Se restauraran los valores predeterminados.", "RESTABLECER", () =>
