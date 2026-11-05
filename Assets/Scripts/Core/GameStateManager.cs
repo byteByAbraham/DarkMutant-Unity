@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 
@@ -58,11 +57,6 @@ namespace DarkMutant
 
             if (State == GameState.Playing) Pause();
             else if (State == GameState.Paused || State == GameState.Reading) Resume();
-        }
-
-        private void OnApplicationFocus(bool hasFocus)
-        {
-            if (!hasFocus && State == GameState.Playing) Pause();
         }
 
         public void Pause()
