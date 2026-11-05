@@ -23,6 +23,12 @@ namespace DarkMutant
         [SerializeField] private bool requiresCode;
         [SerializeField] private string codeLockedMessage = "La puerta tiene un candado numerico.";
 
+        [Header("Etapa 11C - suministro electrico opcional")]
+        [SerializeField] private bool requiresPower;
+        [Tooltip("IDs de generadores necesarios para abrir esta puerta. Deben coincidir con GeneratorInteractable.")]
+        [SerializeField] private string[] requiredGeneratorIds = new string[0];
+        [SerializeField] private string noPowerMessage = "Sin energia. Activa los generadores.";
+
         [Header("Progresión opcional")]
         [SerializeField] private string objectiveAfterFirstOpen;
         [SerializeField] private float noiseRadius = 0f;
@@ -34,11 +40,24 @@ namespace DarkMutant
         public override string Prompt => isOpen ? "Cerrar puerta" : (IsLocked ? "Abrir puerta (cerrada)" : "Abrir puerta");
         private string Id => GameProgress.ResolveId(this, doorId, "door");
         public bool IsOpen => isOpen;
-        public bool IsLocked => (requiresKey || requiresCode) && !GameProgress.HasFlag(GameProgress.DoorUnlockedFlag(Id));
+        private bool NeedsMechanicalUnlock => (requiresKey || requiresCode) && !GameProgress.HasFlag(GameProgress.DoorUnlockedFlag(Id));
+        public bool HasPower
+        {
+            get
+            {
+                if (!requiresPower) return true;
+                if (requiredGeneratorIds == null || requiredGeneratorIds.Length == 0) return false;
+                foreach (string generatorId in requiredGeneratorIds)
+                    if (string.IsNullOrWhiteSpace(generatorId) ||
+                        !GameProgress.HasFlag(GeneratorInteractable.ActiveFlag(generatorId))) return false;
+                return true;
+            }
+        }
+        public bool IsLocked => NeedsMechanicalUnlock || !HasPower;
         public string DoorId => Id;
         public bool RequiresCode => requiresCode;
 
-        /// <summary>El candado correcto habilita esta puerta; persiste en GameProgress.</summary>
+        // El candado correcto habilita esta puerta; persiste en GameProgress.
         public void UnlockByCode()
         {
             if (!requiresCode) return;
@@ -98,7 +117,12 @@ namespace DarkMutant
         public override bool CanInteract(PlayerRig player, out string failMessage)
         {
             failMessage = null;
-            if (!IsLocked) return true;
+            if (!HasPower)
+            {
+                failMessage = noPowerMessage;
+                return false;
+            }
+            if (!NeedsMechanicalUnlock) return true;
             if (requiresCode)
             {
                 failMessage = codeLockedMessage;
@@ -112,7 +136,12 @@ namespace DarkMutant
         public override void Interact(PlayerRig player)
         {
             if (player == null) return;
-            if (IsLocked)
+            if (!HasPower)
+            {
+                GameEvents.ShowMessage(noPowerMessage);
+                return;
+            }
+            if (NeedsMechanicalUnlock)
             {
                 if (requiresCode)
                 {
@@ -141,6 +170,8 @@ namespace DarkMutant
         {
             rotationSpeed = Mathf.Max(1f, rotationSpeed);
             noiseRadius = Mathf.Max(0f, noiseRadius);
+            if (requiresPower && (requiredGeneratorIds == null || requiredGeneratorIds.Length == 0))
+                Debug.LogWarning("[Dark Mutant] La puerta requiere energia pero no tiene IDs de generadores configurados.", this);
         }
 #endif
     }
