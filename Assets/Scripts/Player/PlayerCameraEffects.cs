@@ -35,6 +35,20 @@ namespace DarkMutant
         [SerializeField, Range(0f, 1f)] private float motionIntensity = 1f;
         [SerializeField] private bool suppressEffectsWhenHidden = true;
 
+        [Header("Feedback de peligro (gestionado por PlayerFearFeedback)")]
+        [SerializeField, Range(0f, 0.04f)] private float chaseShakePosition = 0.006f;
+        [SerializeField, Range(0f, 2f)] private float chaseShakeDegrees = 0.42f;
+        [SerializeField, Range(0.1f, 20f)] private float shakeFrequency = 10f;
+        private float fearDanger;
+        private float fearChase;
+
+        /// <summary>Actualiza la intensidad del miedo sin interferir con la rotacion del jugador.</summary>
+        public void SetFearFeedback(float danger, float chase)
+        {
+            fearDanger = Mathf.Clamp01(danger);
+            fearChase = Mathf.Clamp01(chase);
+        }
+
         private Vector2 smoothedLook;
         private Vector3 swayOffset;
         private Vector3 bobOffset;
@@ -97,10 +111,21 @@ namespace DarkMutant
             float bobBlend = 1f - Mathf.Exp(-bobSmoothing * dt);
             bobOffset = Vector3.Lerp(bobOffset, targetBob, bobBlend);
 
-            lastAppliedPosition = swayOffset + bobOffset;
-            lastAppliedRotation = Quaternion.Euler(-smoothedLook.y * swayPitchDegrees * intensity,
+            float chaseStrength = fearChase * intensity;
+            float dangerStrength = fearDanger * intensity;
+            float shakeStrength = Mathf.Clamp01(chaseStrength + dangerStrength * 0.08f);
+            float t = Time.time * shakeFrequency;
+            Vector3 fearOffset = new Vector3(
+                (Mathf.PerlinNoise(t, 1.31f) - 0.5f) * 2f,
+                (Mathf.PerlinNoise(3.75f, t) - 0.5f) * 2f,
+                0f) * chaseShakePosition * shakeStrength;
+            float fearPitch = (Mathf.PerlinNoise(t, 7.5f) - 0.5f) * 2f * chaseShakeDegrees * shakeStrength;
+            float fearRoll = (Mathf.PerlinNoise(9.5f, t) - 0.5f) * 2f * chaseShakeDegrees * shakeStrength;
+
+            lastAppliedPosition = swayOffset + bobOffset + fearOffset;
+            lastAppliedRotation = Quaternion.Euler(-smoothedLook.y * swayPitchDegrees * intensity + fearPitch,
                                                     0f,
-                                                   -smoothedLook.x * swayRollDegrees * intensity);
+                                                   -smoothedLook.x * swayRollDegrees * intensity + fearRoll);
             transform.localPosition += lastAppliedPosition;
             transform.localRotation *= lastAppliedRotation;
             applied = true;
@@ -126,6 +151,8 @@ namespace DarkMutant
 
         private void OnDisable()
         {
+            fearDanger = 0f;
+            fearChase = 0f;
             RemovePreviousEffect();
             ResetMotion();
         }
