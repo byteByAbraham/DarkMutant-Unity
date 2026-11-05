@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 #if UNITY_EDITOR
@@ -21,6 +22,11 @@ namespace DarkMutant
         [SerializeField] private Button optionsButton;
         [SerializeField] private Button creditsButton;
         [SerializeField] private Button exitButton;
+
+        [Header("CONTINUAR")]
+        [Tooltip("Contenedor de CONTINUAR (botón + texto meta). Se oculta si no hay partida guardada.")]
+        [SerializeField] private GameObject continueRoot;
+        [SerializeField] private bool hideContinueWithoutSave = true;
 
         [Header("Textos auxiliares")]
         [SerializeField] private TMP_Text continueMetaText;
@@ -67,11 +73,56 @@ namespace DarkMutant
             backPressed = Input.GetKeyDown(KeyCode.Escape);
 #endif
             if (backPressed) BackStackUI.TryHandleBack();
+
+            RestoreNavigationFocus();
+        }
+
+        private void RestoreNavigationFocus()
+        {
+            if (BackStackUI.Count > 0) return; // hay un panel (opciones/créditos/confirmación) abierto
+
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null) return;
+
+            GameObject selected = eventSystem.currentSelectedGameObject;
+            if (selected != null && selected.activeInHierarchy) return;
+            if (!NavigationPressed()) return;
+
+            Button[] order = { continueButton, newGameButton, optionsButton, creditsButton, exitButton };
+            foreach (Button candidate in order)
+            {
+                if (candidate == null || !candidate.gameObject.activeInHierarchy || !candidate.IsInteractable()) continue;
+                eventSystem.SetSelectedGameObject(candidate.gameObject);
+                return;
+            }
+        }
+
+        private static bool NavigationPressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard != null &&
+                (keyboard.upArrowKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame ||
+                 keyboard.wKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame))
+                return true;
+
+            var gamepad = UnityEngine.InputSystem.Gamepad.current;
+            return gamepad != null &&
+                   (gamepad.dpad.up.wasPressedThisFrame || gamepad.dpad.down.wasPressedThisFrame ||
+                    Mathf.Abs(gamepad.leftStick.y.ReadValue()) > 0.6f);
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
+                   Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S) ||
+                   Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.6f;
+#else
+            return false;
+#endif
         }
 
         public void RefreshContinueState()
         {
             bool exists = SaveSystem.Exists;
+            if (continueRoot != null) continueRoot.SetActive(exists || !hideContinueWithoutSave);
             if (continueButton != null) continueButton.interactable = exists;
 
             if (continueMetaText == null) return;
