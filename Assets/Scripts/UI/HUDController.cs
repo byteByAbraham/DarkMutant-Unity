@@ -103,7 +103,7 @@ namespace DarkMutant
             objectiveGroup.alpha = isPlayingState ? to : 0f;
         }
 
-        [ContextMenu("Etapa 7 / Probar aviso de objetivo (Play Mode)")]
+        [ContextMenu("Depuración / Probar aviso de objetivo (Play Mode)")]
         private void TestObjective()
         {
             if (Application.isPlaying)

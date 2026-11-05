@@ -59,7 +59,7 @@ namespace DarkMutant
             }
             while (!op.isDone) yield return null;
         }
-        [ContextMenu("ETAPA 5 / Probar fade (Play Mode)")]
+        [ContextMenu("Depuración / Probar fade (Play Mode)")]
         private void TestFade()
         {
             if (!Application.isPlaying) { Debug.LogWarning("Prueba el fade en Play Mode."); return; }

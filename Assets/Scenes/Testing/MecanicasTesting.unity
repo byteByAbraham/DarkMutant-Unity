@@ -2181,7 +2181,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292129415
   m_fontColor: {r: 0.53, g: 0.7, b: 0.83, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2194,7 +2194,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -15247,7 +15247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 429191555}
   m_Layer: 0
-  m_Name: DM_Respaldo_Menus_Anteriores
+  m_Name: PreviousMenuBackup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23282,6 +23282,10 @@ MonoBehaviour:
   standingEyeHeight: 1.6
   crouchEyeHeight: 1
   postureLerpSpeed: 10
+  standClearanceMargin: 0.02
+  standObstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   cameraRoot: {fileID: 1093336306}
   lookSensitivity: 0.1
   maxPitch: 85
@@ -23388,6 +23392,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.PlayerInteractor
   maxDistance: 2
   cameraTransform: {fileID: 0}
+  aimAssistRadius: 0.11
+  interactionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showDebugRay: 1
   interactionPrompt: {fileID: 41879787}
 --- !u!114 &555342187
 MonoBehaviour:
@@ -33048,7 +33057,7 @@ GameObject:
   m_Component:
   - component: {fileID: 891199681}
   m_Layer: 0
-  m_Name: DM_Respaldo_Menus_Anteriores
+  m_Name: PreviousMenuBackup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34894,7 +34903,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294963424
   m_fontColor: {r: 0.88, g: 0.94, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -34907,7 +34916,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -36376,7 +36385,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1044317506}
   m_Layer: 0
-  m_Name: DM_MenuNuevo
+  m_Name: MenuVisualRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36488,7 +36497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1079449552}
   m_Layer: 0
-  m_Name: DM_VISUAL_DECOR_NO_BORRAR
+  m_Name: VisualDecoration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37450,7 +37459,7 @@ GameObject:
   - component: {fileID: 1106652113}
   - component: {fileID: 1106652112}
   m_Layer: 0
-  m_Name: DM_SettingsButton
+  m_Name: SettingsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38652,7 +38661,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1147501651}
   m_Layer: 0
-  m_Name: DM_VISUAL_DECOR_NO_BORRAR
+  m_Name: VisualDecoration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44717,7 +44726,7 @@ GameObject:
   - component: {fileID: 1344533959}
   - component: {fileID: 1344533958}
   m_Layer: 0
-  m_Name: Stage11F_NoiseTest
+  m_Name: NoiseDistractionTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45835,7 +45844,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292129415
   m_fontColor: {r: 0.53, g: 0.7, b: 0.83, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -45848,7 +45857,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -48138,7 +48147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1442337440}
   m_Layer: 0
-  m_Name: DM_VISUAL_DECOR_NO_BORRAR
+  m_Name: VisualDecoration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48529,7 +48538,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1469455813}
   m_Layer: 0
-  m_Name: DialoguePanel_11E
+  m_Name: DialoguePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50865,7 +50874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1608249478}
   m_Layer: 0
-  m_Name: DM_MenuNuevo
+  m_Name: MenuVisualRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58688,7 +58697,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294963424
   m_fontColor: {r: 0.88, g: 0.94, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -58701,7 +58710,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -59629,7 +59638,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1994530703}
   m_Layer: 0
-  m_Name: DM_VISUAL_DECOR_NO_BORRAR
+  m_Name: VisualDecoration
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

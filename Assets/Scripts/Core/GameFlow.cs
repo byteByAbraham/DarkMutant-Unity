@@ -48,7 +48,7 @@ namespace DarkMutant
         {
             error = null;
             if (!Application.CanStreamedLevelBeLoaded(MenuScene))
-            { error = "La escena MainMenu se creará en la etapa 6."; return false; }
+            { error = "La escena MainMenu no está incluida en Build Profiles > Scene List."; return false; }
             pendingContinue = null;
             return Load(MenuScene);
         }

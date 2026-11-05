@@ -76,7 +76,7 @@ namespace DarkMutant
             }
         }
 
-        [ContextMenu("Etapa 10 / Activar victoria (solo Play Mode)")]
+        [ContextMenu("Depuración / Activar victoria (solo Play Mode)")]
         public void DebugTriggerVictory()
         {
             if (!Application.isPlaying) return;

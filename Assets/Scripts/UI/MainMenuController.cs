@@ -12,7 +12,7 @@ namespace DarkMutant
 {
     /// <summary>
     /// Controla el menú principal: nueva partida, continuar, opciones, créditos y salir.
-    /// Reutiliza el guardado de la etapa 5 y los paneles Settings/Confirm ya conectados.
+    /// Reutiliza el guardado persistente y los paneles de configuracion y confirmacion.
     /// </summary>
     public sealed class MainMenuController : MonoBehaviour
     {

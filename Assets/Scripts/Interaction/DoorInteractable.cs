@@ -19,11 +19,11 @@ namespace DarkMutant
         [SerializeField] private string requiredKeyId = "key.cabin";
         [SerializeField] private string lockedMessage = "La puerta está cerrada. Necesitas una llave.";
         [SerializeField] private string unlockedMessage = "Has desbloqueado la puerta.";
-        [Header("Etapa 11B - candado numerico opcional")]
+        [Header("Candado numerico (opcional)")]
         [SerializeField] private bool requiresCode;
         [SerializeField] private string codeLockedMessage = "La puerta tiene un candado numerico.";
 
-        [Header("Etapa 11C - suministro electrico opcional")]
+        [Header("Suministro electrico (opcional)")]
         [SerializeField] private bool requiresPower;
         [Tooltip("IDs de generadores necesarios para abrir esta puerta. Deben coincidir con GeneratorInteractable.")]
         [SerializeField] private string[] requiredGeneratorIds = new string[0];

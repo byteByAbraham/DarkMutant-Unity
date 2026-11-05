@@ -18,7 +18,7 @@ namespace DarkMutant
         [SerializeField] private TMP_Text archiveContent;
         [SerializeField] private Button closeArchiveButton;
 
-        [Header("Etapa 9 - archivo visual")]
+        [Header("Archivo de documentos y llaves")]
         [SerializeField] private Transform entryContainer;
         [SerializeField] private Button entryTemplate;
         [SerializeField] private TMP_Text detailTitle;
