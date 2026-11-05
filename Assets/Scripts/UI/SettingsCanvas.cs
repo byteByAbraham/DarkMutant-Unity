@@ -105,7 +105,9 @@ namespace DarkMutant
             {
                 if (tabButtons[i] == null) continue;
                 tabButtons[i].interactable = i != selected;
-                if (tabButtons[i].targetGraphic is Image image)
+                var blueStyle = tabButtons[i].GetComponent<BlueSettingsTabVisual>();
+                if (blueStyle != null) blueStyle.SetSelected(i == selected);
+                else if (tabButtons[i].targetGraphic is Image image)
                     image.color = i == selected ? new Color(.07f, .20f, .31f, 1f) : new Color(.055f, .09f, .14f, 1f);
             }
         }
@@ -125,6 +127,10 @@ namespace DarkMutant
             if (invertY != null) invertY.SetIsOnWithoutNotify(GameSettings.InvertY);
             if (vsync != null) vsync.SetIsOnWithoutNotify(GameSettings.VSync);
             syncing = false;
+            // SetValueWithoutNotify does not invoke the slider percent readouts.
+            if (root != null)
+                foreach (var readout in root.GetComponentsInChildren<BlueSettingsValueLabel>(true))
+                    readout.Refresh();
             RefreshModeButtons();
         }
 
