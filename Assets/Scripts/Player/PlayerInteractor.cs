@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using TMPro;
 
 namespace DarkMutant
@@ -8,6 +9,12 @@ namespace DarkMutant
         [Header("Detection")]
         [SerializeField] private float maxDistance = 2f;
         [SerializeField] private Transform cameraTransform;
+        [SerializeField, Min(0f)] private float aimAssistRadius = 0.11f;
+        [SerializeField] private LayerMask interactionLayers = ~0;
+        [SerializeField] private bool showDebugRay = true;
+
+        private readonly RaycastHit[] directHits = new RaycastHit[48];
+        private readonly RaycastHit[] assistedHits = new RaycastHit[48];
 
         [Header("Interface")]
         [SerializeField] private GameObject interactionPrompt;
@@ -75,14 +82,6 @@ namespace DarkMutant
                 return;
             }
 
-            if (GameStateManager.Instance != null &&
-                GameStateManager.Instance.State != GameState.Playing)
-            {
-                currentInteractable = null;
-                UpdatePrompt();
-                return;
-            }
-
             DetectObject();
             UpdatePrompt();
             HandleInteraction();
@@ -91,52 +90,74 @@ namespace DarkMutant
         private void DetectObject()
         {
             currentInteractable = null;
+            if (cameraTransform == null) return;
 
-            if (cameraTransform == null)
-                return;
+            Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+            int directCount = Physics.RaycastNonAlloc(
+                ray, directHits, maxDistance, interactionLayers,
+                QueryTriggerInteraction.Ignore);
+            Array.Sort(directHits, 0, directCount, RaycastDistanceComparer.Instance);
 
-            Ray ray = new Ray(
-                cameraTransform.position,
-                cameraTransform.forward
-            );
-
-            if (Physics.Raycast(
-                ray,
-                out RaycastHit hit,
-                maxDistance,
-                Physics.DefaultRaycastLayers,
-                QueryTriggerInteraction.Ignore))
+            float firstBlockerDistance = maxDistance;
+            for (int i = 0; i < directCount; i++)
             {
-                Debug.DrawRay(
-                    ray.origin,
-                    ray.direction * hit.distance,
-                    Color.green
-                );
+                Collider collider = directHits[i].collider;
+                if (IsOwnCollider(collider)) continue;
 
-                currentInteractable = hit.collider.GetComponentInParent<Interactable>();
+                firstBlockerDistance = directHits[i].distance;
+                currentInteractable = collider.GetComponentInParent<Interactable>();
+                break;
             }
-            else
+
+            // Pequeña asistencia para llaves, documentos y objetos que quedan
+            // ligeramente fuera del centro de la pantalla, sobre todo al agacharse.
+            // Nunca permite interactuar a través de un muro frente al rayo central.
+            if (currentInteractable == null && aimAssistRadius > 0f)
             {
-                Debug.DrawRay(
-                    ray.origin,
-                    ray.direction * maxDistance,
-                    Color.red
-                );
+                int assistedCount = Physics.SphereCastNonAlloc(
+                    ray, aimAssistRadius, assistedHits, maxDistance,
+                    interactionLayers, QueryTriggerInteraction.Ignore);
+                Array.Sort(assistedHits, 0, assistedCount, RaycastDistanceComparer.Instance);
+
+                for (int i = 0; i < assistedCount; i++)
+                {
+                    Collider collider = assistedHits[i].collider;
+                    if (IsOwnCollider(collider)) continue;
+
+                    // Se permite una pequeña diferencia debido al radio de la esfera;
+                    // no se ignoran paredes para alcanzar objetos detrás de ellas.
+                    if (assistedHits[i].distance > firstBlockerDistance + 0.02f) break;
+
+                    Interactable interactable = collider.GetComponentInParent<Interactable>();
+                    if (interactable != null)
+                    {
+                        currentInteractable = interactable;
+                        break;
+                    }
+                }
             }
+
+            if (showDebugRay)
+                Debug.DrawRay(ray.origin, ray.direction * maxDistance,
+                    currentInteractable != null ? Color.green : Color.red);
 
             if (currentInteractable != previousInteractable)
             {
-                if (currentInteractable != null)
-                {
-                    Debug.Log("Object detected: " + currentInteractable.ObjectName);
-                }
-                else if (previousInteractable != null)
-                {
-                    Debug.Log("You aren't watching an interactive object.");
-                }
-
                 previousInteractable = currentInteractable;
             }
+        }
+
+        private bool IsOwnCollider(Collider collider)
+        {
+            if (collider == null) return true;
+            Transform t = collider.transform;
+            return t == transform || t.IsChildOf(transform) || transform.IsChildOf(t);
+        }
+
+        private sealed class RaycastDistanceComparer : System.Collections.Generic.IComparer<RaycastHit>
+        {
+            public static readonly RaycastDistanceComparer Instance = new RaycastDistanceComparer();
+            public int Compare(RaycastHit a, RaycastHit b) => a.distance.CompareTo(b.distance);
         }
 
         private void UpdatePrompt()

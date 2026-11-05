@@ -18,6 +18,10 @@ namespace DarkMutant
         [SerializeField] private float crouchEyeHeight = 1f;
         [SerializeField] private float postureLerpSpeed = 10f;
 
+        [Header("Headroom Clearance")]
+        [SerializeField, Min(0f)] private float standClearanceMargin = 0.02f;
+        [SerializeField] private LayerMask standObstructionLayers = ~0;
+
         [Header("Camera")]
         [SerializeField] private Transform cameraRoot;
         [SerializeField, Range(0.01f, 1f)]
@@ -52,6 +56,9 @@ namespace DarkMutant
         private bool crouched;
         private bool running;
         private bool isHidden;
+
+        // Reutilizado para evitar asignaciones cada frame al comprobar espacio.
+        private readonly Collider[] standHits = new Collider[32];
 
         public Transform CameraRoot => cameraRoot;
 
@@ -170,10 +177,57 @@ namespace DarkMutant
 
         private void HandleCrouch()
         {
-            if (input.CrouchPressed)
+            if (!input.CrouchPressed) return;
+
+            if (crouched)
             {
-                crouched = !crouched;
+                if (!CanStand())
+                {
+                    // Se mantiene agachado y no se cambia la altura de la cápsula.
+                    GameEvents.ShowMessage("No hay espacio para levantarse.");
+                    return;
+                }
+                crouched = false;
             }
+            else crouched = true;
+        }
+
+        /// <summary>
+        /// Comprueba el volumen de la cápsula en postura de pie.
+        /// Excluye los colliders propios y los triggers, pero respeta paredes y techos.
+        /// </summary>
+        public bool CanStand()
+        {
+            if (controller == null) return false;
+
+            float scaleY = Mathf.Abs(transform.lossyScale.y);
+            float scaleXZ = Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z));
+            float radius = Mathf.Max(0.01f, controller.radius * scaleXZ - controller.skinWidth);
+            float desiredHeight = Mathf.Max(standingHeight * scaleY, radius * 2f);
+            float margin = Mathf.Max(0f, standClearanceMargin);
+
+            // Mantiene la base de la cápsula sobre el suelo. Un pequeño margen
+            // superior detecta también techos que quedarían demasiado ajustados.
+            Vector3 basePoint = transform.TransformPoint(new Vector3(0f, 0f, 0f));
+            Vector3 bottom = basePoint + Vector3.up * (radius + 0.025f);
+            Vector3 top = basePoint + Vector3.up * (desiredHeight - radius + margin);
+            if (top.y < bottom.y) top = bottom;
+
+            int count = Physics.OverlapCapsuleNonAlloc(
+                bottom, top, radius, standHits, standObstructionLayers,
+                QueryTriggerInteraction.Ignore);
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider candidate = standHits[i];
+                if (candidate == null) continue;
+                if (candidate.transform == transform || candidate.transform.IsChildOf(transform)) continue;
+                if (transform.IsChildOf(candidate.transform)) continue;
+                return false;
+            }
+
+            // Un buffer lleno puede haber truncado la lista: preferir no levantarse.
+            return count < standHits.Length;
         }
 
         private void HandleMovement()
@@ -230,6 +284,10 @@ namespace DarkMutant
 
         private void UpdatePosture()
         {
+            // También protege cuando un techo se introduce durante la transición.
+            if (!crouched && currentHeight < standingHeight - 0.01f && !CanStand())
+                crouched = true;
+
             float targetHeight = crouched ? crouchHeight : standingHeight;
 
             float targetEyeHeight = crouched ? crouchEyeHeight : standingEyeHeight;
