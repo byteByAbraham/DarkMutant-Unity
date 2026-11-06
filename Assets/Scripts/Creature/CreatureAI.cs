@@ -48,6 +48,7 @@ namespace DarkMutant
 
         [Header("Investigation")]
         [SerializeField] private float investigateWait = 4f;
+        [SerializeField, Min(1f)] private float investigateTravelTimeout = 12f;
         [SerializeField] private float searchRadius = 3f;
         [SerializeField] private float searchDuration = 6f;
 
@@ -72,6 +73,7 @@ namespace DarkMutant
         private float sightTimer;
         private float lostSightTimer;
         private float stateTimer;
+        private float investigationTravelTimer;
         private float captureTimer;
         private float nextSearchMoveTime;
         private bool hasTarget;
@@ -171,13 +173,19 @@ namespace DarkMutant
 
         private void ResolvePlayer()
         {
-            player = PlayerRig.Instance;
+            PlayerRig resolvedPlayer = PlayerRig.Instance;
+            PlayerHiding resolvedHiding = resolvedPlayer != null ? resolvedPlayer.Hiding : null;
 
-            if (player == null)
-                return;
+            // Evita mantener el evento del jugador anterior tras un reintento o recarga.
+            if (subscribedToHiding && hiding != resolvedHiding)
+            {
+                if (hiding != null) hiding.HiddenChanged -= OnHiddenChanged;
+                subscribedToHiding = false;
+            }
 
-            motor = player.Motor;
-            hiding = player.Hiding;
+            player = resolvedPlayer;
+            motor = player != null ? player.Motor : null;
+            hiding = resolvedHiding;
 
             if (hiding != null && !subscribedToHiding)
             {
@@ -198,6 +206,8 @@ namespace DarkMutant
                 return false;
 
             Vector3 playerPosition = GetPlayerPosition();
+            if (ProtectedZone.IsProtected(playerPosition)) return false;
+
             Vector3 origin = transform.position + Vector3.up * 1.5f;
             Vector3 target = motor.CameraRoot != null
                 ? motor.CameraRoot.position
@@ -225,6 +235,9 @@ namespace DarkMutant
 
         private bool CanDetectByFlashlight()
         {
+            // La luz no anula las zonas seguras: se ignora al jugador protegido.
+            if (ProtectedZone.IsProtected(GetPlayerPosition())) return false;
+
             Flashlight flashlight = player.Flashlight;
 
             if (flashlight == null || !flashlight.IsOn)
@@ -308,19 +321,33 @@ namespace DarkMutant
                 {
                     waitTimer = 0f;
                     patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
-                    MoveTo(patrolPoints[patrolIndex].position);
+                    if (patrolPoints[patrolIndex] != null)
+                        MoveTo(patrolPoints[patrolIndex].position);
                 }
             }
         }
 
         private void UpdateInvestigate()
         {
+            investigationTravelTimer += Time.deltaTime;
+
+            // Si el NavMesh no permite llegar al origen del sonido, no se bloquea la IA.
+            if (!agent.pathPending &&
+                (agent.pathStatus == NavMeshPathStatus.PathInvalid ||
+                 (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathPartial)))
+            {
+                EnterSearch();
+                return;
+            }
+
             if (!agent.pathPending && agent.remainingDistance <= patrolPointTolerance)
             {
                 stateTimer += Time.deltaTime;
-
-                if (stateTimer >= investigateWait)
-                    EnterSearch();
+                if (stateTimer >= investigateWait) EnterSearch();
+            }
+            else if (investigationTravelTimer >= investigateTravelTimeout)
+            {
+                EnterSearch();
             }
         }
 
@@ -351,7 +378,6 @@ namespace DarkMutant
             {
                 captureTimer = 0f;
             }
-            if (showStateDebug) Debug.Log($"Chase | Visible: {visible} | Distancia: {distance:F2} | Tiempo de captura: {captureTimer:F2}");
         }
 
         private void UpdateSearch()
@@ -361,11 +387,19 @@ namespace DarkMutant
             if (Time.time >= nextSearchMoveTime && !agent.pathPending &&
                 agent.remainingDistance <= patrolPointTolerance)
             {
-                Vector3 randomPoint = lastKnownPosition + Random.insideUnitSphere * searchRadius;
-                randomPoint.y = lastKnownPosition.y;
+                // Prueba varios destinos; evita seleccionar zonas protegidas.
+                for (int attempt = 0; attempt < 6; attempt++)
+                {
+                    Vector2 offset = Random.insideUnitCircle * searchRadius;
+                    Vector3 randomPoint = lastKnownPosition + new Vector3(offset.x, 0f, offset.y);
 
-                if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, searchRadius, NavMesh.AllAreas))
-                    MoveTo(hit.position);
+                    if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, searchRadius, NavMesh.AllAreas) &&
+                        !ProtectedZone.IsProtected(hit.position))
+                    {
+                        MoveTo(hit.position);
+                        break;
+                    }
+                }
 
                 nextSearchMoveTime = Time.time + 1.5f;
             }
@@ -376,7 +410,10 @@ namespace DarkMutant
 
         private void OnNoise(Vector3 position, float radius, NoiseKind kind)
         {
-            if (State == CreatureState.Captured || !agent.isOnNavMesh)
+            if (GameStateManager.Instance != null &&
+                GameStateManager.Instance.State != GameState.Playing) return;
+
+            if (State == CreatureState.Captured || agent == null || !agent.isOnNavMesh)
                 return;
 
             if (ProtectedZone.IsProtected(position) || ProtectedZone.IsProtected(transform.position))
@@ -398,6 +435,8 @@ namespace DarkMutant
             investigationPosition = position;
             lastKnownPosition = position;
             stateTimer = 0f;
+            investigationTravelTimer = 0f;
+            sightTimer = 0f;
             State = CreatureState.Investigate;
             agent.isStopped = false;
             MoveTo(investigationPosition);
@@ -405,8 +444,12 @@ namespace DarkMutant
 
         private void OnHiddenChanged(bool isHidden, HidingSpot spot)
         {
-            if (isHidden && State == CreatureState.Chase)
-                EnterSearch();
+            if (!isHidden) return;
+
+            // Cambiar a escondite cancela la confirmación visual y la captura en curso.
+            sightTimer = 0f;
+            captureTimer = 0f;
+            if (State == CreatureState.Chase) EnterSearch();
         }
 
         private void EnterPatrol()
@@ -439,6 +482,7 @@ namespace DarkMutant
             State = CreatureState.Search;
             stateTimer = 0f;
             captureTimer = 0f;
+            nextSearchMoveTime = Time.time + 0.5f;
             agent.isStopped = false;
             MoveTo(lastKnownPosition);
         }
@@ -472,8 +516,10 @@ namespace DarkMutant
             lostSightTimer = 0f;
             captureTimer = 0f;
             stateTimer = 0f;
+            investigationTravelTimer = 0f;
             waitTimer = 0f;
             hasTarget = false;
+            hasNoiseDebug = false;
 
             if (agent.isOnNavMesh)
             {
