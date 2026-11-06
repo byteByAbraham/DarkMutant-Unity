@@ -5,10 +5,6 @@ using UnityEngine.UI;
 
 namespace DarkMutant
 {
-    /// <summary>
-    /// Presentation-only HUD controller. No gameplay/save changes; reuses the original
-    /// battery indicator, interaction prompt and notification receiver.
-    /// </summary>
     public sealed class HUDController : MonoBehaviour
     {
         [Header("Existing gameplay HUD")]
@@ -25,9 +21,12 @@ namespace DarkMutant
         [SerializeField] private Color interactDot = new Color(.35f, .72f, 1f, 1f);
         private Coroutine objectiveRoutine;
         private bool isPlayingState = true;
+        private bool crosshairStateKnown;
+        private bool lastCrosshairInteractable;
 
         private void OnEnable()
         {
+            crosshairStateKnown = false;
             GameStateManager.StateChanged += OnGameStateChanged;
             GameProgress.ObjectiveChanged += OnObjectiveChanged;
             if (GameStateManager.Instance != null)
@@ -35,7 +34,6 @@ namespace DarkMutant
             else
                 OnGameStateChanged(GameState.Playing);
             if (objectiveGroup != null) objectiveGroup.alpha = 0f;
-            // Avoid announcing an already-restored objective as if it were new.
         }
 
         private void OnDisable()
@@ -50,7 +48,12 @@ namespace DarkMutant
         {
             if (crosshair == null) return;
             bool canInteract = isPlayingState && interactionPrompt != null && interactionPrompt.activeInHierarchy;
-            crosshair.color = canInteract ? interactDot : neutralDot;
+            if (!crosshairStateKnown || lastCrosshairInteractable != canInteract)
+            {
+                crosshair.color = canInteract ? interactDot : neutralDot;
+                lastCrosshairInteractable = canInteract;
+                crosshairStateKnown = true;
+            }
         }
 
         private void OnGameStateChanged(GameState state)

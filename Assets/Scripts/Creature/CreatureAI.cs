@@ -642,6 +642,7 @@ namespace DarkMutant
 
         }
 
+#if UNITY_EDITOR
         private void OnGUI()
         {
             if (!showStateDebug || !Application.isPlaying)
@@ -712,5 +713,6 @@ namespace DarkMutant
 
             GUI.color = previousColor;
         }
+#endif
     }
 }

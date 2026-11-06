@@ -20,7 +20,8 @@ namespace DarkMutant
         [SerializeField] private GameObject interactionPrompt;
 
         private Interactable currentInteractable;
-        private Interactable previousInteractable;
+        private Interactable displayedPromptSource;
+        private string displayedPromptText;
         private PlayerInputActions inputActions;
         private TextMeshProUGUI promptText;
 
@@ -141,10 +142,6 @@ namespace DarkMutant
                 Debug.DrawRay(ray.origin, ray.direction * maxDistance,
                     currentInteractable != null ? Color.green : Color.red);
 
-            if (currentInteractable != previousInteractable)
-            {
-                previousInteractable = currentInteractable;
-            }
         }
 
         private bool IsOwnCollider(Collider collider)
@@ -164,13 +161,27 @@ namespace DarkMutant
         {
             if (interactionPrompt == null) return;
 
-            bool canShowPrompt = currentInteractable != null && !string.IsNullOrWhiteSpace(currentInteractable.Prompt);
+            // Sólo modifica el Canvas cuando el objetivo o su mensaje cambian.
+            string prompt = currentInteractable != null ? currentInteractable.Prompt : null;
+            bool canShowPrompt = !string.IsNullOrWhiteSpace(prompt);
 
-            interactionPrompt.SetActive(canShowPrompt);
+            if (interactionPrompt.activeSelf != canShowPrompt)
+                interactionPrompt.SetActive(canShowPrompt);
 
-            if (canShowPrompt && promptText != null)
+            if (!canShowPrompt)
             {
-                promptText.text = currentInteractable.Prompt + " - [E]";
+                displayedPromptSource = null;
+                displayedPromptText = null;
+                return;
+            }
+
+            if (promptText != null &&
+                (displayedPromptSource != currentInteractable ||
+                 !string.Equals(displayedPromptText, prompt, StringComparison.Ordinal)))
+            {
+                promptText.text = prompt + " - [E]";
+                displayedPromptSource = currentInteractable;
+                displayedPromptText = prompt;
             }
         }
 
