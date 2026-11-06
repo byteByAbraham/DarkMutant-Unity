@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3139852615974192819
+--- !u!1 &1389244293896971362
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,48 +8,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4359491335559544637}
-  - component: {fileID: 1567100071545529772}
-  - component: {fileID: 8069170396267244524}
-  - component: {fileID: 8314695684721211625}
-  - component: {fileID: 4257348622298377350}
+  - component: {fileID: 3553526077867495507}
+  - component: {fileID: 6682204274512989731}
+  - component: {fileID: 8564772197762354159}
+  - component: {fileID: 1069516745495652543}
+  - component: {fileID: 6315556399255514941}
   m_Layer: 0
-  m_Name: Note_Cabin_Pickup
+  m_Name: KeyPickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4359491335559544637
+--- !u!4 &3553526077867495507
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3139852615974192819}
+  m_GameObject: {fileID: 1389244293896971362}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.168, y: 2.564, z: 3.347}
-  m_LocalScale: {x: 0.34, y: 0.035, z: 0.25}
+  m_LocalPosition: {x: -5.926, y: 1.82, z: 2.892}
+  m_LocalScale: {x: 0.18, y: 0.15, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1567100071545529772
+--- !u!33 &6682204274512989731
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3139852615974192819}
+  m_GameObject: {fileID: 1389244293896971362}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!65 &8069170396267244524
+--- !u!65 &8564772197762354159
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3139852615974192819}
+  m_GameObject: {fileID: 1389244293896971362}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -64,13 +64,13 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &8314695684721211625
+--- !u!23 &1069516745495652543
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3139852615974192819}
+  m_GameObject: {fileID: 1389244293896971362}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -113,22 +113,22 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4257348622298377350
+--- !u!114 &6315556399255514941
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3139852615974192819}
+  m_GameObject: {fileID: 1389244293896971362}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adbeeda45bb79c74894d823a54624af7, type: 3}
+  m_Script: {fileID: 11500000, guid: 0ed9ff653855ffd4e93f4c7238c18439, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.NotePickup
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.KeyPickup
   objectName: Object
   prompt: Interactuar
-  noteId: note.demo.cabin
-  noteTitle: Registro de prueba
-  noteBody: "La llave estaba junto a la entrada. No abras la puerta si escuchas pasos detr\xE1s de ti."
-  objectiveAfterPickup: 
+  keyId: key.demo.cabin
+  keyTitle: "Llave de prueba de la caba\xF1a"
+  keyDescription: Abre la puerta de prueba de la etapa 11.
+  objectiveAfterPickup: "Abre la puerta de la caba\xF1a."
   hideAfterPickup: 1
