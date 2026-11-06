@@ -1,0 +1,165 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace DarkMutant
+{
+    public class Flashlight : MonoBehaviour
+    {
+        [Header("Lights")]
+        [SerializeField] private Light beam;
+        [SerializeField] private Light ambientFallback;
+
+        [Header("Batery")]
+        [SerializeField] private float drainPercentPerSecond = 0.3f;
+        [SerializeField] private float respawnMinimumPercent = 30f;
+
+        [Header("Controls")]
+        [SerializeField] private InputActionReference flashlightAction;
+
+        public const float DetectionRange = 8f;
+
+        private BatteryModel battery;
+        private PlayerHiding hiding;
+        private bool isOn;
+
+        public bool IsOn => isOn;
+        public float BatteryPercent => battery.Percent;
+        public bool IsEmpty => battery.IsEmpty;
+
+        public Transform BeamTransform => beam != null ? beam.transform : transform;
+
+        public float BeamAngle => beam != null ? beam.spotAngle : 45f;
+
+        public event Action<bool> Toggled;
+        public event Action<float> BatteryChanged;
+
+        private void Awake()
+        {
+            battery = new BatteryModel(BatteryModel.Max);
+            hiding = GetComponent<PlayerHiding>();
+
+            ApplyLights();
+        }
+
+        private void OnEnable()
+        {
+            if (flashlightAction != null && flashlightAction.action != null)
+            {
+                flashlightAction.action.Enable();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (flashlightAction != null && flashlightAction.action != null)
+            {
+                flashlightAction.action.Disable();
+            }
+        }
+
+        private void Update()
+        {
+            GameStateManager gameState = GameStateManager.Instance;
+
+            if (gameState != null && gameState.State != GameState.Playing)
+            {
+                return;
+            }
+
+            bool hidden = hiding != null && hiding.IsHidden;
+
+            if (!hidden && flashlightAction != null && flashlightAction.action != null && flashlightAction.action.WasPressedThisFrame())
+            {
+                TryToggle();
+            }
+
+            if (isOn)
+            {
+                battery.Drain(drainPercentPerSecond * Time.deltaTime);
+
+                BatteryChanged?.Invoke(battery.Percent);
+
+                if (battery.IsEmpty)
+                {
+                    SetOn(false);
+                    GameEvents.ShowMessage("La batería se agotó.");
+                }
+            }
+
+            ApplyLights();
+        }
+
+        public void TryToggle()
+        {
+            if (hiding != null && hiding.IsHidden)
+                return;
+
+            if (!isOn && battery.IsEmpty)
+            {
+                GameEvents.ShowMessage("Sin batería.");
+                return;
+            }
+
+            SetOn(!isOn);
+        }
+
+        public void AddCharge(float percent)
+        {
+            battery.Add(percent);
+            BatteryChanged?.Invoke(battery.Percent);
+            ApplyLights();
+        }
+
+        public void SetCharge(float percent)
+        {
+            battery.Set(percent);
+            BatteryChanged?.Invoke(battery.Percent);
+            ApplyLights();
+        }
+
+        public void EnsureRespawnMinimum()
+        {
+            battery.EnsureMinimum(respawnMinimumPercent);
+            BatteryChanged?.Invoke(battery.Percent);
+            ApplyLights();
+        }
+
+        public void ForceOff()
+        {
+            SetOn(false);
+            ApplyLights();
+        }
+
+        private void SetOn(bool value)
+        {
+            if (isOn == value) return;
+
+            isOn = value;
+
+            ApplyLights();
+            Toggled?.Invoke(isOn);
+        }
+
+        private void ApplyLights()
+        {
+            if (beam != null) beam.enabled = isOn;
+
+            if (ambientFallback != null)
+            {
+                bool hidden = hiding != null && hiding.IsHidden;
+
+                ambientFallback.enabled = battery != null && battery.IsEmpty && !hidden;
+            }
+        }
+
+        public void Configure(
+            Light beamLight,
+            Light ambientLight)
+        {
+            beam = beamLight;
+            ambientFallback = ambientLight;
+            ApplyLights();
+        }
+    }
+}
