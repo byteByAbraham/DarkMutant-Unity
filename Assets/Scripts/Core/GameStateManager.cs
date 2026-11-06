@@ -19,7 +19,11 @@ namespace DarkMutant
 
         public GameState State { get; private set; } = GameState.Playing;
 
+        [Header("Pausa automática")]
+        [SerializeField] private bool pauseOnFocusLoss = true;
+
         private PlayerInputActions inputActions;
+        private bool focusLost;
 
         private void Awake()
         {
@@ -50,13 +54,44 @@ namespace DarkMutant
 
         private void Update()
         {
-            if (inputActions == null || !inputActions.Session.Pause.WasPressedThisFrame()) return;
+            // Nunca procesar Escape mientras la ventana no tiene el foco.
+            if (focusLost || inputActions == null || !inputActions.Session.Pause.WasPressedThisFrame()) return;
 
             // Los paneles modales (opciones, confirmaciones) consumen Esc antes que la pausa.
             if (BackStackUI.TryHandleBack()) return;
 
             if (State == GameState.Playing) Pause();
             else if (State == GameState.Paused || State == GameState.Reading) Resume();
+        }
+
+        // La aplicación puede perder el foco por Alt+Tab, un clic en otra ventana
+        // o al minimizarse. Solo pausamos si se estaba jugando; los modales
+        // (Reading), la captura y la victoria conservan su estado e interfaz.
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            focusLost = !hasFocus;
+            if (focusLost) PauseForFocusLoss();
+        }
+
+        // Complementa OnApplicationFocus en plataformas que notifican una
+        // suspensión/minimización sin emitir un cambio de foco.
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused)
+            {
+                focusLost = true;
+                PauseForFocusLoss();
+            }
+            else
+            {
+                focusLost = !Application.isFocused;
+            }
+        }
+
+        private void PauseForFocusLoss()
+        {
+            if (pauseOnFocusLoss && State == GameState.Playing)
+                Pause();
         }
 
         public void Pause()
@@ -67,6 +102,7 @@ namespace DarkMutant
 
         public void Resume()
         {
+            if (focusLost) return;
             if (State != GameState.Paused && State != GameState.Reading) return;
             SetState(GameState.Playing);
         }
@@ -80,7 +116,7 @@ namespace DarkMutant
 
         public void CloseReading()
         {
-            if (State != GameState.Reading) return;
+            if (focusLost || State != GameState.Reading) return;
             SetState(GameState.Playing);
         }
 
