@@ -169,3 +169,8 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Datos binarios de Unity: no convertir saltos de línea (se dañan)
+Assets/Art/Environment/Terrain/*.asset lfs
+**/NavMesh*.asset lfs
+
