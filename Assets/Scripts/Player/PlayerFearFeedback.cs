@@ -97,11 +97,20 @@ namespace DarkMutant
             if (overlay != null) overlay.SetFear(danger, chase);
         }
 
-        private void OnDisable()
+        /// <summary>
+        /// Borra inmediatamente los efectos residuales de persecución tras
+        /// cargar una partida o reaparecer en un checkpoint.
+        /// </summary>
+        public void ResetFeedback()
         {
             danger = 0f;
             chase = 0f;
             ApplyFeedback();
+        }
+
+        private void OnDisable()
+        {
+            ResetFeedback();
         }
 
         private void OnValidate()

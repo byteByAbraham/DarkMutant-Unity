@@ -102,8 +102,21 @@ namespace DarkMutant
                 keys = new List<ArchiveEntry>(progress.Keys)
             };
             bool ok = SaveSystem.Save(data, out string error);
-            if (!ok) Debug.LogWarning("[DarkMutant Save] " + error);
-            return ok;
+            if (!ok)
+            {
+                Debug.LogWarning("[DarkMutant Save] " + error);
+                return false;
+            }
+
+            // El botón Guardar del menú también debe actualizar el checkpoint
+            // utilizado por Reintentar. Antes solo se escribía el JSON, lo que
+            // podía hacer reaparecer al jugador en un punto anterior.
+            checkpointPosition = position;
+            checkpointYaw = data.yaw;
+            checkpointBattery = data.battery;
+            checkpointProgress = progress;
+            hasCheckpoint = true;
+            return true;
         }
 
         public void Retry()
@@ -124,6 +137,7 @@ namespace DarkMutant
             }
             CreatureAI creature = FindAnyObjectByType<CreatureAI>();
             if (creature != null) creature.ResetToStart();
+            ResetPlayerFearFeedback(rig);
             gameState.Restart();
         }
 
@@ -147,6 +161,14 @@ namespace DarkMutant
             checkpointBattery = data.battery;
             checkpointProgress = GameProgress.TakeSnapshot();
             hasCheckpoint = true;
+            ResetPlayerFearFeedback(rig);
+        }
+
+        private static void ResetPlayerFearFeedback(PlayerRig rig)
+        {
+            if (rig == null) return;
+            PlayerFearFeedback feedback = rig.GetComponentInChildren<PlayerFearFeedback>(true);
+            if (feedback != null) feedback.ResetFeedback();
         }
 
         private void OnDestroy() { if (Instance == this) Instance = null; }
