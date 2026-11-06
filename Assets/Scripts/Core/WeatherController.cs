@@ -18,6 +18,10 @@ namespace DarkMutant
         [SerializeField] private AudioSource rainAudio;
         [SerializeField, Range(0f, 1f)] private float maxVolume = 0.6f;
         [SerializeField] private float volumeSmoothing = 3f;
+        [SerializeField, Range(0f, 1f)] private float shelteredAudioMultiplier = 0.12f;
+
+        [Header("Indoor / Outdoor")]
+        [SerializeField] private bool suppressRainParticlesInShelter = true;
 
         [Header("Fog")]
         [SerializeField] private bool changeFog = true;
@@ -31,6 +35,7 @@ namespace DarkMutant
         private void OnEnable()
         {
             GameProgress.Restored += OnProgressRestored;
+            GameProgress.Changed += OnProgressChanged;
             GameSettings.Changed += PushIntensity;
         }
 
@@ -54,6 +59,8 @@ namespace DarkMutant
                 PushIntensity();
             }
 
+            // Mantiene las particulas y el audio sincronizados al entrar o salir de un refugio.
+            UpdateParticlesForShelter();
             UpdateAudio();
         }
 
@@ -72,8 +79,34 @@ namespace DarkMutant
             if (GameProgress.HasFlag(GameProgress.RainFlag)) return;
 
             GameProgress.SetFlag(GameProgress.RainFlag);
-            targetIntensity = 1f;
-            WeatherState.IsRaining = true;
+        }
+
+        public void StopRain()
+        {
+            GameProgress.ClearFlag(GameProgress.RainFlag);
+        }
+
+        private void OnProgressChanged()
+        {
+            bool raining = GameProgress.HasFlag(GameProgress.RainFlag);
+            targetIntensity = raining ? 1f : 0f;
+            WeatherState.IsRaining = raining;
+        }
+
+        private bool IsPlayerSheltered()
+        {
+            PlayerRig player = PlayerRig.Instance;
+            return player != null && WeatherState.IsSheltered(player.transform.position);
+        }
+
+        private void UpdateParticlesForShelter()
+        {
+            if (rainParticles == null || !suppressRainParticlesInShelter) return;
+
+            var emission = rainParticles.emission;
+            float effectsScale = GameSettings.ReducedEffects ? 0.4f : 1f;
+            float localScale = IsPlayerSheltered() ? 0f : 1f;
+            emission.rateOverTime = maxEmissionRate * intensity * effectsScale * localScale;
         }
 
         private void OnProgressRestored()
@@ -93,7 +126,8 @@ namespace DarkMutant
 
             if (rainAudio != null)
             {
-                rainAudio.volume = raining ? maxVolume * GameSettings.AmbientVolume : 0f;
+                float shelterScale = IsPlayerSheltered() ? shelteredAudioMultiplier : 1f;
+                rainAudio.volume = raining ? maxVolume * GameSettings.AmbientVolume * shelterScale : 0f;
 
                 if (raining && !rainAudio.isPlaying) rainAudio.Play();
                 if (!raining && rainAudio.isPlaying) rainAudio.Stop();
@@ -124,7 +158,8 @@ namespace DarkMutant
         {
             if (rainAudio == null) return;
 
-            float target = maxVolume * intensity * GameSettings.AmbientVolume;
+            float shelterScale = IsPlayerSheltered() ? shelteredAudioMultiplier : 1f;
+            float target = maxVolume * intensity * GameSettings.AmbientVolume * shelterScale;
 
             if (target > 0.001f && !rainAudio.isPlaying)
                 rainAudio.Play();
@@ -142,6 +177,7 @@ namespace DarkMutant
         private void OnDisable()
         {
             GameProgress.Restored -= OnProgressRestored;
+            GameProgress.Changed -= OnProgressChanged;
             GameSettings.Changed -= PushIntensity;
         }
 

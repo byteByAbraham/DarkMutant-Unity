@@ -273,7 +273,7 @@ namespace DarkMutant
 
             if (footstepTimer >= interval)
             {
-                float radius = NoiseEmitter.FootstepRadius(crouched, running, WeatherState.IsRaining);
+                float radius = NoiseEmitter.FootstepRadius(crouched, running, WeatherState.IsRainingAt(transform.position));
                 lastNoiseRadius = radius;
 
                 NoiseEmitter.Emit(transform.position, radius, NoiseKind.Footstep);
