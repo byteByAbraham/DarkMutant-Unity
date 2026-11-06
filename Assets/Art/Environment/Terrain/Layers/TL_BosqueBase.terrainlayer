@@ -7,8 +7,8 @@ TerrainLayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TL_BosqueBase
-  m_DiffuseTexture: {fileID: 2800000, guid: 2551cb546abe5064d8e17fa411ab58e7, type: 3}
-  m_NormalMapTexture: {fileID: 2800000, guid: f822d5bee2b759b449b8d7635d99587a, type: 3}
+  m_DiffuseTexture: {fileID: 2800000, guid: d5a0e67cd70efd44299bd2cb95638407, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 4b7fecd2af47e224da5888e0ec7bef32, type: 3}
   m_MaskMapTexture: {fileID: 0}
   m_TileSize: {x: 4, y: 4}
   m_TileOffset: {x: 0, y: 0}
