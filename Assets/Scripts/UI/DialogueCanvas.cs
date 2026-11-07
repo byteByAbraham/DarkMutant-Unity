@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace DarkMutant
@@ -120,6 +121,8 @@ namespace DarkMutant
                     spawnedChoices.Add(button);
                 }
             }
+            if (spawnedChoices.Count > 0 && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(spawnedChoices[0].gameObject);
             if (hintLabel != null)
                 hintLabel.text = visibleCount == 0 ? "Sin respuestas disponibles. Usa CERRAR." : "Elige una respuesta";
         }

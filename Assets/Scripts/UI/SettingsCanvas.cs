@@ -14,6 +14,8 @@ namespace DarkMutant
         [SerializeField] private GameObject[] tabs = new GameObject[3];
         [SerializeField] private Button[] tabButtons = new Button[3];
         [SerializeField] private Button closeButton;
+        [Tooltip("Botones adicionales que también cierran (p. ej. el 'Esc Cerrar' del pie).")]
+        [SerializeField] private Button[] extraCloseButtons = new Button[0];
         [SerializeField] private Button resetButton;
         [SerializeField] private ConfirmCanvas confirm;
 
@@ -41,6 +43,9 @@ namespace DarkMutant
         {
             backHandler = Close;
             if (closeButton != null) closeButton.onClick.AddListener(Close);
+            if (extraCloseButtons != null)
+                foreach (Button extra in extraCloseButtons)
+                    if (extra != null) extra.onClick.AddListener(Close);
             if (resetButton != null) resetButton.onClick.AddListener(AskReset);
 
             for (int i = 0; i < tabButtons.Length; i++)
@@ -68,6 +73,21 @@ namespace DarkMutant
             if (invertY != null) invertY.onValueChanged.AddListener(v => { if (!syncing) GameSettings.InvertY = v; });
 
             if (root != null) root.SetActive(false);
+        }
+
+        private void Update()
+        {
+            if (!IsOpen) return;
+            if (confirm != null && confirm.IsOpen) return;
+
+            bool resetPressed = false;
+#if ENABLE_INPUT_SYSTEM
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            resetPressed = keyboard != null && keyboard.rKey.wasPressedThisFrame;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            resetPressed = Input.GetKeyDown(KeyCode.R);
+#endif
+            if (resetPressed) AskReset();
         }
 
         public void OpenSettings() => Open();
@@ -141,6 +161,12 @@ namespace DarkMutant
             {
                 var button = screenModeButtons[i];
                 if (button == null) continue;
+                var choice = button.GetComponent<SettingsChoiceVisual>();
+                if (choice != null)
+                {
+                    choice.SetSelected(i == selected);
+                    continue;
+                }
                 if (button.targetGraphic is Image image)
                     image.color = i == selected ? new Color(.075f, .27f, .42f, 1f) : new Color(.055f, .10f, .16f, 1f);
                 var label = button.GetComponentInChildren<TMP_Text>(true);
