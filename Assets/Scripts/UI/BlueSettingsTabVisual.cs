@@ -4,30 +4,38 @@ using TMPro;
 
 namespace DarkMutant
 {
-    /// <summary>Visual-only state, called by SettingsCanvas without modifying its navigation logic.</summary>
+    /// <summary>
+    /// Estado visual de una pestaña de configuración. SettingsCanvas lo invoca sin tocar
+    /// su lógica de navegación. Seleccionada: relleno con salpicadura + borde brillante.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class BlueSettingsTabVisual : MonoBehaviour
     {
-        [SerializeField] private Image indicator;
+        [SerializeField] private Image selectedFill;
+        [SerializeField] private Image idleFill;
+        [SerializeField] private Image idleBorder;
         [SerializeField] private TMP_Text label;
         [SerializeField] private Image icon;
-        [SerializeField] private Image background;
-        private static readonly Color Active = new Color(.15f, .70f, 1f, .95f);
-        private static readonly Color Idle = new Color(.37f, .59f, .71f, .7f);
+
+        private static readonly Color IconActive = new Color(0.76f, 1f, 1f, 1f);
+        private static readonly Color IconIdle = new Color(0.47f, 0.84f, 0.98f, 1f);
 
         public void SetSelected(bool selected)
         {
-            if (indicator != null) indicator.enabled = selected;
-            if (label != null) label.color = selected ? Color.white : new Color(.61f, .76f, .84f, 1f);
-            if (icon != null) icon.color = selected ? Active : Idle;
-            if (background != null) background.color = selected
-                ? new Color(.025f, .12f, .19f, .84f)
-                : new Color(.012f, .035f, .055f, .74f);
+            if (selectedFill != null) selectedFill.enabled = selected;
+            if (idleFill != null) idleFill.enabled = !selected;
+            if (idleBorder != null) idleBorder.enabled = !selected;
+            if (label != null) label.color = selected ? Color.white : new Color(0.88f, 0.92f, 0.95f, 1f);
+            if (icon != null) icon.color = selected ? IconActive : IconIdle;
         }
 
-        public void Configure(Image marker, TMP_Text text, Image graphic, Image bg)
+        public void Configure(Image selected, Image idleBackground, Image idleOutline, TMP_Text text, Image iconImage)
         {
-            indicator = marker; label = text; icon = graphic; background = bg;
+            selectedFill = selected;
+            idleFill = idleBackground;
+            idleBorder = idleOutline;
+            label = text;
+            icon = iconImage;
         }
     }
 }

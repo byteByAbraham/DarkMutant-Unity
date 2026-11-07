@@ -61,6 +61,23 @@ namespace DarkMutant
             Cursor.visible = true;
             RefreshContinueState();
             SetStatus(string.Empty);
+            StartCoroutine(SelectFirstOption());
+        }
+
+        // Deja resaltada la primera opción disponible (como en el diseño de referencia).
+        private System.Collections.IEnumerator SelectFirstOption()
+        {
+            yield return null;
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null || eventSystem.currentSelectedGameObject != null) yield break;
+
+            Button[] order = { continueButton, newGameButton, optionsButton, creditsButton, exitButton };
+            foreach (Button candidate in order)
+            {
+                if (candidate == null || !candidate.gameObject.activeInHierarchy || !candidate.IsInteractable()) continue;
+                eventSystem.SetSelectedGameObject(candidate.gameObject);
+                yield break;
+            }
         }
 
         private void Update()
