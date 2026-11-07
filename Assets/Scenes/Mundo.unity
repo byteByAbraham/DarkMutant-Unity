@@ -333,7 +333,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 0.5294118, g: 0.8078432, b: 0.9803922, a: 1}
+  m_Color: {r: 0.5294118, g: 0.8078432, b: 0.9215687, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -1867,7 +1867,7 @@ MonoBehaviour:
   fogDensity: 0.03
   syncAmbient: 1
   ambientIntensity: 1
-  moonLightColor: {r: 0.5294118, g: 0.8078432, b: 0.9803922, a: 1}
+  moonLightColor: {r: 0.5294118, g: 0.8078432, b: 0.9215687, a: 1}
   moonLightIntensity: 1
   rotationSpeed: 0.5
   animateRotation: 1
