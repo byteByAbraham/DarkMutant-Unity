@@ -34,6 +34,26 @@ namespace DarkMutant
             if (panel != null) panel.SetActive(false);
         }
 
+        private void Update()
+        {
+            if (!opened) return;
+#if ENABLE_INPUT_SYSTEM
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb == null) return;
+            var top = new[] { kb.digit0Key, kb.digit1Key, kb.digit2Key, kb.digit3Key, kb.digit4Key, kb.digit5Key, kb.digit6Key, kb.digit7Key, kb.digit8Key, kb.digit9Key };
+            var pad = new[] { kb.numpad0Key, kb.numpad1Key, kb.numpad2Key, kb.numpad3Key, kb.numpad4Key, kb.numpad5Key, kb.numpad6Key, kb.numpad7Key, kb.numpad8Key, kb.numpad9Key };
+            for (int i = 0; i < 10; i++)
+                if (top[i].wasPressedThisFrame || pad[i].wasPressedThisFrame) EnterDigit(i);
+            if (kb.backspaceKey.wasPressedThisFrame) Erase();
+            if (kb.numpadEnterKey.wasPressedThisFrame) Accept();
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            for (int i = 0; i < 10; i++)
+                if (Input.GetKeyDown(KeyCode.Alpha0 + i) || Input.GetKeyDown(KeyCode.Keypad0 + i)) EnterDigit(i);
+            if (Input.GetKeyDown(KeyCode.Backspace)) Erase();
+            if (Input.GetKeyDown(KeyCode.KeypadEnter)) Accept();
+#endif
+        }
+
         private void OnEnable() => GameStateManager.StateChanged += OnStateChanged;
         private void OnDisable()
         {
