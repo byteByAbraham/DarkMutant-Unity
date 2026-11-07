@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6914030278555561272}
   - component: {fileID: 4413509658453296930}
   - component: {fileID: 5756308374826698654}
+  - component: {fileID: 5014082323785448406}
   m_Layer: 0
   m_Name: Pino_Seco_2
   m_TagString: Untagged
@@ -115,3 +116,23 @@ CapsuleCollider:
   m_Height: 6
   m_Direction: 1
   m_Center: {x: 0, y: 3, z: 0}
+--- !u!205 &5014082323785448406
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8139929497012456844}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.9064994, y: 5.6007853, z: -2.6990561}
+  m_Size: 12.129768
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.031759366
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4413509658453296930}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

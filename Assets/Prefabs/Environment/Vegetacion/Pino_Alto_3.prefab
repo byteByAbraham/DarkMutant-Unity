@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6705999815891672821}
   - component: {fileID: 7123780195233463869}
   - component: {fileID: 4931019638421784370}
+  - component: {fileID: 6558202786739193261}
   m_Layer: 0
   m_Name: Pino_Alto_3
   m_TagString: Untagged
@@ -116,3 +117,23 @@ CapsuleCollider:
   m_Height: 10
   m_Direction: 1
   m_Center: {x: 0, y: 5, z: 0}
+--- !u!205 &6558202786739193261
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639076341819231001}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.21403027, y: 9.52417, z: -0.13482523}
+  m_Size: 19.681553
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.028565325
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7123780195233463869}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
