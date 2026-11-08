@@ -8279,6 +8279,72 @@ MonoBehaviour:
   keysTabButton: {fileID: 0}
   closeVisualArchiveButton: {fileID: 0}
   closeVisualReaderButton: {fileID: 1805205166}
+--- !u!1 &458947101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 458947104}
+  - component: {fileID: 458947103}
+  - component: {fileID: 458947102}
+  m_Layer: 0
+  m_Name: WeatherShelter_cabin01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &458947102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458947101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269913b17414cb94a8f8e03a0764f522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherShelterZone
+--- !u!65 &458947103
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458947101}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.888718, y: 8.6, z: 13.657654}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &458947104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458947101}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.26720306, z: -0, w: 0.9636403}
+  m_LocalPosition: {x: 86.09, y: 14.3, z: 159.76}
+  m_LocalScale: {x: 0.6833489, y: 0.9317548, z: 0.5504173}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 30.996, z: 0}
 --- !u!1 &463873678
 GameObject:
   m_ObjectHideFlags: 0
@@ -26163,7 +26229,7 @@ MonoBehaviour:
   maxVolume: 0.6
   volumeSmoothing: 3
   shelteredAudioMultiplier: 0.12
-  suppressRainParticlesInShelter: 0
+  suppressRainParticlesInShelter: 1
   changeFog: 1
   rainFogDensity: 0.08
 --- !u!4 &1218405819
@@ -45369,3 +45435,4 @@ SceneRoots:
   - {fileID: 1546459267}
   - {fileID: 1397170913}
   - {fileID: 342592952}
+  - {fileID: 458947104}
