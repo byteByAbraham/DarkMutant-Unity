@@ -20290,6 +20290,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 918231014}
   m_CullTransparentMesh: 1
+--- !u!1 &928419006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 928419008}
+  - component: {fileID: 928419007}
+  m_Layer: 0
+  m_Name: ProgressionDirector_World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &928419007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928419006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e61ba47ede6010743a72dffb2c5fb261, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ProgressionDirector
+  campaignId: world01
+  steps:
+  - id: find_first_key
+    objective: Encuentra la llave de la primera cabana.
+    requirements:
+    - kind: 0
+      id: key.world.cabin01
+  - id: open_first_door
+    objective: Abre la puerta de la primera cabana.
+    requirements:
+    - kind: 4
+      id: door.world.cabin01
+  - id: explore_world_draft
+    objective: Explora el bosque y busca la siguiente pista. (Objetivo provisional)
+    requirements: []
+  controlObjectiveText: 1
+  announceCompletedSteps: 0
+--- !u!4 &928419008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928419006}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &931576280
 GameObject:
   m_ObjectHideFlags: 0
@@ -45566,3 +45627,4 @@ SceneRoots:
   - {fileID: 1397170913}
   - {fileID: 342592952}
   - {fileID: 458947104}
+  - {fileID: 928419008}
