@@ -20331,8 +20331,18 @@ MonoBehaviour:
     requirements:
     - kind: 4
       id: door.world.cabin01
-  - id: explore_world_draft
-    objective: Explora el bosque y busca la siguiente pista. (Objetivo provisional)
+  - id: find_second_key
+    objective: Encuentra la llave de la segunda cabana.
+    requirements:
+    - kind: 0
+      id: key.world.cabin02
+  - id: open_second_door
+    objective: Abre la puerta de la segunda cabana.
+    requirements:
+    - kind: 4
+      id: door.world.cabin02
+  - id: explore_third_cabin_draft
+    objective: Explora el bosque y encuentra el camino a la tercera cabana. (Provisional)
     requirements: []
   controlObjectiveText: 1
   announceCompletedSteps: 0
@@ -30364,12 +30374,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.DoorInteractable
   objectName: Object
   prompt: Interactuar
-  doorId: door.world.forest01
+  doorId: door.world.cabin03
   hinge: {fileID: 1383714788}
   openAngle: 85
   rotationSpeed: 120
   requiresKey: 0
-  requiredKeyId: key.world.cabin02
+  requiredKeyId: key.world.cabin03
   lockedMessage: "La puerta est\xE1 cerrada. Necesitas una llave."
   unlockedMessage: Has desbloqueado la puerta.
   requiresCode: 0
