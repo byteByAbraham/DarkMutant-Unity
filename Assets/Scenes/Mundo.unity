@@ -17,7 +17,7 @@ RenderSettings:
   m_Fog: 1
   m_FogColor: {r: 0.11764703, g: 0.16470584, b: 0.24313721, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.03
+  m_FogDensity: 0.15
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.07450979, g: 0.10588232, b: 0.1705882, a: 1}
@@ -8975,7 +8975,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 0.5294118, g: 0.8078432, b: 0.9215687, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -9979,8 +9979,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
-  m_Range: 12
+  m_Intensity: 20
+  m_Range: 24
   m_SpotAngle: 45
   m_InnerSpotAngle: 20
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -10953,7 +10953,7 @@ Transform:
   m_GameObject: {fileID: 555342178}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 198.5, y: 12.5, z: 152.28}
+  m_LocalPosition: {x: 198.5, y: 10.972, z: 152.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -26088,7 +26088,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherController
   transitionSeconds: 8
   debugStartRaining: 0
-  rainParticles: {fileID: 0}
+  rainParticles: {fileID: 1546459268}
   maxEmissionRate: 800
   followPlayer: 1
   followOffset: {x: 0, y: 12, z: 0}
@@ -26098,7 +26098,7 @@ MonoBehaviour:
   shelteredAudioMultiplier: 0.12
   suppressRainParticlesInShelter: 0
   changeFog: 1
-  rainFogDensity: 0.05
+  rainFogDensity: 0.08
 --- !u!4 &1218405819
 Transform:
   m_ObjectHideFlags: 0
@@ -30110,6 +30110,76 @@ RectTransform:
   m_AnchoredPosition: {x: 886.50714, y: -34.44976}
   m_SizeDelta: {x: 36.74641, y: 36.74641}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &1397170910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1397170913}
+  - component: {fileID: 1397170912}
+  - component: {fileID: 1397170911}
+  m_Layer: 0
+  m_Name: RainStartTrigger_World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1397170911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397170910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a599667f86007be4b957a17fdcd4184c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherEventTrigger
+  action: 0
+  requiredProgressFlag: 
+  onlyOnce: 1
+  eventId: forest.rain.start
+--- !u!65 &1397170912
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397170910}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 3, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1397170913
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397170910}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 193.3, y: 11, z: 151.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1401507746
 GameObject:
   m_ObjectHideFlags: 0
@@ -33536,6 +33606,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541272763}
   m_CullTransparentMesh: 1
+--- !u!1001 &1546459267
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6640573998764491518, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_Name
+      value: RainParticles_World
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 206.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 49.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 150.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8021976248277811473, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+--- !u!198 &1546459268 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6880067938189150773, guid: 07878b20e05badc4cb53269471863e65, type: 3}
+  m_PrefabInstance: {fileID: 1546459267}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1547508810
 GameObject:
   m_ObjectHideFlags: 0
@@ -36318,8 +36450,8 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
-  m_Antialiasing: 0
+  m_RenderPostProcessing: 1
+  m_Antialiasing: 2
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
@@ -41748,11 +41880,11 @@ MonoBehaviour:
   skyboxMaterial: {fileID: 2100000, guid: b4d9566bdf7fd1d4ea62c10092596b93, type: 2}
   moonLight: {fileID: 493657517}
   syncFog: 1
-  fogDensity: 0.03
+  fogDensity: 0.15
   syncAmbient: 1
   ambientIntensity: 1
   moonLightColor: {r: 0.5294118, g: 0.8078432, b: 0.9215687, a: 1}
-  moonLightIntensity: 1
+  moonLightIntensity: 0.1
   rotationSpeed: 0.5
   animateRotation: 1
   enableLightning: 1
@@ -45167,3 +45299,5 @@ SceneRoots:
   - {fileID: 1110305364}
   - {fileID: 753191538}
   - {fileID: 1520059154}
+  - {fileID: 1546459267}
+  - {fileID: 1397170913}
