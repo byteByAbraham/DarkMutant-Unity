@@ -436,7 +436,6 @@ namespace DarkMutant
             lastKnownPosition = position;
             stateTimer = 0f;
             investigationTravelTimer = 0f;
-            sightTimer = 0f;
             State = CreatureState.Investigate;
             agent.isStopped = false;
             MoveTo(investigationPosition);

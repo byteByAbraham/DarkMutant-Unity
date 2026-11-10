@@ -52,9 +52,13 @@ namespace DarkMutant
 
         [Header("Imágenes (cámbialas por tus propias imágenes)")]
         [SerializeField] private Sprite defaultKeyArt;
-        [SerializeField] private Sprite defaultNoteArt;
+        [SerializeField] private Sprite defaultNoteArt; // compatibilidad con Canvas existente
+        [SerializeField] private Sprite defaultFuseArt;
+        [SerializeField] private Sprite defaultFlashlightArt;
         [SerializeField] private Sprite keyIcon;
-        [SerializeField] private Sprite noteIcon;
+        [SerializeField] private Sprite noteIcon; // compatibilidad
+        [SerializeField] private Sprite fuseIcon;
+        [SerializeField] private Sprite flashlightIcon;
         [Tooltip("Imagen propia para una llave o documento concreto, según su id (keyId / noteId del pickup).")]
         [SerializeField] private ItemArt[] itemArt = new ItemArt[0];
 
@@ -63,6 +67,7 @@ namespace DarkMutant
         [SerializeField] private Color tabIdleColor = new Color(0.47f, 0.55f, 0.63f, 1f);
 
         private readonly List<InventoryRowView> rows = new List<InventoryRowView>();
+        private readonly List<ArchiveEntry> objectEntries = new List<ArchiveEntry>();
         private IReadOnlyList<ArchiveEntry> entries;
         private int tab;
         private int selected;
@@ -110,8 +115,7 @@ namespace DarkMutant
             bool prev, next, up, down, examine;
             ReadInput(out prev, out next, out up, out down, out examine);
 
-            if (prev) SetTab(Mathf.Max(0, tab - 1));
-            else if (next) SetTab(Mathf.Min(Mathf.Max(0, tabButtons.Length - 1), tab + 1));
+            // Una sola sección de Objetos: Q/E ya no cambian pestañas.
             if (up) Select(selected - 1);
             if (down) Select(selected + 1);
             if (examine) ToggleExamine();
@@ -141,21 +145,22 @@ namespace DarkMutant
 
         public void SetTab(int index)
         {
-            tab = Mathf.Clamp(index, 0, Mathf.Max(0, tabButtons.Length - 1));
+            tab = 0;
             StopExamining();
-            entries = tab == 0 ? GameProgress.Keys : GameProgress.Notes;
-
+            objectEntries.Clear();
+            objectEntries.Add(new ArchiveEntry("item.flashlight", "Linterna", "Tu linterna. Necesita baterias para funcionar."));
+            foreach (ArchiveEntry entry in GameProgress.Keys) objectEntries.Add(entry);
+            entries = objectEntries;
+            // Mantener los objetos de UI existentes sin reconstruir el Canvas.
+            for (int i = 0; i < tabButtons.Length; i++)
+                if (tabButtons[i] != null) tabButtons[i].gameObject.SetActive(i == 0);
             for (int i = 0; i < tabLabels.Length; i++)
-                if (tabLabels[i] != null) tabLabels[i].color = i == tab ? tabActiveColor : tabIdleColor;
-
-            if (tabUnderline != null && tab < tabButtons.Length && tabButtons[tab] != null)
             {
-                RectTransform target = (RectTransform)tabButtons[tab].transform;
-                Vector2 pos = tabUnderline.anchoredPosition;
-                pos.x = target.anchoredPosition.x;
-                tabUnderline.anchoredPosition = pos;
+                if (tabLabels[i] == null) continue;
+                tabLabels[i].text = i == 0 ? "OBJETOS" : "";
+                tabLabels[i].color = tabActiveColor;
             }
-
+            if (tabUnderline != null) tabUnderline.gameObject.SetActive(false);
             RebuildRows();
             Select(0);
         }
@@ -172,7 +177,7 @@ namespace DarkMutant
                 return;
             }
 
-            Sprite icon = tab == 0 ? keyIcon : noteIcon;
+            Sprite icon = keyIcon;
             for (int i = 0; i < entries.Count; i++)
             {
                 int index = i;
@@ -180,7 +185,14 @@ namespace DarkMutant
                 row.gameObject.name = "Row_" + (string.IsNullOrWhiteSpace(entries[i].Id) ? i.ToString() : entries[i].Id);
                 row.gameObject.SetActive(true);
                 if (row.Label != null) row.Label.text = string.IsNullOrWhiteSpace(entries[i].Title) ? "Sin título" : entries[i].Title;
-                if (row.Icon != null && icon != null) row.Icon.sprite = icon;
+                if (row.Icon != null)
+                {
+                    string id = entries[i].Id ?? "";
+                    Sprite rowIcon = id.StartsWith("fuse.", StringComparison.OrdinalIgnoreCase) ? fuseIcon :
+                        id == "item.flashlight" ? flashlightIcon : keyIcon;
+                    if (rowIcon == null) rowIcon = icon;
+                    if (rowIcon != null) row.Icon.sprite = rowIcon;
+                }
                 if (row.Button != null)
                 {
                     row.Button.onClick.RemoveAllListeners();
@@ -198,7 +210,7 @@ namespace DarkMutant
             if (emptyText != null)
             {
                 emptyText.gameObject.SetActive(!any);
-                emptyText.text = tab == 0 ? "Todavía no has encontrado llaves." : "Todavía no has encontrado documentos.";
+                emptyText.text = "No tienes objetos.";
             }
             if (detailGroup != null) detailGroup.SetActive(any);
             if (examineButton != null) examineButton.gameObject.SetActive(any);
@@ -227,7 +239,13 @@ namespace DarkMutant
             if (artImage != null)
             {
                 Sprite art = FindArt(entry.Id);
-                if (art == null) art = tab == 0 ? defaultKeyArt : defaultNoteArt;
+                if (art == null)
+                {
+                    string id = entry.Id ?? "";
+                    art = id.StartsWith("fuse.", StringComparison.OrdinalIgnoreCase) ? defaultFuseArt :
+                        id == "item.flashlight" ? defaultFlashlightArt : defaultKeyArt;
+                    if (art == null) art = defaultKeyArt;
+                }
                 artImage.sprite = art;
                 artImage.enabled = art != null;
             }
@@ -290,7 +308,7 @@ namespace DarkMutant
 
         private void ApplyExamineVisuals()
         {
-            bool document = tab == 1;
+            bool document = false;
             bool reading = examining && document;
             if (readerGroup != null) readerGroup.SetActive(reading);
             if (artRect != null)

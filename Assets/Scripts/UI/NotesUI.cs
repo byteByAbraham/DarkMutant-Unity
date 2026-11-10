@@ -88,7 +88,7 @@ namespace DarkMutant
         {
             GameStateManager manager = GameStateManager.Instance;
             if (manager == null || manager.State != GameState.Playing) return;
-            showingKeys = false;
+            showingKeys = true;
             RefreshArchive();
             if (!manager.OpenReading()) return;
             readerWasOpen = false;
@@ -97,12 +97,12 @@ namespace DarkMutant
             if (archivePanel != null) { archivePanel.SetActive(true); archivePanel.transform.SetAsLastSibling(); }
         }
 
-        public void ShowNotes() { showingKeys = false; RefreshArchive(); }
+        public void ShowNotes() { showingKeys = true; RefreshArchive(); }
         public void ShowKeys() { showingKeys = true; RefreshArchive(); }
 
         private void RefreshArchive()
         {
-            IReadOnlyList<ArchiveEntry> entries = showingKeys ? GameProgress.Keys : GameProgress.Notes;
+            IReadOnlyList<ArchiveEntry> entries = GameProgress.Keys;
             if (archiveCount != null)
                 archiveCount.text = showingKeys ? $"LLAVES ENCONTRADAS: {entries.Count}" : $"DOCUMENTOS ENCONTRADOS: {entries.Count}";
 
@@ -157,7 +157,7 @@ namespace DarkMutant
         private void RefreshLegacyText()
         {
             if (archiveContent == null) return;
-            var entries = showingKeys ? GameProgress.Keys : GameProgress.Notes;
+            var entries = GameProgress.Keys;
             var sb = new System.Text.StringBuilder();
             foreach (ArchiveEntry entry in entries)
                 sb.AppendLine(entry.Title).AppendLine(entry.Body).AppendLine();

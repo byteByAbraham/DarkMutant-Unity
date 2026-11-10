@@ -11,6 +11,8 @@ namespace DarkMutant
 
         [Header("Requisitos opcionales")]
         [SerializeField] private string requiredKeyId;
+        [Tooltip("ID del fusible necesario, por ejemplo fuse.world.lab01. Deja vacio si no requiere fusible.")]
+        [SerializeField] private string requiredFuseId;
         [SerializeField] private string requiredProgressFlag;
 
         [Header("Respuesta")]
@@ -69,7 +71,8 @@ namespace DarkMutant
             failMessage = null;
             if (active) { failMessage = "Este generador ya esta encendido."; return false; }
             if ((!string.IsNullOrWhiteSpace(requiredKeyId) && !GameProgress.HasKey(requiredKeyId)) ||
-                (!string.IsNullOrWhiteSpace(requiredProgressFlag) && !GameProgress.HasFlag(requiredProgressFlag)))
+                (!string.IsNullOrWhiteSpace(requiredProgressFlag) && !GameProgress.HasFlag(requiredProgressFlag)) ||
+                (!string.IsNullOrWhiteSpace(requiredFuseId) && !GameProgress.HasFuse(requiredFuseId)))
             {
                 failMessage = missingRequirementMessage;
                 return false;

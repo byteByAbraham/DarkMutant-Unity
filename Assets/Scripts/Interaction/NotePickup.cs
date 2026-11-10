@@ -14,42 +14,27 @@ namespace DarkMutant
 
         private Renderer[] renderersCache;
         private Collider[] collidersCache;
-        private bool collected;
+        
 
-        public override string Prompt => collected ? string.Empty : "Leer documento";
+        public override string Prompt => "Inspeccionar documento";
 
-        private void Awake()
-        {
-            renderersCache = GetComponentsInChildren<Renderer>(true);
-            collidersCache = GetComponentsInChildren<Collider>(true);
-        }
-
-        private void OnEnable() => GameProgress.Restored += Refresh;
-        private void Start() => Refresh();
-        private void OnDisable() => GameProgress.Restored -= Refresh;
-
-        private void Refresh()
-        {
-            collected = GameProgress.HasNote(noteId) || GameProgress.HasFlag(GameProgress.PickupFlag(noteId));
-            if (!hideAfterPickup) return;
-            foreach (Renderer r in renderersCache) if (r != null) r.enabled = !collected;
-            foreach (Collider c in collidersCache) if (c != null) c.enabled = !collected;
-        }
-
+        // Las notas permanecen en el escenario: no se recogen ni se archivan.
+        // Solo se registra que se inspeccionaron, para permitir objetivos y guardado.
         public override bool CanInteract(PlayerRig player, out string failMessage)
         {
-            failMessage = collected ? "Este documento ya fue recogido." : null;
-            return !collected;
+            failMessage = null;
+            return player != null;
         }
 
         public override void Interact(PlayerRig player)
         {
-            if (player == null || collected || string.IsNullOrWhiteSpace(noteId)) return;
-            if (!GameProgress.AddNote(new ArchiveEntry(noteId, noteTitle, noteBody))) return;
-            GameProgress.SetFlag(GameProgress.PickupFlag(noteId));
+            if (player == null) return;
             GameEvents.ShowReader(noteTitle, noteBody);
-            if (!string.IsNullOrWhiteSpace(objectiveAfterPickup)) GameProgress.SetObjective(objectiveAfterPickup);
-            Refresh();
+            if (!string.IsNullOrWhiteSpace(noteId))
+                GameProgress.SetFlag(GameProgress.NoteReadFlag(noteId));
+            if (!string.IsNullOrWhiteSpace(objectiveAfterPickup))
+                GameProgress.SetObjective(objectiveAfterPickup);
         }
+
     }
 }

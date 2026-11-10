@@ -6,7 +6,7 @@ namespace DarkMutant
     public static class GameFlow
     {
         public static string MenuScene = "MainMenu";
-        public static string GameScene = "MecanicasTesting";
+        public static string GameScene = "Mundo";
         private static SaveData pendingContinue;
         public static SaveData ConsumePendingContinue()
         {
