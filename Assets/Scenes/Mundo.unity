@@ -2415,6 +2415,138 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ReferenceFrameFitter
   frame: {fileID: 943859859}
   designSize: {x: 1920, y: 1080}
+--- !u!1 &124490058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 124490063}
+  - component: {fileID: 124490062}
+  - component: {fileID: 124490061}
+  - component: {fileID: 124490060}
+  - component: {fileID: 124490059}
+  m_Layer: 0
+  m_Name: Fuse_World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &124490059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124490058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66b8324aba5c6834a80297519b3ff30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FusePickup
+  objectName: Object
+  prompt: Recoger
+  fuseId: fuse.world.lab01
+  fuseTitle: Fusible
+  fuseDescription: Permite activar un generador.
+  hideAfterPickup: 1
+  objectiveAfterPickup: 
+--- !u!23 &124490060
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124490058}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &124490061
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124490058}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &124490062
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124490058}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &124490063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124490058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 201.98, y: 10.2, z: 153.31}
+  m_LocalScale: {x: 0.18, y: 0.12, z: 0.35}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &124995490
 GameObject:
   m_ObjectHideFlags: 0
@@ -7293,6 +7425,138 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 389525320}
   m_CullTransparentMesh: 1
+--- !u!1 &389895472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 389895477}
+  - component: {fileID: 389895476}
+  - component: {fileID: 389895475}
+  - component: {fileID: 389895474}
+  - component: {fileID: 389895473}
+  m_Layer: 0
+  m_Name: InspectableImage_World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &389895473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389895472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86f0ac7c5f46a1d4fb0dbc4b0504f69b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ImageInspectInteractable
+  objectName: Object
+  prompt: Interactuar
+  inspectionImage: {fileID: 21300000, guid: d9fc50bacf4bc4e4498211dd21821510, type: 3}
+  imageTitle: Fotografia
+  imageId: image.world.01
+  recordInspection: 1
+--- !u!23 &389895474
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389895472}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6a387d1b12e3a0640a8e0c1113250500, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &389895475
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389895472}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!33 &389895476
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389895472}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &389895477
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389895472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.03154191, y: -0.48313394, z: 0.017419856, w: 0.8748047}
+  m_LocalPosition: {x: 193.775, y: 11.417, z: 151.126}
+  m_LocalScale: {x: 0.531304, y: 0.36527148, z: 0.66413}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 4.13, y: -57.822, z: 0}
 --- !u!1 &402332370
 GameObject:
   m_ObjectHideFlags: 0
@@ -9560,12 +9824,20 @@ PrefabInstance:
       value: Generator_World_forest01
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: prompt
+      value: Activar
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorId
-      value: generator.world.forest01
+      value: generator.world.lab01
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorName
       value: generador del bosque
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: requiredFuseId
+      value: fuse.world.lab01
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: objectiveAfterActivation
@@ -38508,8 +38780,12 @@ MonoBehaviour:
   closeButton: {fileID: 2096364750}
   defaultKeyArt: {fileID: 21300000, guid: eee1d83b4f0fd58469dfc79a198d88c7, type: 3}
   defaultNoteArt: {fileID: 21300000, guid: dc7060d5b278e55448aaabba6315dc93, type: 3}
+  defaultFuseArt: {fileID: 0}
+  defaultFlashlightArt: {fileID: 0}
   keyIcon: {fileID: 21300000, guid: b42d87d66f8dbbf418dfffaff2f169f1, type: 3}
   noteIcon: {fileID: 21300000, guid: 62b94886efcb0ac4294b6890bc4cbb6a, type: 3}
+  fuseIcon: {fileID: 0}
+  flashlightIcon: {fileID: 0}
   itemArt: []
   tabActiveColor: {r: 0.62, g: 0.86, b: 1, a: 1}
   tabIdleColor: {r: 0.47, g: 0.55, b: 0.63, a: 1}
@@ -45638,3 +45914,5 @@ SceneRoots:
   - {fileID: 342592952}
   - {fileID: 458947104}
   - {fileID: 928419008}
+  - {fileID: 124490063}
+  - {fileID: 389895477}
