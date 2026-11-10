@@ -89,6 +89,11 @@ namespace DarkMutant
         }
 
         public static string PickupFlag(string id) => "pickup:" + id;
+        public static string NoteReadFlag(string id) => "note.read:" + id;
+        // Fusibles y llaves comparten el listado persistente de objetos para mantener
+        // compatibilidad con los guardados y checkpoints existentes.
+        public static bool HasFuse(string id) => !string.IsNullOrWhiteSpace(id) && HasKey(id);
+        public static bool AddFuse(ArchiveEntry entry) => AddKey(entry);
         public static string DoorUnlockedFlag(string id) => "door.unlocked:" + id;
         public static string DoorOpenFlag(string id) => "door.open:" + id;
 

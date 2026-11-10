@@ -26,7 +26,7 @@ namespace DarkMutant
             switch (kind)
             {
                 case ProgressRequirementKind.Key: return GameProgress.HasKey(id);
-                case ProgressRequirementKind.Note: return GameProgress.HasNote(id);
+                case ProgressRequirementKind.Note: return GameProgress.HasFlag(GameProgress.NoteReadFlag(id)) || GameProgress.HasNote(id);
                 case ProgressRequirementKind.Flag: return GameProgress.HasFlag(id);
                 case ProgressRequirementKind.DoorUnlocked:
                     return GameProgress.HasFlag(GameProgress.DoorUnlockedFlag(id));
