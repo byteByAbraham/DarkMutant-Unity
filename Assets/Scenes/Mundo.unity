@@ -27022,6 +27022,11 @@ MonoBehaviour:
   noPowerMessage: Sin energia. Activa los generadores.
   objectiveAfterFirstOpen: Explora el mundo.
   noiseRadius: 0
+  openClip: {fileID: 8300000, guid: 2a75db5bdbc1ba74d97c507de2facb0f, type: 3}
+  closeClip: {fileID: 8300000, guid: 17a8f1c1e19b4784f83f855cd84559ac, type: 3}
+  doorVolume: 0.85
+  openPitch: 1
+  closePitch: 1
 --- !u!1 &1247887867
 GameObject:
   m_ObjectHideFlags: 0
@@ -30673,10 +30678,15 @@ MonoBehaviour:
   codeLockedMessage: La puerta tiene un candado numerico.
   requiresPower: 1
   requiredGeneratorIds:
-  - generator.world.forest01
+  - generator.world.lab01
   noPowerMessage: Sin energia. Activa los generadores.
   objectiveAfterFirstOpen: Explora el mundo.
   noiseRadius: 0
+  openClip: {fileID: 8300000, guid: 2a75db5bdbc1ba74d97c507de2facb0f, type: 3}
+  closeClip: {fileID: 8300000, guid: 17a8f1c1e19b4784f83f855cd84559ac, type: 3}
+  doorVolume: 0.85
+  openPitch: 1
+  closePitch: 1
 --- !u!4 &1394654474
 Transform:
   m_ObjectHideFlags: 0
@@ -45809,6 +45819,11 @@ MonoBehaviour:
   noPowerMessage: Sin energia. Activa los generadores.
   objectiveAfterFirstOpen: Explora el mundo.
   noiseRadius: 0
+  openClip: {fileID: 8300000, guid: 2a75db5bdbc1ba74d97c507de2facb0f, type: 3}
+  closeClip: {fileID: 8300000, guid: 17a8f1c1e19b4784f83f855cd84559ac, type: 3}
+  doorVolume: 0.85
+  openPitch: 1
+  closePitch: 1
 --- !u!1 &3000000014
 GameObject:
   m_ObjectHideFlags: 0
