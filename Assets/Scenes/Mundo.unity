@@ -11428,6 +11428,7 @@ GameObject:
   - component: {fileID: 555342191}
   - component: {fileID: 555342190}
   - component: {fileID: 555342192}
+  - component: {fileID: 555342193}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -11773,6 +11774,28 @@ MonoBehaviour:
   pulseStartAt: 0.4
   fadeInSeconds: 2.5
   fadeOutSeconds: 3.5
+  creature: {fileID: 1731413400}
+--- !u!114 &555342193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555342178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d095d34f0cfc1e4883c7c93a36d7a30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.PlayerFearBreathingAudio
+  fearBreathing: {fileID: 8300000, guid: 15b19076e6cea5042a2ed6fa9d5df011, type: 3}
+  maxVolume: 0.8
+  nearDistance: 10
+  farDistance: 22
+  startAtIntensity: 0.22
+  chaseMinimumIntensity: 0.65
+  hiddenVolumeMultiplier: 0.55
+  fadeInSeconds: 1.8
+  fadeOutSeconds: 3
   creature: {fileID: 1731413400}
 --- !u!1 &559203039
 GameObject:
