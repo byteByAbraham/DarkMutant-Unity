@@ -12,6 +12,10 @@ namespace DarkMutant
         [SerializeField] private string objectiveAfterPickup;
         [SerializeField] private bool hideAfterPickup = true;
 
+        [Header("Sonido al recoger")]
+        [SerializeField] private AudioClip pickupClip;
+        [SerializeField, Range(0f, 1f)] private float pickupVolume = 0.85f;
+
         private Renderer[] renderersCache;
         private Collider[] collidersCache;
         private bool collected;
@@ -53,6 +57,7 @@ namespace DarkMutant
             if (player == null || collected || string.IsNullOrWhiteSpace(keyId)) return;
             if (!GameProgress.AddKey(new ArchiveEntry(keyId, keyTitle, keyDescription))) return;
             GameProgress.SetFlag(GameProgress.PickupFlag(keyId));
+            if (pickupClip != null) AudioSource.PlayClipAtPoint(pickupClip, player.transform.position, pickupVolume);
             GameEvents.ShowMessage("Llave obtenida: " + keyTitle);
             if (!string.IsNullOrWhiteSpace(objectiveAfterPickup)) GameProgress.SetObjective(objectiveAfterPickup);
             Refresh();

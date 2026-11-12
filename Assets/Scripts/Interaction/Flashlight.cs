@@ -17,6 +17,11 @@ namespace DarkMutant
         [Header("Controls")]
         [SerializeField] private InputActionReference flashlightAction;
 
+        [Header("Sonidos de linterna")]
+        [SerializeField] private AudioClip turnOnClip;
+        [SerializeField] private AudioClip turnOffClip;
+        [SerializeField, Range(0f, 1f)] private float toggleVolume = 0.85f;
+
         public const float DetectionRange = 8f;
 
         private BatteryModel battery;
@@ -101,7 +106,7 @@ namespace DarkMutant
                 return;
             }
 
-            SetOn(!isOn);
+            SetOn(!isOn, playToggleSound: true);
         }
 
         public void AddCharge(float percent)
@@ -131,7 +136,7 @@ namespace DarkMutant
             ApplyLights();
         }
 
-        private void SetOn(bool value)
+        private void SetOn(bool value, bool playToggleSound = false)
         {
             if (isOn == value) return;
 
@@ -139,6 +144,15 @@ namespace DarkMutant
 
             ApplyLights();
             Toggled?.Invoke(isOn);
+
+            // Reproducir solo cambios provocados por el jugador, no por
+            // quedarse sin bateria o esconderse (ForceOff).
+            if (playToggleSound)
+            {
+                AudioClip clip = isOn ? turnOnClip : turnOffClip;
+                if (clip != null)
+                    AudioSource.PlayClipAtPoint(clip, transform.position, toggleVolume);
+            }
         }
 
         private void ApplyLights()

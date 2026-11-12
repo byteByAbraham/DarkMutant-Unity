@@ -20,6 +20,13 @@ namespace DarkMutant
         [SerializeField] private float volumeSmoothing = 3f;
         [SerializeField, Range(0f, 1f)] private float shelteredAudioMultiplier = 0.12f;
 
+        [Header("Balance durante persecuciones")]
+        [SerializeField] private bool lowerRainDuringChase = true;
+        [SerializeField, Range(0f, 1f)] private float chaseRainMultiplier = 0.65f;
+        [SerializeField, Min(0f)] private float chaseFadeOutSeconds = 1.2f;
+        [SerializeField, Min(0f)] private float chaseFadeInSeconds = 2.5f;
+        [SerializeField] private CreatureAI creature;
+
         [Header("Indoor / Outdoor")]
         [SerializeField] private bool suppressRainParticlesInShelter = true;
 
@@ -27,6 +34,7 @@ namespace DarkMutant
         [SerializeField] private bool changeFog = true;
         [SerializeField] private float rainFogDensity = 0.05f;
 
+        private float chaseMix = 1f;
         private float intensity;
         private float targetIntensity;
         private float baseFogDensity;
@@ -127,7 +135,7 @@ namespace DarkMutant
             if (rainAudio != null)
             {
                 float shelterScale = IsPlayerSheltered() ? shelteredAudioMultiplier : 1f;
-                rainAudio.volume = raining ? maxVolume * GameSettings.AmbientVolume * shelterScale : 0f;
+                rainAudio.volume = raining ? maxVolume * GameSettings.AmbientVolume * shelterScale * chaseMix : 0f;
 
                 if (raining && !rainAudio.isPlaying) rainAudio.Play();
                 if (!raining && rainAudio.isPlaying) rainAudio.Stop();
@@ -159,7 +167,7 @@ namespace DarkMutant
             if (rainAudio == null) return;
 
             float shelterScale = IsPlayerSheltered() ? shelteredAudioMultiplier : 1f;
-            float target = maxVolume * intensity * GameSettings.AmbientVolume * shelterScale;
+            float target = maxVolume * intensity * GameSettings.AmbientVolume * shelterScale * chaseMix;
 
             if (target > 0.001f && !rainAudio.isPlaying)
                 rainAudio.Play();

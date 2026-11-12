@@ -33,9 +33,19 @@ namespace DarkMutant
         [SerializeField] private string objectiveAfterFirstOpen;
         [SerializeField] private float noiseRadius = 0f;
 
+        [Header("Sonidos de puerta")]
+        [SerializeField] private AudioClip openClip;
+        [SerializeField] private AudioClip closeClip;
+        [SerializeField, Range(0f, 1f)] private float doorVolume = 0.85f;
+        [Tooltip("Velocidad del sonido al abrir. 1 = original; mas de 1 = mas rapido y agudo.")]
+        [SerializeField, Range(0.5f, 2f)] private float openPitch = 1f;
+        [Tooltip("Velocidad del sonido al cerrar. 1 = original; mas de 1 = mas rapido y agudo.")]
+        [SerializeField, Range(0.5f, 2f)] private float closePitch = 1f;
+
         private Quaternion closedRotation;
         private bool isOpen;
         private bool initialized;
+        private AudioSource doorAudioSource;
 
         public override string Prompt => isOpen ? "Cerrar puerta" : (IsLocked ? "Abrir puerta (cerrada)" : "Abrir puerta");
         private string Id => GameProgress.ResolveId(this, doorId, "door");
@@ -87,6 +97,7 @@ namespace DarkMutant
         {
             GameProgress.Restored -= RestoreFromProgress;
             GameProgress.Changed -= OnProgressChanged;
+            if (doorAudioSource != null) doorAudioSource.Stop();
         }
 
         private void OnProgressChanged()
@@ -112,6 +123,32 @@ namespace DarkMutant
         {
             if (!initialized || hinge == null) return;
             hinge.localRotation = Quaternion.RotateTowards(hinge.localRotation, RotationFor(isOpen), rotationSpeed * Time.deltaTime);
+        }
+
+        private void PlayDoorSound(AudioClip clip, float pitch)
+        {
+            // Una sola fuente por puerta: interrumpir el sonido anterior antes
+            // de reproducir el clip correspondiente al nuevo estado.
+            if (doorAudioSource != null)
+                doorAudioSource.Stop();
+
+            if (clip == null) return;
+
+            if (doorAudioSource == null)
+            {
+                GameObject audioObject = new GameObject("DoorAudio");
+                audioObject.transform.SetParent(hinge != null ? hinge : transform, false);
+                audioObject.transform.localPosition = Vector3.zero;
+                doorAudioSource = audioObject.AddComponent<AudioSource>();
+                doorAudioSource.playOnAwake = false;
+                doorAudioSource.loop = false;
+                doorAudioSource.spatialBlend = 1f;
+            }
+
+            doorAudioSource.clip = clip;
+            doorAudioSource.volume = doorVolume;
+            doorAudioSource.pitch = pitch;
+            doorAudioSource.Play();
         }
 
         public override bool CanInteract(PlayerRig player, out string failMessage)
@@ -157,6 +194,9 @@ namespace DarkMutant
                 GameEvents.ShowMessage(unlockedMessage);
             }
             isOpen = !isOpen;
+            // El audio se dispara solo por la interacción exitosa del jugador,
+            // nunca al restaurar el estado guardado o actualizar el progreso.
+            PlayDoorSound(isOpen ? openClip : closeClip, isOpen ? openPitch : closePitch);
             string openFlag = GameProgress.DoorOpenFlag(Id);
             if (isOpen) GameProgress.SetFlag(openFlag);
             else GameProgress.ClearFlag(openFlag);
@@ -170,6 +210,9 @@ namespace DarkMutant
         {
             rotationSpeed = Mathf.Max(1f, rotationSpeed);
             noiseRadius = Mathf.Max(0f, noiseRadius);
+            doorVolume = Mathf.Clamp01(doorVolume);
+            openPitch = Mathf.Clamp(openPitch, 0.5f, 2f);
+            closePitch = Mathf.Clamp(closePitch, 0.5f, 2f);
             if (requiresPower && (requiredGeneratorIds == null || requiredGeneratorIds.Length == 0))
                 Debug.LogWarning("[Dark Mutant] La puerta requiere energia pero no tiene IDs de generadores configurados.", this);
         }

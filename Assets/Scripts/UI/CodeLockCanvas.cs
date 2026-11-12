@@ -15,6 +15,14 @@ namespace DarkMutant
         [SerializeField] private Button acceptButton;
         [SerializeField] private Button closeButton;
 
+        [Header("Audio del panel numerico")]
+        [SerializeField] private AudioClip digitClip;
+        [SerializeField] private AudioClip errorClip;
+        [SerializeField, Range(0f, 1f)] private float audioVolume = 0.8f;
+        [SerializeField, Range(0.5f, 2f)] private float digitPitch = 1f;
+        [SerializeField, Range(0.5f, 2f)] private float errorPitch = 1f;
+        [SerializeField] private AudioSource panelAudioSource;
+
         private string digits = "";
         private CodeLockInteractable activeLock;
         private bool opened;
@@ -23,6 +31,11 @@ namespace DarkMutant
         private void Awake()
         {
             backHandler = Close;
+            if (panelAudioSource == null) panelAudioSource = GetComponent<AudioSource>();
+            if (panelAudioSource == null) panelAudioSource = gameObject.AddComponent<AudioSource>();
+            panelAudioSource.playOnAwake = false;
+            panelAudioSource.loop = false;
+            panelAudioSource.spatialBlend = 0f; // Sonido de interfaz 2D.
             for (int i = 0; i < digitButtons.Length; i++)
             {
                 int digit = i;
@@ -80,6 +93,7 @@ namespace DarkMutant
         {
             if (!opened || digit < 0 || digit > 9 || digits.Length >= 4) return;
             digits += digit.ToString();
+            PlayPanelSound(digitClip, digitPitch);
             if (feedbackText != null) feedbackText.text = "";
             Refresh();
         }
@@ -98,6 +112,7 @@ namespace DarkMutant
             if (digits.Length != 4)
             {
                 if (feedbackText != null) feedbackText.text = "NECESITAS 4 DIGITOS";
+                PlayPanelSound(errorClip, errorPitch);
                 return;
             }
             if (activeLock != null && activeLock.Submit(digits))
@@ -109,6 +124,7 @@ namespace DarkMutant
             {
                 digits = "";
                 if (feedbackText != null) feedbackText.text = "CODIGO INCORRECTO";
+                PlayPanelSound(errorClip, errorPitch);
                 Refresh();
             }
         }
@@ -120,6 +136,7 @@ namespace DarkMutant
             activeLock = null;
             BackStackUI.Remove(backHandler);
             if (panel != null) panel.SetActive(false);
+            StopPanelSound();
             GameStateManager manager = GameStateManager.Instance;
             if (manager != null && manager.State == GameState.Reading) manager.CloseReading();
         }
@@ -131,6 +148,22 @@ namespace DarkMutant
             activeLock = null;
             BackStackUI.Remove(backHandler);
             if (panel != null) panel.SetActive(false);
+            StopPanelSound();
+        }
+
+        private void PlayPanelSound(AudioClip clip, float pitch)
+        {
+            if (clip == null || panelAudioSource == null) return;
+            panelAudioSource.Stop();
+            panelAudioSource.clip = clip;
+            panelAudioSource.pitch = pitch;
+            panelAudioSource.volume = audioVolume;
+            panelAudioSource.Play();
+        }
+
+        private void StopPanelSound()
+        {
+            if (panelAudioSource != null) panelAudioSource.Stop();
         }
 
         private void Refresh()

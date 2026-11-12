@@ -13,6 +13,9 @@ namespace DarkMutant
         [SerializeField] private string objectiveAfterPickup;
         private Renderer[] visuals;
         private Collider[] colliders;
+        [Header("Sonido al recoger")]
+        [SerializeField] private AudioClip pickupClip;
+        [SerializeField, Range(0f, 1f)] private float pickupVolume = 0.85f;
         private bool picked;
 
         public override string Prompt => picked ? string.Empty : "Recoger fusible";
@@ -41,6 +44,7 @@ namespace DarkMutant
             if (player == null || picked || string.IsNullOrWhiteSpace(fuseId)) return;
             if (!GameProgress.AddFuse(new ArchiveEntry(fuseId, fuseTitle, fuseDescription))) return;
             GameProgress.SetFlag(GameProgress.PickupFlag(fuseId));
+            if (pickupClip != null) AudioSource.PlayClipAtPoint(pickupClip, player.transform.position, pickupVolume);
             GameEvents.ShowMessage("Fusible obtenido: " + fuseTitle);
             if (!string.IsNullOrWhiteSpace(objectiveAfterPickup)) GameProgress.SetObjective(objectiveAfterPickup);
             Refresh();
