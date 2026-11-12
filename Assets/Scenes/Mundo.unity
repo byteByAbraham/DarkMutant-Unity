@@ -9825,6 +9825,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Generator_World_forest01
       objectReference: {fileID: 0}
+    - target: {fileID: 945853710792418336, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: m_Size.x
+      value: 1.1323154
+      objectReference: {fileID: 0}
+    - target: {fileID: 945853710792418336, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: m_Size.y
+      value: 1.5300579
+      objectReference: {fileID: 0}
+    - target: {fileID: 945853710792418336, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: m_Center.x
+      value: 0.003535032
+      objectReference: {fileID: 0}
+    - target: {fileID: 945853710792418336, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: m_Center.y
+      value: 0.78086185
+      objectReference: {fileID: 0}
+    - target: {fileID: 945853710792418336, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: m_Center.z
+      value: -1.2784787e-11
+      objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: prompt
       value: Activar
@@ -9833,6 +9853,14 @@ PrefabInstance:
       propertyPath: generatorId
       value: generator.world.lab01
       objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: runningClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b919566bf01b0db469594bd6b28839ef, type: 3}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: startupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2962179ca357edb4c94a4ba1450bf51e, type: 3}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorName
       value: generador del bosque
