@@ -9854,7 +9854,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: audioVolume
-      value: 1
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorId
@@ -9863,11 +9863,11 @@ PrefabInstance:
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: runningClip
       value: 
-      objectReference: {fileID: 8300000, guid: b919566bf01b0db469594bd6b28839ef, type: 3}
+      objectReference: {fileID: 8300000, guid: f9a4d27af4c2ce74894d24470b687aa9, type: 3}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: startupClip
       value: 
-      objectReference: {fileID: 8300000, guid: 2962179ca357edb4c94a4ba1450bf51e, type: 3}
+      objectReference: {fileID: 8300000, guid: f58d078601f853d49800199614d675d3, type: 3}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorName
       value: generador del bosque
@@ -9875,6 +9875,10 @@ PrefabInstance:
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: requiredFuseId
       value: fuse.world.lab01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: audioMaxDistance
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: objectiveAfterActivation
@@ -11610,7 +11614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.Flashlight
   beam: {fileID: 523788834}
   ambientFallback: {fileID: 1766378946}
-  drainPercentPerSecond: 0.3
+  drainPercentPerSecond: 2
   respawnMinimumPercent: 30
   flashlightAction: {fileID: 1683576369167182236, guid: f830297b34ac8c34fb63e4c5502dc59f, type: 3}
   turnOnClip: {fileID: 8300000, guid: 46578dae9dea3d24abe925510919c002, type: 3}

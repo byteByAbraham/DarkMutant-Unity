@@ -113,7 +113,7 @@ namespace DarkMutant
             generatorAudio.playOnAwake = false;
             generatorAudio.spatialBlend = 1f;
             generatorAudio.minDistance = 1.5f;
-            generatorAudio.rolloffMode = AudioRolloffMode.Logarithmic;
+            generatorAudio.rolloffMode = AudioRolloffMode.Custom;
             generatorAudio.maxDistance = Mathf.Max(1.5f, audioMaxDistance);
             return generatorAudio;
         }
