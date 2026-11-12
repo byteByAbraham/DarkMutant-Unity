@@ -12,6 +12,14 @@ namespace DarkMutant
         [SerializeField, Min(0f)] private float fadeInSeconds = 3f;
         [SerializeField, Min(0f)] private float fadeOutSeconds = 3f;
 
+        [Header("Balance durante persecuciones")]
+        [SerializeField] private bool lowerAmbienceDuringChase = true;
+        [SerializeField, Range(0f, 1f)] private float chaseVolumeMultiplier = 0.35f;
+        [SerializeField, Min(0f)] private float chaseFadeOutSeconds = 1.2f;
+        [SerializeField, Min(0f)] private float chaseFadeInSeconds = 2.5f;
+        [SerializeField] private CreatureAI creature;
+
+        private float chaseMix = 1f;
         private AudioSource ambienceSource;
         private BoxCollider area;
         private float fade;
@@ -77,7 +85,18 @@ namespace DarkMutant
                 ? target
                 : Mathf.MoveTowards(fade, target, Time.deltaTime / seconds);
 
-            ambienceSource.volume = fade * maxVolume * GameSettings.AmbientVolume;
+            if (lowerAmbienceDuringChase && creature == null && inside)
+                creature = FindFirstObjectByType<CreatureAI>();
+
+            bool chasing = lowerAmbienceDuringChase && creature != null &&
+                           creature.State == CreatureState.Chase;
+            float chaseTarget = chasing ? chaseVolumeMultiplier : 1f;
+            float chaseDuration = chasing ? chaseFadeOutSeconds : chaseFadeInSeconds;
+            chaseMix = chaseDuration <= 0f
+                ? chaseTarget
+                : Mathf.MoveTowards(chaseMix, chaseTarget, Time.deltaTime / chaseDuration);
+
+            ambienceSource.volume = fade * maxVolume * chaseMix * GameSettings.AmbientVolume;
 
             if (!inside && fade <= 0f && ambienceSource.isPlaying)
                 ambienceSource.Stop();
@@ -102,6 +121,7 @@ namespace DarkMutant
             if (ambienceSource != null) ambienceSource.Stop();
             pausedByGame = false;
             fade = 0f;
+            chaseMix = 1f;
         }
     }
 }

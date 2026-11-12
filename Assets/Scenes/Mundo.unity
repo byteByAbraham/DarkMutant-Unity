@@ -45543,6 +45543,11 @@ MonoBehaviour:
   maxVolume: 0.61
   fadeInSeconds: 3
   fadeOutSeconds: 3
+  lowerAmbienceDuringChase: 1
+  chaseVolumeMultiplier: 0.35
+  chaseFadeOutSeconds: 1.2
+  chaseFadeInSeconds: 2.5
+  creature: {fileID: 1731413400}
 --- !u!65 &2129529335
 BoxCollider:
   m_ObjectHideFlags: 0
