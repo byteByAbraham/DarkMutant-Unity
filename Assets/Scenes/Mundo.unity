@@ -9850,6 +9850,10 @@ PrefabInstance:
       value: Activar
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: audioVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: generatorId
       value: generator.world.lab01
       objectReference: {fileID: 0}
@@ -37643,11 +37647,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e8046762f67eff4f9a82473f6322ba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.CreatureAudioCues
-  ambientBreathing: {fileID: 8300000, guid: 3f64f634945ed1a4e9839959f4a7dd5c, type: 3}
-  investigatingBreathing: {fileID: 8300000, guid: 7848d23f7a5e493479415448bca4d277, type: 3}
-  chasingBreathing: {fileID: 8300000, guid: e9d9eaf5f4436bb45888fa847524352f, type: 3}
-  chaseAlert: {fileID: 8300000, guid: ed65c2488cefb8547a38e84da262f271, type: 3}
-  footstep: {fileID: 8300000, guid: 0c28df5170723f14a83b8e1b8b037f15, type: 3}
+  ambientBreathing: {fileID: 8300000, guid: 2de8e5bfa5c248df9711c306b26fb0a8, type: 3}
+  investigatingBreathing: {fileID: 8300000, guid: 2de8e5bfa5c248df9711c306b26fb0a8, type: 3}
+  chasingBreathing: {fileID: 8300000, guid: fc08935f17f84afe8626d87b2d9f4260, type: 3}
+  chaseAlert: {fileID: 8300000, guid: fc08935f17f84afe8626d87b2d9f4260, type: 3}
+  footstep: {fileID: 8300000, guid: 6b5574ca8018472c9598d563886d3ab0, type: 3}
   voiceVolume: 0.55
   footstepVolume: 0.45
   minDistance: 1.5

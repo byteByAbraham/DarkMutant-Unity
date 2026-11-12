@@ -9,7 +9,7 @@ namespace DarkMutant
     [RequireComponent(typeof(CreatureAI))]
     public sealed class CreatureAudioCues : MonoBehaviour
     {
-        [Header("Clips provisionales; sustituibles por audio final")]
+        [Header("Audios")]
         [SerializeField] private AudioClip ambientBreathing;
         [SerializeField] private AudioClip investigatingBreathing;
         [SerializeField] private AudioClip chasingBreathing;
