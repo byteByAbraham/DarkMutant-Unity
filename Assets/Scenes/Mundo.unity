@@ -11614,7 +11614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.Flashlight
   beam: {fileID: 523788834}
   ambientFallback: {fileID: 1766378946}
-  drainPercentPerSecond: 2
+  drainPercentPerSecond: 0.3
   respawnMinimumPercent: 30
   flashlightAction: {fileID: 1683576369167182236, guid: f830297b34ac8c34fb63e4c5502dc59f, type: 3}
   turnOnClip: {fileID: 8300000, guid: 46578dae9dea3d24abe925510919c002, type: 3}
@@ -11797,7 +11797,7 @@ MonoBehaviour:
   farDistance: 22
   startAtIntensity: 0.22
   chaseMinimumIntensity: 0.65
-  hiddenVolumeMultiplier: 0.55
+  hiddenVolumeMultiplier: 0.73
   fadeInSeconds: 1.8
   fadeOutSeconds: 3
   creature: {fileID: 1731413400}
@@ -20975,6 +20975,11 @@ MonoBehaviour:
   playOnStart: 1
   fadeInSeconds: 3
   fadeOutSeconds: 2
+  lowerMusicDuringChase: 1
+  chaseMusicMultiplier: 0.2
+  chaseFadeOutSeconds: 1.2
+  chaseFadeInSeconds: 3
+  creature: {fileID: 1731413400}
 --- !u!4 &934228634
 Transform:
   m_ObjectHideFlags: 0

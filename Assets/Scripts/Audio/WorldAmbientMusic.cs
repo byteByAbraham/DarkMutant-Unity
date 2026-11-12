@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace DarkMutant
 {
-    /// <summary>
-    /// Música ambiental de Mundo. No reemplaza ni controla sonidos de clima o gameplay.
-    /// Añadir una sola instancia al escenario, por ejemplo en _GAMEPLAY/Audio.
-    /// </summary>
     [DisallowMultipleComponent]
     public sealed class WorldAmbientMusic : MonoBehaviour
     {
@@ -19,6 +15,14 @@ namespace DarkMutant
         [SerializeField, Min(0f)] private float fadeInSeconds = 3f;
         [SerializeField, Min(0f)] private float fadeOutSeconds = 2f;
 
+        [Header("Balance durante persecuciones")]
+        [SerializeField] private bool lowerMusicDuringChase = true;
+        [SerializeField, Range(0f, 1f)] private float chaseMusicMultiplier = 0.20f;
+        [SerializeField, Min(0f)] private float chaseFadeOutSeconds = 1.2f;
+        [SerializeField, Min(0f)] private float chaseFadeInSeconds = 3f;
+        [SerializeField] private CreatureAI creature;
+
+        private float chaseLevel = 1f;
         private AudioSource musicSource;
         private bool shouldPlay;
         private bool pausedByGame;
@@ -57,7 +61,7 @@ namespace DarkMutant
 
         public void StopMusic()
         {
-            shouldPlay = false; // Fundido de salida; se detiene al terminar.
+            shouldPlay = false;
         }
 
         private void Update()
@@ -82,6 +86,19 @@ namespace DarkMutant
             }
 
             musicSource.pitch = musicPitch;
+
+            if (lowerMusicDuringChase && creature == null)
+                creature = FindFirstObjectByType<CreatureAI>();
+
+            bool isChasing = lowerMusicDuringChase && creature != null &&
+                creature.State == CreatureState.Chase;
+            float chaseTarget = isChasing ? chaseMusicMultiplier : 1f;
+            float chaseFadeSeconds = isChasing ? chaseFadeOutSeconds : chaseFadeInSeconds;
+            chaseLevel = chaseFadeSeconds <= 0f
+                ? chaseTarget
+                : Mathf.MoveTowards(chaseLevel, chaseTarget,
+                    Time.unscaledDeltaTime * ((1f - chaseMusicMultiplier) / chaseFadeSeconds));
+
             if (shouldPlay && musicClip != null && !musicSource.isPlaying)
             {
                 musicSource.clip = musicClip;
@@ -91,7 +108,7 @@ namespace DarkMutant
             float seconds = shouldPlay ? fadeInSeconds : fadeOutSeconds;
             float target = shouldPlay ? 1f : 0f;
             fade = seconds <= 0f ? target : Mathf.MoveTowards(fade, target, Time.unscaledDeltaTime / seconds);
-            musicSource.volume = fade * musicVolume * GameSettings.AmbientVolume;
+            musicSource.volume = fade * musicVolume * chaseLevel * GameSettings.AmbientVolume;
 
             if (!shouldPlay && fade <= 0f && musicSource.isPlaying)
                 musicSource.Stop();
