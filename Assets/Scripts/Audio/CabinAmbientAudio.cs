@@ -22,6 +22,14 @@ namespace DarkMutant
         [SerializeField, Min(0.1f)] private float minDistance = 2f;
         [SerializeField, Min(0.2f)] private float maxDistance = 15f;
 
+        [Header("Balance durante persecuciones")]
+        [SerializeField] private bool lowerCreaksDuringChase = true;
+        [SerializeField, Range(0f, 1f)] private float chaseVolumeMultiplier = 0.45f;
+        [SerializeField, Min(0f)] private float chaseFadeOutSeconds = 1.2f;
+        [SerializeField, Min(0f)] private float chaseFadeInSeconds = 2.5f;
+        [SerializeField] private CreatureAI creature;
+
+        private float chaseMix = 1f;
         private AudioSource source;
         private BoxCollider area;
         private float nextSoundIn;
@@ -42,9 +50,16 @@ namespace DarkMutant
             source.playOnAwake = false;
             source.loop = false;
             source.spatialBlend = 1f;
-            source.rolloffMode = AudioRolloffMode.Logarithmic;
+            source.rolloffMode = AudioRolloffMode.Custom;
             source.minDistance = minDistance;
             source.maxDistance = Mathf.Max(minDistance + 0.1f, maxDistance);
+            // AudioSource usa distancia normalizada en la curva custom.
+            // El volumen llega a 0 al alcanzar maxDistance.
+            source.SetCustomCurve(AudioSourceCurveType.CustomRolloff,
+                new AnimationCurve(
+                    new Keyframe(0f, 1f),
+                    new Keyframe(0.4f, 0.30f),
+                    new Keyframe(1f, 0f)));
             source.dopplerLevel = 0f;
             source.priority = 180;
             source.volume = 0f;
@@ -88,8 +103,19 @@ namespace DarkMutant
                 pausedByGame = false;
             }
 
+            // Atenuar los crujidos mientras se oyen los sonidos de persecucion.
+            if (lowerCreaksDuringChase && creature == null)
+                creature = FindFirstObjectByType<CreatureAI>();
+
+            bool chasing = lowerCreaksDuringChase && creature != null &&
+                           creature.State == CreatureState.Chase;
+            float chaseTarget = chasing ? chaseVolumeMultiplier : 1f;
+            float chaseDuration = chasing ? chaseFadeOutSeconds : chaseFadeInSeconds;
+            chaseMix = chaseDuration <= 0f ? chaseTarget :
+                Mathf.MoveTowards(chaseMix, chaseTarget, Time.deltaTime / chaseDuration);
+
             // El volumen maestro lo aplica GameSettings al AudioListener.
-            source.volume = creakVolume * GameSettings.AmbientVolume;
+            source.volume = creakVolume * chaseMix * GameSettings.AmbientVolume;
 
             if (waitingForClipToFinish)
             {
@@ -178,6 +204,7 @@ namespace DarkMutant
             wasInside = false;
             pausedByGame = false;
             waitingForClipToFinish = false;
+            chaseMix = 1f;
         }
     }
 }
