@@ -2454,6 +2454,8 @@ MonoBehaviour:
   fuseDescription: Permite activar un generador.
   hideAfterPickup: 1
   objectiveAfterPickup: 
+  pickupClip: {fileID: 8300000, guid: 1389b25e5e0f437093c2556bbc8cd622, type: 3}
+  pickupVolume: 0.85
 --- !u!23 &124490060
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17792,6 +17794,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 630005195}
+    - target: {fileID: 1519964369240917337, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2963
+      objectReference: {fileID: 0}
     - target: {fileID: 1701184583798186790, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -17800,6 +17806,10 @@ PrefabInstance:
       propertyPath: pickupId
       value: battery.world.forest01
       objectReference: {fileID: 0}
+    - target: {fileID: 3684839072301098841, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
+      propertyPath: pickupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3ea70b7024b3442881370bd03a0c0d0f, type: 3}
     - target: {fileID: 3977613696815808167, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -19051,6 +19061,8 @@ MonoBehaviour:
   keyDescription: Abre la puerta de prueba de la etapa 11.
   objectiveAfterPickup: Encuentra y abre la puerta cerrada.
   hideAfterPickup: 1
+  pickupClip: {fileID: 8300000, guid: 6f1a8f5cdac447e19198c0a8d114d046, type: 3}
+  pickupVolume: 0.85
 --- !u!23 &854917432
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42815,14 +42827,22 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1171990062}
+    - target: {fileID: 1519964369240917337, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2963
+      objectReference: {fileID: 0}
     - target: {fileID: 1701184583798186790, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 630005195}
+      objectReference: {fileID: 1171990062}
     - target: {fileID: 3684839072301098841, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
       propertyPath: pickupId
       value: battery.world.forest02
       objectReference: {fileID: 0}
+    - target: {fileID: 3684839072301098841, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
+      propertyPath: pickupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 3ea70b7024b3442881370bd03a0c0d0f, type: 3}
     - target: {fileID: 3977613696815808167, guid: 398ca8f6b8b6d7d4eb1b7d117d73ca0a, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -45532,6 +45552,8 @@ MonoBehaviour:
   keyDescription: Abre la puerta de prueba de la etapa 11.
   objectiveAfterPickup: Encuentra y abre la puerta cerrada.
   hideAfterPickup: 1
+  pickupClip: {fileID: 8300000, guid: 6f1a8f5cdac447e19198c0a8d114d046, type: 3}
+  pickupVolume: 0.85
 --- !u!23 &3000000003
 MeshRenderer:
   m_ObjectHideFlags: 0
