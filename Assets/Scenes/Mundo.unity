@@ -219,7 +219,7 @@ RectTransform:
   m_GameObject: {fileID: 1374116}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 332458040}
@@ -6249,7 +6249,7 @@ RectTransform:
   m_GameObject: {fileID: 315001537}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1865150360}
@@ -6855,7 +6855,7 @@ RectTransform:
   m_GameObject: {fileID: 333677692}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1432454016}
@@ -8806,7 +8806,7 @@ RectTransform:
   m_GameObject: {fileID: 465790618}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 330298836}
@@ -20054,7 +20054,7 @@ RectTransform:
   m_GameObject: {fileID: 875853479}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 652932688}
@@ -20195,7 +20195,7 @@ RectTransform:
   m_GameObject: {fileID: 879532349}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1410187840}
@@ -20210,6 +20210,72 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &880074423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 880074426}
+  - component: {fileID: 880074425}
+  - component: {fileID: 880074424}
+  m_Layer: 0
+  m_Name: WeatherShelter_lab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &880074424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880074423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269913b17414cb94a8f8e03a0764f522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherShelterZone
+--- !u!65 &880074425
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880074423}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 26, y: 5, z: 12}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &880074426
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880074423}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 340, y: 14.3, z: 165}
+  m_LocalScale: {x: 0.6833489, y: 0.9317548, z: 0.5504173}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &881613846
 GameObject:
   m_ObjectHideFlags: 0
@@ -21406,7 +21472,7 @@ RectTransform:
   m_GameObject: {fileID: 943859858}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 155122302}
@@ -23816,7 +23882,7 @@ RectTransform:
   m_GameObject: {fileID: 1059945625}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 803958438}
@@ -25718,7 +25784,7 @@ RectTransform:
   m_GameObject: {fileID: 1166354875}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1678691860}
@@ -34492,6 +34558,72 @@ RectTransform:
   m_AnchoredPosition: {x: 982.9665, y: -453.01434}
   m_SizeDelta: {x: 459.33014, y: 21.818182}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &1536935381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1536935384}
+  - component: {fileID: 1536935383}
+  - component: {fileID: 1536935382}
+  m_Layer: 0
+  m_Name: WeatherShelter_cabin03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1536935382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536935381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269913b17414cb94a8f8e03a0764f522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherShelterZone
+--- !u!65 &1536935383
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536935381}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.888718, y: 8.6, z: 13.657654}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1536935384
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536935381}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.17364816, z: 0, w: 0.9848078}
+  m_LocalPosition: {x: 226, y: 14.3, z: 225}
+  m_LocalScale: {x: 0.6833489, y: 0.9317548, z: 0.5504173}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 20, z: 0}
 --- !u!1 &1541272763
 GameObject:
   m_ObjectHideFlags: 0
@@ -36861,7 +36993,7 @@ RectTransform:
   m_GameObject: {fileID: 1664406539}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1725132121}
@@ -41531,7 +41663,7 @@ RectTransform:
   m_GameObject: {fileID: 1891033983}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
+  m_LocalScale: {x: 0.42361113, y: 0.42361113, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1922242263}
@@ -42068,6 +42200,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1922242262}
   m_CullTransparentMesh: 1
+--- !u!1 &1925008362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1925008365}
+  - component: {fileID: 1925008364}
+  - component: {fileID: 1925008363}
+  m_Layer: 0
+  m_Name: WeatherShelter_cabin02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1925008363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925008362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269913b17414cb94a8f8e03a0764f522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WeatherShelterZone
+--- !u!65 &1925008364
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925008362}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14.888718, y: 8.6, z: 13.657654}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1925008365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925008362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.81915206, z: 0, w: 0.57357645}
+  m_LocalPosition: {x: 186, y: 14.3, z: 95}
+  m_LocalScale: {x: 0.6833489, y: 0.9317548, z: 0.5504173}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 110, z: 0}
 --- !u!1 &1934035602
 GameObject:
   m_ObjectHideFlags: 0
@@ -46744,6 +46942,9 @@ SceneRoots:
   - {fileID: 1397170913}
   - {fileID: 342592952}
   - {fileID: 458947104}
+  - {fileID: 1925008365}
+  - {fileID: 1536935384}
+  - {fileID: 880074426}
   - {fileID: 928419008}
   - {fileID: 124490063}
   - {fileID: 389895477}
