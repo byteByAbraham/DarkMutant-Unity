@@ -6,7 +6,7 @@ namespace DarkMutant
     [DisallowMultipleComponent]
     public sealed class FootstepSurface : MonoBehaviour
     {
-        public enum SurfaceType { Dirt, Wood }
+        public enum SurfaceType { Dirt, Wood, Concrete }
 
         [SerializeField] private SurfaceType surfaceType = SurfaceType.Wood;
         public SurfaceType Type => surfaceType;

@@ -14,6 +14,7 @@ namespace DarkMutant
         [SerializeField] private AudioClip[] footsteps;
         [SerializeField] private AudioClip[] dirtFootsteps;
         [SerializeField] private AudioClip[] woodFootsteps;
+        [SerializeField] private AudioClip[] concreteFootsteps;
 
         [Header("Deteccion de superficie")]
         [SerializeField] private LayerMask surfaceLayers = ~0;
@@ -29,6 +30,7 @@ namespace DarkMutant
         private int clipIndex = -1;
         private int dirtIndex = -1;
         private int woodIndex = -1;
+        private int concreteIndex = -1;
         private readonly RaycastHit[] surfaceHits = new RaycastHit[16];
 
         private void Awake()
@@ -49,16 +51,27 @@ namespace DarkMutant
             if ((playerMotor.transform.position - point).sqrMagnitude > eventMatchDistance * eventMatchDistance) return;
 
             FootstepSurface.SurfaceType surface = DetectSurface();
-            AudioClip[] clips = surface == FootstepSurface.SurfaceType.Wood ? woodFootsteps : dirtFootsteps;
+            AudioClip[] clips = surface switch
+            {
+                FootstepSurface.SurfaceType.Wood => woodFootsteps,
+                FootstepSurface.SurfaceType.Concrete => concreteFootsteps,
+                _ => dirtFootsteps
+            };
             // Compatibilidad con las referencias anteriores del prefab.
             if (clips == null || clips.Length == 0) clips = footsteps;
             if (clips == null || clips.Length == 0) return;
 
-            int previous = surface == FootstepSurface.SurfaceType.Wood ? woodIndex : dirtIndex;
+            int previous = surface switch
+            {
+                FootstepSurface.SurfaceType.Wood => woodIndex,
+                FootstepSurface.SurfaceType.Concrete => concreteIndex,
+                _ => dirtIndex
+            };
             if (clips == footsteps) previous = clipIndex;
             int next = clips.Length == 1 ? 0 : (previous + Random.Range(1, clips.Length)) % clips.Length;
             if (clips == footsteps) clipIndex = next;
             else if (surface == FootstepSurface.SurfaceType.Wood) woodIndex = next;
+            else if (surface == FootstepSurface.SurfaceType.Concrete) concreteIndex = next;
             else dirtIndex = next;
 
             AudioClip clip = clips[next];

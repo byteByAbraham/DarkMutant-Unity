@@ -11524,7 +11524,7 @@ Transform:
   m_GameObject: {fileID: 555342178}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 198.5, y: 10.972, z: 152.28}
+  m_LocalPosition: {x: 198.28, y: 11.011, z: 155.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11628,15 +11628,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.PlayerFootstepAudio
   playerMotor: {fileID: 555342180}
   footsteps:
-  - {fileID: 8300000, guid: f42aae71eb73a45499b23c5a0dce24fd, type: 3}
-  - {fileID: 8300000, guid: ad1c31d55cce9d14399ac389fef8fb3e, type: 3}
-  - {fileID: 8300000, guid: 7214a7104268b5c4589fcfdcc22f5e25, type: 3}
+  - {fileID: 8300000, guid: 05efd6ef7ed79f94980624e9e46f5246, type: 3}
+  - {fileID: 8300000, guid: 258c81e568731114f91eedc35c90e82a, type: 3}
+  - {fileID: 8300000, guid: dd8bb65b51c7355488b481c079aadf5d, type: 3}
+  - {fileID: 8300000, guid: 80d16b56da742214bb0541a2dacd4b96, type: 3}
   dirtFootsteps:
   - {fileID: 8300000, guid: 6b5574ca8018472c9598d563886d3ab0, type: 3}
   - {fileID: 8300000, guid: 529003a2909c4221a0a70f5cc40afbcc, type: 3}
   woodFootsteps:
   - {fileID: 8300000, guid: abba11fa4ba343aa934b0c2c06178759, type: 3}
   - {fileID: 8300000, guid: a6aa6e8e2bf04bc4bf14953736321cc4, type: 3}
+  concreteFootsteps: []
   surfaceLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -18000,6 +18002,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804528728}
   m_CullTransparentMesh: 1
+--- !u!1 &804844221 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1787816120320918569, guid: 9db2f7d6ff64c1e47889b58caa1c0a41, type: 3}
+  m_PrefabInstance: {fileID: 1176950502}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &804844225
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804844221}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 28.000008, y: 0.33204365, z: 14.096281}
+  m_Center: {x: 6.000002, y: 0.16602182, z: -0.04813862}
+--- !u!114 &804844226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804844221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ada48597da683c4a966d9a833a3cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepSurface
+  surfaceType: 2
 --- !u!1 &810363868
 GameObject:
   m_ObjectHideFlags: 0
@@ -25919,7 +25960,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1787816120320918569, guid: 9db2f7d6ff64c1e47889b58caa1c0a41, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 804844226}
+    - targetCorrespondingSourceObject: {fileID: 1787816120320918569, guid: 9db2f7d6ff64c1e47889b58caa1c0a41, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 804844225}
   m_SourcePrefab: {fileID: 100100000, guid: 9db2f7d6ff64c1e47889b58caa1c0a41, type: 3}
 --- !u!4 &1176950503 stripped
 Transform:
