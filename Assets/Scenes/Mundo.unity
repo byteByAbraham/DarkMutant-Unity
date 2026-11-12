@@ -37800,8 +37800,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.CreatureAudioCues
   ambientBreathing: {fileID: 8300000, guid: 2de8e5bfa5c248df9711c306b26fb0a8, type: 3}
-  investigatingBreathing: {fileID: 8300000, guid: 2de8e5bfa5c248df9711c306b26fb0a8, type: 3}
-  chasingBreathing: {fileID: 8300000, guid: fc08935f17f84afe8626d87b2d9f4260, type: 3}
+  investigatingBreathing: {fileID: 8300000, guid: dd36da24ba8025d4096c122921f19739, type: 3}
+  chasingBreathing: {fileID: 8300000, guid: ed9de29bcd42b08448b4cde0a6fdb326, type: 3}
   chaseAlert: {fileID: 8300000, guid: fc08935f17f84afe8626d87b2d9f4260, type: 3}
   footstep: {fileID: 8300000, guid: 6b5574ca8018472c9598d563886d3ab0, type: 3}
   voiceVolume: 0.55
