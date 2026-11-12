@@ -38,6 +38,11 @@ namespace DarkMutant
         [SerializeField, Range(0.5f, 2f)] private float runningPitch = 1f;
         [SerializeField, Min(1f)] private float audioMaxDistance = 18f;
 
+        [Header("Balance del motor")]
+        [SerializeField, Range(0f, 1f)] private float startupVolumeMultiplier = 1f;
+        [SerializeField, Range(0f, 1f)] private float runningVolumeMultiplier = 0.65f;
+        [SerializeField] private bool respectAmbientVolume = true;
+
         private AudioSource generatorAudio;
         private Coroutine startupRoutine;
         private bool activatingManually;
@@ -113,9 +118,33 @@ namespace DarkMutant
             generatorAudio.playOnAwake = false;
             generatorAudio.spatialBlend = 1f;
             generatorAudio.minDistance = 1.5f;
+            // Distancia de atenuacion con silencio real al superar Max Distance.
+            // En Logarithmic Rolloff, Max Distance no equivale a volumen cero.
             generatorAudio.rolloffMode = AudioRolloffMode.Custom;
             generatorAudio.maxDistance = Mathf.Max(1.5f, audioMaxDistance);
+            generatorAudio.SetCustomCurve(AudioSourceCurveType.CustomRolloff,
+                new AnimationCurve(
+                    new Keyframe(0f, 1f),
+                    new Keyframe(0.12f, 1f),
+                    new Keyframe(0.4f, 0.4f),
+                    new Keyframe(0.7f, 0.12f),
+                    new Keyframe(1f, 0f)));
             return generatorAudio;
+        }
+
+
+        private float GetTargetAudioVolume(bool isRunning)
+        {
+            float stateMultiplier = isRunning ? runningVolumeMultiplier : startupVolumeMultiplier;
+            float settingsMultiplier = respectAmbientVolume ? GameSettings.AmbientVolume : 1f;
+            return Mathf.Clamp01(audioVolume * stateMultiplier * settingsMultiplier);
+        }
+
+        private void Update()
+        {
+            // Actualiza el volumen sin reiniciar el audio cuando se cambia Opciones.
+            if (generatorAudio != null && generatorAudio.isPlaying)
+                generatorAudio.volume = GetTargetAudioVolume(generatorAudio.loop);
         }
 
         private void StopGeneratorAudio()
@@ -136,7 +165,7 @@ namespace DarkMutant
             source.clip = runningClip;
             source.loop = true;
             source.pitch = runningPitch;
-            source.volume = audioVolume;
+            source.volume = GetTargetAudioVolume(source.loop);
             source.Play();
         }
 
@@ -150,7 +179,7 @@ namespace DarkMutant
             source.clip = startupClip;
             source.loop = false;
             source.pitch = startupPitch;
-            source.volume = audioVolume;
+            source.volume = GetTargetAudioVolume(source.loop);
             source.Play();
             startupRoutine = StartCoroutine(PlayMotorAfterStartup());
         }

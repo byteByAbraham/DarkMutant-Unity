@@ -23,6 +23,13 @@ namespace DarkMutant
         [SerializeField, Range(0f, 1f)] private float volume = 0.38f;
         [SerializeField, Range(0f, 1f)] private float crouchVolumeMultiplier = 0.42f;
         [SerializeField, Range(0f, 1f)] private float runVolumeMultiplier = 1f;
+
+        [Header("Balance por superficie")]
+        [SerializeField, Range(0f, 1f)] private float walkVolumeMultiplier = 0.7f;
+        [SerializeField, Range(0f, 1f)] private float dirtVolumeMultiplier = 1f;
+        [SerializeField, Range(0f, 1f)] private float woodVolumeMultiplier = 0.85f;
+        [SerializeField, Range(0f, 1f)] private float concreteVolumeMultiplier = 0.8f;
+        [SerializeField] private bool respectAmbientVolume = true;
         [SerializeField] private float eventMatchDistance = 1.5f;
         [SerializeField] private Vector2 pitchRange = new Vector2(0.94f, 1.06f);
 
@@ -77,10 +84,17 @@ namespace DarkMutant
             AudioClip clip = clips[next];
             if (clip == null) return;
 
-            float multiplier = playerMotor.IsCrouched ? crouchVolumeMultiplier :
-                playerMotor.IsRunning ? runVolumeMultiplier : 0.7f;
+            float movementMultiplier = playerMotor.IsCrouched ? crouchVolumeMultiplier :
+                playerMotor.IsRunning ? runVolumeMultiplier : walkVolumeMultiplier;
+            float surfaceMultiplier = surface switch
+            {
+                FootstepSurface.SurfaceType.Wood => woodVolumeMultiplier,
+                FootstepSurface.SurfaceType.Concrete => concreteVolumeMultiplier,
+                _ => dirtVolumeMultiplier
+            };
+            float settingsMultiplier = respectAmbientVolume ? GameSettings.AmbientVolume : 1f;
             source.pitch = Random.Range(Mathf.Min(pitchRange.x, pitchRange.y), Mathf.Max(pitchRange.x, pitchRange.y));
-            source.PlayOneShot(clip, volume * multiplier);
+            source.PlayOneShot(clip, volume * movementMultiplier * surfaceMultiplier * settingsMultiplier);
         }
 
         private FootstepSurface.SurfaceType DetectSurface()
