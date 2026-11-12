@@ -8,6 +8,10 @@ namespace DarkMutant
         [SerializeField] private float rechargePercent = 40f;
         [SerializeField] private string pickupId;
 
+        [Header("Sonido al recoger")]
+        [SerializeField] private AudioClip pickupClip;
+        [SerializeField, Range(0f, 1f)] private float pickupVolume = 0.85f;
+
         private Renderer[] renderers;
         private Collider[] colliders;
         private bool[] originalRendererStates;
@@ -78,6 +82,7 @@ namespace DarkMutant
 
             player.Flashlight.AddCharge(rechargePercent);
             GameProgress.SetFlag(flagId);
+            if (pickupClip != null) AudioSource.PlayClipAtPoint(pickupClip, player.transform.position, pickupVolume);
             SyncState();
 
             GameEvents.ShowMessage($"Pila recogida (+{rechargePercent:0}% de batería).");

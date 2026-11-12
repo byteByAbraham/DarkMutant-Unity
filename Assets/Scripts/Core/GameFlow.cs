@@ -24,7 +24,7 @@ namespace DarkMutant
             if (!SaveSystem.Delete(out error)) return false;
             pendingContinue = null;
             GameProgress.ResetAll();
-            return Load(GameScene);
+            return Load(GameScene, true);
         }
 
         public static bool ContinueGame(out string error)
@@ -38,7 +38,7 @@ namespace DarkMutant
             if (!Application.CanStreamedLevelBeLoaded(data.scene))
             { error = "La escena guardada '" + data.scene + "' no está en Build Profiles > Scene List."; return false; }
             pendingContinue = data;
-            if (Load(data.scene)) { error = null; return true; }
+            if (Load(data.scene, true)) { error = null; return true; }
             pendingContinue = null;
             error = "No se pudo iniciar la carga de la escena.";
             return false;
@@ -53,10 +53,10 @@ namespace DarkMutant
             return Load(MenuScene);
         }
 
-        private static bool Load(string scene)
+        private static bool Load(string scene, bool showLoadingAudio = false)
         {
             Time.timeScale = 1f;
-            if (SceneFader.Instance != null) return SceneFader.Instance.LoadScene(scene);
+            if (SceneFader.Instance != null) return SceneFader.Instance.LoadScene(scene, showLoadingAudio);
             SceneManager.LoadScene(scene);
             return true;
         }
