@@ -29296,6 +29296,83 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!1001 &1350746363
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1615228821842258498, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_Name
+      value: CodeKey
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1736665
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.248095
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.049619
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 202.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 11.308716
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 155.772
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.98213273
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.18818945
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 21.694
+      objectReference: {fileID: 0}
+    - target: {fileID: 2812011742873514255, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: targetDoor
+      value: 
+      objectReference: {fileID: 1394654473}
+    - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: codeLockCanvas
+      value: 
+      objectReference: {fileID: 1802564623}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
 --- !u!1 &1351178568
 GameObject:
   m_ObjectHideFlags: 0
@@ -30756,7 +30833,7 @@ MonoBehaviour:
   requiredKeyId: key.world.cabin03
   lockedMessage: "La puerta est\xE1 cerrada. Necesitas una llave."
   unlockedMessage: Has desbloqueado la puerta.
-  requiresCode: 0
+  requiresCode: 1
   codeLockedMessage: La puerta tiene un candado numerico.
   requiresPower: 1
   requiredGeneratorIds:
@@ -39231,6 +39308,12 @@ MonoBehaviour:
   eraseButton: {fileID: 1499569283}
   acceptButton: {fileID: 1773285956}
   closeButton: {fileID: 18846603}
+  digitClip: {fileID: 8300000, guid: b5cbefe0162964d438ebbb579ab05ac8, type: 3}
+  errorClip: {fileID: 8300000, guid: 537140a4d17373246bd93376150457a9, type: 3}
+  audioVolume: 0.8
+  digitPitch: 1
+  errorPitch: 1
+  panelAudioSource: {fileID: 0}
 --- !u!114 &1802564624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46044,3 +46127,4 @@ SceneRoots:
   - {fileID: 928419008}
   - {fileID: 124490063}
   - {fileID: 389895477}
+  - {fileID: 1350746363}
