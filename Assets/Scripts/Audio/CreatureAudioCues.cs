@@ -3,8 +3,6 @@ using UnityEngine.AI;
 
 namespace DarkMutant
 {
-    /// Sonido espacial de Jereth ligado a sus estados existentes.
-    /// No modifica su inteligencia ni crea otro controlador de IA.
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CreatureAI))]
     public sealed class CreatureAudioCues : MonoBehaviour
@@ -21,6 +19,15 @@ namespace DarkMutant
         [Header("Mezcla")]
         [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.55f;
         [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.45f;
+
+        [Header("Respiraciones por estado")]
+        [SerializeField, Range(0f, 1f)] private float patrolBreathingMultiplier = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float investigateBreathingMultiplier = 0.75f;
+        [SerializeField, Range(0f, 1f)] private float chaseBreathingMultiplier = 0.65f;
+        [SerializeField, Min(0.05f)] private float voiceFadeOutSeconds = 0.3f;
+        [SerializeField, Min(0.05f)] private float voiceFadeInSeconds = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float chaseAlertVolume = 0.75f;
+        [SerializeField, Min(0.1f)] private float alertCooldownSeconds = 2f;
         [SerializeField] private float minDistance = 1.5f;
         [SerializeField] private float maxDistance = 24f;
         [SerializeField, Min(0.15f)] private float stepInterval = 0.55f;
@@ -36,6 +43,10 @@ namespace DarkMutant
         private float footstepTimer;
         private int previousFootstepIndex = -1;
         private bool audioPaused;
+        private AudioClip pendingVoiceClip;
+        private float targetVoiceVolume;
+        private bool waitingForVoiceSwap;
+        private float lastAlertTime = -100f;
 
         private void Awake()
         {
@@ -45,9 +56,9 @@ namespace DarkMutant
             steps = CreateSource("JerethStepAudio");
             alerts = CreateSource("JerethAlertAudio");
             voice.loop = true;
-            voice.volume = voiceVolume;
+            voice.volume = 0f;
             steps.volume = footstepVolume;
-            alerts.volume = voiceVolume;
+            alerts.volume = chaseAlertVolume;
         }
 
         private AudioSource CreateSource(string childName)
@@ -98,11 +109,18 @@ namespace DarkMutant
             if (!initialized || state != previousState)
             {
                 UpdateVoice(state);
-                if (initialized && state == CreatureState.Chase && chaseAlert != null)
+                if (initialized && state == CreatureState.Chase && chaseAlert != null &&
+                    Time.time - lastAlertTime >= alertCooldownSeconds)
+                {
+                    // La alerta usa su propia fuente y no interrumpe la respiracion.
                     alerts.PlayOneShot(chaseAlert);
+                    lastAlertTime = Time.time;
+                }
                 previousState = state;
                 initialized = true;
             }
+
+            UpdateVoiceFade();
 
             if (state == CreatureState.Captured || agent == null || !agent.isOnNavMesh || agent.velocity.sqrMagnitude < 0.12f)
             {
@@ -170,10 +188,47 @@ namespace DarkMutant
             AudioClip desired = state == CreatureState.Chase ? chasingBreathing :
                 state == CreatureState.Investigate || state == CreatureState.Search ? investigatingBreathing :
                 state == CreatureState.Patrol ? ambientBreathing : null;
-            if (voice.clip == desired && voice.isPlaying == (desired != null)) return;
-            voice.Stop();
-            voice.clip = desired;
-            if (desired != null) voice.Play();
+
+            float multiplier = state == CreatureState.Chase ? chaseBreathingMultiplier :
+                state == CreatureState.Investigate || state == CreatureState.Search ? investigateBreathingMultiplier :
+                state == CreatureState.Patrol ? patrolBreathingMultiplier : 0f;
+
+            targetVoiceVolume = Mathf.Clamp01(voiceVolume * multiplier);
+            pendingVoiceClip = desired;
+
+            // Primer estado: sin retardo perceptible, pero con entrada suave.
+            if (!initialized)
+            {
+                voice.Stop();
+                voice.clip = desired;
+                voice.volume = 0f;
+                if (desired != null) voice.Play();
+                waitingForVoiceSwap = false;
+                return;
+            }
+
+            // Con el mismo clip solo cambia el volumen de destino.
+            waitingForVoiceSwap = voice.clip != desired;
+        }
+
+        private void UpdateVoiceFade()
+        {
+            if (waitingForVoiceSwap)
+            {
+                voice.volume = Mathf.MoveTowards(voice.volume, 0f,
+                    Time.deltaTime * Mathf.Max(0.01f, voiceVolume) / Mathf.Max(0.05f, voiceFadeOutSeconds));
+                if (voice.volume > 0.001f) return;
+
+                voice.Stop();
+                voice.clip = pendingVoiceClip;
+                if (pendingVoiceClip != null) voice.Play();
+                waitingForVoiceSwap = false;
+            }
+
+            // Si no hay clip, permanece en silencio.
+            float destination = voice.clip != null ? targetVoiceVolume : 0f;
+            voice.volume = Mathf.MoveTowards(voice.volume, destination,
+                Time.deltaTime * Mathf.Max(0.01f, voiceVolume) / Mathf.Max(0.05f, voiceFadeInSeconds));
         }
 
         private void OnDisable()
@@ -183,6 +238,9 @@ namespace DarkMutant
             if (alerts != null) alerts.Stop();
             initialized = false;
             audioPaused = false;
+            waitingForVoiceSwap = false;
+            pendingVoiceClip = null;
+            lastAlertTime = -100f;
         }
     }
 }
