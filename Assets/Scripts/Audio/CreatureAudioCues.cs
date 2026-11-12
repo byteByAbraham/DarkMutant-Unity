@@ -15,13 +15,16 @@ namespace DarkMutant
         [SerializeField] private AudioClip chasingBreathing;
         [SerializeField] private AudioClip chaseAlert;
         [SerializeField] private AudioClip footstep;
+        [Tooltip("Variantes opcionales de pisadas. Si estan vacias, utiliza Footstep.")]
+        [SerializeField] private AudioClip[] footstepVariations;
 
         [Header("Mezcla")]
         [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.55f;
         [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.45f;
         [SerializeField] private float minDistance = 1.5f;
         [SerializeField] private float maxDistance = 24f;
-        [SerializeField] private float stepInterval = 0.55f;
+        [SerializeField, Min(0.15f)] private float stepInterval = 0.55f;
+        [SerializeField, Min(0.15f)] private float chaseStepInterval = 0.38f;
 
         private CreatureAI creature;
         private NavMeshAgent agent;
@@ -31,6 +34,7 @@ namespace DarkMutant
         private CreatureState previousState;
         private bool initialized;
         private float footstepTimer;
+        private int previousFootstepIndex = -1;
         private bool audioPaused;
 
         private void Awake()
@@ -107,11 +111,58 @@ namespace DarkMutant
             }
 
             footstepTimer += Time.deltaTime;
-            if (footstepTimer >= Mathf.Max(0.15f, stepInterval))
+            float interval = state == CreatureState.Chase ? chaseStepInterval : stepInterval;
+            if (footstepTimer >= Mathf.Max(0.15f, interval))
             {
                 footstepTimer = 0f;
-                if (footstep != null) steps.PlayOneShot(footstep);
+                PlayFootstep();
             }
+        }
+
+        private void PlayFootstep()
+        {
+            AudioClip chosen = footstep;
+            if (footstepVariations != null && footstepVariations.Length > 0)
+            {
+                // Ignorar referencias vacias y evitar repetir el mismo indice consecutivamente.
+                int validCount = 0;
+                for (int i = 0; i < footstepVariations.Length; i++)
+                    if (footstepVariations[i] != null) validCount++;
+
+                if (validCount > 0)
+                {
+                    int pick = Random.Range(0, validCount);
+                    if (validCount > 1 && previousFootstepIndex >= 0)
+                    {
+                        int previousRank = -1;
+                        int rank = 0;
+                        for (int i = 0; i < footstepVariations.Length; i++)
+                        {
+                            if (footstepVariations[i] == null) continue;
+                            if (i == previousFootstepIndex) previousRank = rank;
+                            rank++;
+                        }
+                        if (previousRank >= 0)
+                        {
+                            pick = Random.Range(0, validCount - 1);
+                            if (pick >= previousRank) pick++;
+                        }
+                    }
+                    int currentRank = 0;
+                    for (int i = 0; i < footstepVariations.Length; i++)
+                    {
+                        if (footstepVariations[i] == null) continue;
+                        if (currentRank == pick)
+                        {
+                            chosen = footstepVariations[i];
+                            previousFootstepIndex = i;
+                            break;
+                        }
+                        currentRank++;
+                    }
+                }
+            }
+            if (chosen != null) steps.PlayOneShot(chosen);
         }
 
         private void UpdateVoice(CreatureState state)

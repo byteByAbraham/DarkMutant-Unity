@@ -37804,11 +37804,17 @@ MonoBehaviour:
   chasingBreathing: {fileID: 8300000, guid: ed9de29bcd42b08448b4cde0a6fdb326, type: 3}
   chaseAlert: {fileID: 8300000, guid: fc08935f17f84afe8626d87b2d9f4260, type: 3}
   footstep: {fileID: 8300000, guid: 6b5574ca8018472c9598d563886d3ab0, type: 3}
+  footstepVariations:
+  - {fileID: 8300000, guid: 07ce8acc0e3aab542ab0d8f4aedfc48a, type: 3}
+  - {fileID: 8300000, guid: 7523ee2ae2c50884caffef57e1aeeda1, type: 3}
+  - {fileID: 8300000, guid: b5a2f64cd9b2f5540b6f59a1c68ec8cb, type: 3}
+  - {fileID: 8300000, guid: 39aeffd2f06d8dc49a061d208ac8d6d8, type: 3}
   voiceVolume: 0.55
   footstepVolume: 0.45
   minDistance: 1.5
   maxDistance: 24
   stepInterval: 0.55
+  chaseStepInterval: 0.38
 --- !u!114 &1731413400
 MonoBehaviour:
   m_ObjectHideFlags: 0
