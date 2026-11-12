@@ -14,6 +14,12 @@ namespace DarkMutant
         private GameProgress.Snapshot checkpointProgress;
         private float checkpointBattery = 100f;
 
+        [Header("Audio de progreso")]
+        [SerializeField] private AudioClip checkpointSavedClip;
+        [SerializeField, Range(0f, 1f)] private float feedbackVolume = 0.8f;
+        [SerializeField, Range(0.5f, 2f)] private float checkpointPitch = 1f;
+        private AudioSource feedbackSource;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -50,7 +56,9 @@ namespace DarkMutant
             checkpointBattery = rig != null && rig.Flashlight != null ? rig.Flashlight.BatteryPercent : 100f;
             hasCheckpoint = true;
             if (!persist) return true;
-            return SaveCheckpointToDisk();
+            bool saved = SaveCheckpointToDisk();
+            if (saved) PlayFeedback(checkpointSavedClip, checkpointPitch);
+            return saved;
         }
 
         public bool SaveCheckpointToDisk()
@@ -169,6 +177,27 @@ namespace DarkMutant
             if (rig == null) return;
             PlayerFearFeedback feedback = rig.GetComponentInChildren<PlayerFearFeedback>(true);
             if (feedback != null) feedback.ResetFeedback();
+        }
+
+        private void PlayFeedback(AudioClip clip, float pitch)
+        {
+            if (clip == null) return;
+            if (feedbackSource == null)
+            {
+                // Fuente exclusiva de la UI de progreso: no altera audio ambiental ni del jugador.
+                GameObject audioObject = new GameObject("CheckpointAudioFeedback");
+                audioObject.transform.SetParent(transform, false);
+                feedbackSource = audioObject.AddComponent<AudioSource>();
+                feedbackSource.playOnAwake = false;
+                feedbackSource.loop = false;
+                feedbackSource.spatialBlend = 0f; // Feedback 2D, siempre audible.
+            }
+
+            feedbackSource.Stop();
+            feedbackSource.clip = clip;
+            feedbackSource.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
+            feedbackSource.volume = feedbackVolume;
+            feedbackSource.Play();
         }
 
         private void OnDestroy() { if (Instance == this) Instance = null; }

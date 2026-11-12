@@ -11714,6 +11714,10 @@ MonoBehaviour:
   fadeGroup: {fileID: 843151308}
   loadingText: {fileID: 811959998}
   fadeDuration: 0.45
+  loadingClip: {fileID: 8300000, guid: dd4670c78b494b7a95704aae2ff56167, type: 3}
+  loadingVolume: 0.8
+  loadingPitch: 1
+  minimumLoadingScreenTime: 1.5
 --- !u!114 &1426955001
 MonoBehaviour:
   m_ObjectHideFlags: 0
