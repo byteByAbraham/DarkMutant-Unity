@@ -7970,7 +7970,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 9a7d48e8e8f060041afe40da10ee484d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 407dc1da18d6f9d439ac03ae92a1afc5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0
   m_Pitch: 1
@@ -20914,7 +20914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c732d76a9a930c41a39506e68bb072e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.WorldAmbientMusic
-  musicClip: {fileID: 8300000, guid: d276585c1fef97547970e41ed85f0a57, type: 3}
+  musicClip: {fileID: 8300000, guid: e14a196db580dd246b27de644ede99ec, type: 3}
   musicVolume: 0.85
   musicPitch: 1
   playOnStart: 1
