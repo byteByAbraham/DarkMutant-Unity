@@ -11596,6 +11596,17 @@ MonoBehaviour:
   - {fileID: 8300000, guid: f42aae71eb73a45499b23c5a0dce24fd, type: 3}
   - {fileID: 8300000, guid: ad1c31d55cce9d14399ac389fef8fb3e, type: 3}
   - {fileID: 8300000, guid: 7214a7104268b5c4589fcfdcc22f5e25, type: 3}
+  dirtFootsteps:
+  - {fileID: 8300000, guid: 6b5574ca8018472c9598d563886d3ab0, type: 3}
+  - {fileID: 8300000, guid: 529003a2909c4221a0a70f5cc40afbcc, type: 3}
+  woodFootsteps:
+  - {fileID: 8300000, guid: abba11fa4ba343aa934b0c2c06178759, type: 3}
+  - {fileID: 8300000, guid: a6aa6e8e2bf04bc4bf14953736321cc4, type: 3}
+  surfaceLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  surfaceRayDistance: 2
+  defaultSurface: 0
   volume: 0.38
   crouchVolumeMultiplier: 0.42
   runVolumeMultiplier: 1
@@ -26247,6 +26258,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1194556256}
   m_CullTransparentMesh: 1
+--- !u!1 &1198102392 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+  m_PrefabInstance: {fileID: 8575490621395308044}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1198102396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198102392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ada48597da683c4a966d9a833a3cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepSurface
+  surfaceType: 1
+--- !u!65 &1198102397
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198102392}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7, y: 0.6, z: 2.5}
+  m_Center: {x: 0, y: 0.3, z: -5.25}
 --- !u!1 &1202724036
 GameObject:
   m_ObjectHideFlags: 0
@@ -45911,7 +45961,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1198102396}
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1198102397}
   m_SourcePrefab: {fileID: 100100000, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
