@@ -11761,10 +11761,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.JerethProximityTensionAudio
   proximityDrone: {fileID: 8300000, guid: cac94b7ee6fee224ca76580b2b276e48, type: 3}
   tensionPulse: {fileID: 8300000, guid: cfeca19f45caf1b4d852bdd2498b749f, type: 3}
+  chaseTension: {fileID: 8300000, guid: dc1fffff503a4254f87c1819a5b3aa38, type: 3}
+  chaseMaxVolume: 0.85
+  chaseFadeInSeconds: 1.2
+  chaseFadeOutSeconds: 2.8
   nearDistance: 16
   farDistance: 34
   hidingMultiplier: 0.25
-  droneMaxVolume: 0.32
+  droneMaxVolume: 0
   pulseMaxVolume: 0.67
   pulseStartAt: 0.4
   fadeInSeconds: 2.5
