@@ -11576,6 +11576,9 @@ MonoBehaviour:
   drainPercentPerSecond: 0.3
   respawnMinimumPercent: 30
   flashlightAction: {fileID: 1683576369167182236, guid: f830297b34ac8c34fb63e4c5502dc59f, type: 3}
+  turnOnClip: {fileID: 8300000, guid: 46578dae9dea3d24abe925510919c002, type: 3}
+  turnOffClip: {fileID: 8300000, guid: c30a666a6aa26f04ca6251a49b6559fd, type: 3}
+  toggleVolume: 0.85
 --- !u!114 &555342190
 MonoBehaviour:
   m_ObjectHideFlags: 0
