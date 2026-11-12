@@ -20,7 +20,7 @@ namespace DarkMutant
         [SerializeField, Range(0f, 1f)] private float voiceVolume = 0.55f;
         [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.45f;
 
-        [Header("Respiraciones por estado")]
+        [Header("Respiraciones por estado (fase 12B.1)")]
         [SerializeField, Range(0f, 1f)] private float patrolBreathingMultiplier = 0.45f;
         [SerializeField, Range(0f, 1f)] private float investigateBreathingMultiplier = 0.75f;
         [SerializeField, Range(0f, 1f)] private float chaseBreathingMultiplier = 0.65f;
@@ -32,6 +32,18 @@ namespace DarkMutant
         [SerializeField] private float maxDistance = 24f;
         [SerializeField, Min(0.15f)] private float stepInterval = 0.55f;
         [SerializeField, Min(0.15f)] private float chaseStepInterval = 0.38f;
+
+        [Header("Pisadas por estado")]
+        [Tooltip("Multiplicador de las pisadas mientras Jereth no persigue al jugador.")]
+        [SerializeField, Range(0f, 1f)] private float patrolStepMultiplier = 0.60f;
+        [Tooltip("Multiplicador de las pisadas durante Chase.")]
+        [SerializeField, Range(0f, 1f)] private float chaseStepMultiplier = 1f;
+        [Tooltip("Distancia desde la que comienza a bajar el volumen de los pasos.")]
+        [SerializeField, Min(0.1f)] private float stepMinDistance = 1.5f;
+        [Tooltip("Distancia maxima de audicion de las pisadas. Distinta de la voz.")]
+        [SerializeField, Min(0.2f)] private float stepMaxDistance = 12f;
+        [Tooltip("Variacion de tono opcional para que las pisadas no suenen identicas.")]
+        [SerializeField, Range(0f, 0.15f)] private float stepPitchVariation = 0.05f;
 
         private CreatureAI creature;
         private NavMeshAgent agent;
@@ -58,6 +70,11 @@ namespace DarkMutant
             voice.loop = true;
             voice.volume = 0f;
             steps.volume = footstepVolume;
+            // Un alcance independiente evita que los pasos se oigan tan lejos como la voz.
+            // Linear Rolloff llega a silencio en Max Distance.
+            steps.rolloffMode = AudioRolloffMode.Linear;
+            steps.minDistance = Mathf.Max(0.1f, stepMinDistance);
+            steps.maxDistance = Mathf.Max(steps.minDistance + 0.1f, stepMaxDistance);
             alerts.volume = chaseAlertVolume;
         }
 
@@ -133,11 +150,11 @@ namespace DarkMutant
             if (footstepTimer >= Mathf.Max(0.15f, interval))
             {
                 footstepTimer = 0f;
-                PlayFootstep();
+                PlayFootstep(state);
             }
         }
 
-        private void PlayFootstep()
+        private void PlayFootstep(CreatureState state)
         {
             AudioClip chosen = footstep;
             if (footstepVariations != null && footstepVariations.Length > 0)
@@ -180,7 +197,14 @@ namespace DarkMutant
                     }
                 }
             }
-            if (chosen != null) steps.PlayOneShot(chosen);
+            if (chosen == null) return;
+
+            // El volumen base sigue siendo Footstep Volume; el estado solo lo modula.
+            // No se modifica la IA, los eventos de ruido ni los intervalos existentes.
+            float stateVolume = state == CreatureState.Chase
+                ? chaseStepMultiplier : patrolStepMultiplier;
+            steps.pitch = Random.Range(1f - stepPitchVariation, 1f + stepPitchVariation);
+            steps.PlayOneShot(chosen, stateVolume);
         }
 
         private void UpdateVoice(CreatureState state)

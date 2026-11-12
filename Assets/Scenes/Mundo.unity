@@ -37960,10 +37960,22 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 39aeffd2f06d8dc49a061d208ac8d6d8, type: 3}
   voiceVolume: 0.55
   footstepVolume: 0.45
+  patrolBreathingMultiplier: 0.45
+  investigateBreathingMultiplier: 0.75
+  chaseBreathingMultiplier: 0.65
+  voiceFadeOutSeconds: 0.3
+  voiceFadeInSeconds: 0.6
+  chaseAlertVolume: 0.75
+  alertCooldownSeconds: 2
   minDistance: 1.5
   maxDistance: 24
   stepInterval: 0.55
   chaseStepInterval: 0.38
+  patrolStepMultiplier: 0.6
+  chaseStepMultiplier: 1
+  stepMinDistance: 1.5
+  stepMaxDistance: 18
+  stepPitchVariation: 0.05
 --- !u!114 &1731413400
 MonoBehaviour:
   m_ObjectHideFlags: 0
