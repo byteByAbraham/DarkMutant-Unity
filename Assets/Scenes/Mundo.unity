@@ -219,7 +219,7 @@ RectTransform:
   m_GameObject: {fileID: 1374116}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 332458040}
@@ -6249,7 +6249,7 @@ RectTransform:
   m_GameObject: {fileID: 315001537}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1865150360}
@@ -6855,7 +6855,7 @@ RectTransform:
   m_GameObject: {fileID: 333677692}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1432454016}
@@ -8806,7 +8806,7 @@ RectTransform:
   m_GameObject: {fileID: 465790618}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 330298836}
@@ -11653,6 +11653,11 @@ MonoBehaviour:
   volume: 0.38
   crouchVolumeMultiplier: 0.42
   runVolumeMultiplier: 1
+  walkVolumeMultiplier: 0.7
+  dirtVolumeMultiplier: 1
+  woodVolumeMultiplier: 0.85
+  concreteVolumeMultiplier: 0.8
+  respectAmbientVolume: 1
   eventMatchDistance: 1.5
   pitchRange: {x: 0.94, y: 1.06}
 --- !u!82 &555342191
@@ -20049,7 +20054,7 @@ RectTransform:
   m_GameObject: {fileID: 875853479}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 652932688}
@@ -20190,7 +20195,7 @@ RectTransform:
   m_GameObject: {fileID: 879532349}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1410187840}
@@ -21401,7 +21406,7 @@ RectTransform:
   m_GameObject: {fileID: 943859858}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 155122302}
@@ -23811,7 +23816,7 @@ RectTransform:
   m_GameObject: {fileID: 1059945625}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 803958438}
@@ -25713,7 +25718,7 @@ RectTransform:
   m_GameObject: {fileID: 1166354875}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1678691860}
@@ -26962,6 +26967,11 @@ MonoBehaviour:
   maxVolume: 0.2
   volumeSmoothing: 3
   shelteredAudioMultiplier: 0.12
+  lowerRainDuringChase: 1
+  chaseRainMultiplier: 0.65
+  chaseFadeOutSeconds: 1.2
+  chaseFadeInSeconds: 2.5
+  creature: {fileID: 0}
   suppressRainParticlesInShelter: 1
   changeFog: 1
   rainFogDensity: 0.07
@@ -36851,7 +36861,7 @@ RectTransform:
   m_GameObject: {fileID: 1664406539}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1725132121}
@@ -41521,7 +41531,7 @@ RectTransform:
   m_GameObject: {fileID: 1891033983}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.54444444, y: 0.54444444, z: 1}
+  m_LocalScale: {x: 0.42951387, y: 0.42951387, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1922242263}
@@ -43970,6 +43980,11 @@ MonoBehaviour:
   maxPitch: 1.07
   minDistance: 2
   maxDistance: 15
+  lowerCreaksDuringChase: 1
+  chaseVolumeMultiplier: 0.45
+  chaseFadeOutSeconds: 1.2
+  chaseFadeInSeconds: 2.5
+  creature: {fileID: 0}
 --- !u!65 &2044638555
 BoxCollider:
   m_ObjectHideFlags: 0
