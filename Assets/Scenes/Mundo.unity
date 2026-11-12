@@ -3250,10 +3250,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.CheckpointManager
   checkpointSavedClip: {fileID: 8300000, guid: eb5d535b401248fcb96123fd5aa8b42d, type: 3}
-  gameLoadedClip: {fileID: 8300000, guid: dd4670c78b494b7a95704aae2ff56167, type: 3}
   feedbackVolume: 0.8
   checkpointPitch: 1
-  loadPitch: 1
 --- !u!4 &148046978
 Transform:
   m_ObjectHideFlags: 0
@@ -26774,6 +26772,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1218405819}
   - component: {fileID: 1218405818}
+  - component: {fileID: 1218405820}
   m_Layer: 0
   m_Name: WeatherManager
   m_TagString: Untagged
@@ -26822,6 +26821,27 @@ Transform:
   - {fileID: 424774787}
   m_Father: {fileID: 216063155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1218405820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218405817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b619bf558a683e94694d4492d79eb9d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ThunderAmbience
+  thunderClip: {fileID: 8300000, guid: ae3957abe6e38854189db017114cd061, type: 3}
+  thunderVolume: 0.65
+  thunderPitch: 1
+  firstDelayMin: 2
+  firstDelayMax: 6
+  repeatDelayMin: 12
+  repeatDelayMax: 30
+  shelteredVolumeMultiplier: 0.22
+  volumeSmoothing: 3
 --- !u!1 &1227062680
 GameObject:
   m_ObjectHideFlags: 0
@@ -39245,6 +39265,10 @@ MonoBehaviour:
   fadeGroup: {fileID: 696039119}
   loadingText: {fileID: 227058912}
   fadeDuration: 0.45
+  loadingClip: {fileID: 0}
+  loadingVolume: 0.8
+  loadingPitch: 1
+  minimumLoadingScreenTime: 1.5
 --- !u!114 &1802564621
 MonoBehaviour:
   m_ObjectHideFlags: 0
