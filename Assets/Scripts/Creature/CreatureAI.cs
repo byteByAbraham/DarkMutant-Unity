@@ -564,6 +564,11 @@ namespace DarkMutant
 
         public void ResetToStart()
         {
+            // Liberar primero la camara, la animacion y el estado del agente del jumpscare.
+            // ResetToPatrolZone tambien pasa por aqui al reintentar desde un checkpoint.
+            CreatureCaptureJumpscare jumpscare = GetComponent<CreatureCaptureJumpscare>();
+            if (jumpscare != null) jumpscare.RestoreBeforeRespawn();
+
             sightTimer = 0f;
             lostSightTimer = 0f;
             captureTimer = 0f;
@@ -577,6 +582,7 @@ namespace DarkMutant
             {
                 agent.isStopped = false;
                 agent.Warp(startPosition);
+                agent.ResetPath();
                 transform.rotation = startRotation;
                 EnterPatrol();
             }

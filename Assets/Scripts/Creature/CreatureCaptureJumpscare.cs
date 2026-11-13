@@ -238,6 +238,15 @@ namespace DarkMutant
             if (active && state == GameState.Playing) Restore();
         }
 
+        /// <summary>
+        /// Cierra la captura antes de que la IA restablezca la posicion y la patrulla.
+        /// Asi el evento Playing no vuelve a aplicar el isStopped de la captura.
+        /// </summary>
+        public void RestoreBeforeRespawn()
+        {
+            Restore();
+        }
+
         private void Restore()
         {
             if (!active) return;
