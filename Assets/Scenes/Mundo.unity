@@ -16955,6 +16955,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 534810156}
   m_CullTransparentMesh: 1
+--- !u!1 &541348585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 541348588}
+  - component: {fileID: 541348587}
+  - component: {fileID: 541348586}
+  m_Layer: 0
+  m_Name: ProtectedZone_cabin03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &541348586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541348585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2626642ed6b416f4180861a81c84cd8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ProtectedZone
+  blockCreatureNavigation: 1
+--- !u!65 &541348587
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541348585}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.8554, y: 3, z: 3.666802}
+  m_Center: {x: -0.14724535, y: 0, z: -0.36059752}
+--- !u!4 &541348588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 541348585}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.82101905, z: -0, w: 0.5709008}
+  m_LocalPosition: {x: 225.07037, y: 11.41, z: 223.44957}
+  m_LocalScale: {x: 2.510189, y: 1.1267, z: 1.8189434}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 110.374, z: 0}
 --- !u!1 &544874077
 GameObject:
   m_ObjectHideFlags: 0
@@ -60186,7 +60253,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 1731413398}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 1
   m_Speed: 3.5
   m_Acceleration: 12
   avoidancePriority: 50
@@ -60320,10 +60387,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 797cba418f91ebc4399e757041180b34, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.CreatureCaptureJumpscare
   jumpscareClip: {fileID: -203655887218126122, guid: 69db1826fc3e9d74ab1d2295e6228e64, type: 3}
   maximumDuration: 2.2
+  focusPoint: {fileID: 0}
   cameraDistance: 0.65
   cameraHeight: 1.55
   targetHeight: 1.5
@@ -71801,6 +71869,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2123214103}
   m_CullTransparentMesh: 1
+--- !u!1 &2127077126
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2127077129}
+  - component: {fileID: 2127077128}
+  - component: {fileID: 2127077127}
+  m_Layer: 0
+  m_Name: ProtectedZone_cabin02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2127077127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2127077126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2626642ed6b416f4180861a81c84cd8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ProtectedZone
+  blockCreatureNavigation: 1
+--- !u!65 &2127077128
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2127077126}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.186516, y: 3, z: 3.7675383}
+  m_Center: {x: -0.31280088, y: 0, z: -0.14371386}
+--- !u!4 &2127077129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2127077126}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.17870744, z: -0, w: 0.9839023}
+  m_LocalPosition: {x: 184.51, y: 11.41, z: 95.55}
+  m_LocalScale: {x: 2.510189, y: 1.1267, z: 1.8189434}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 20.589, z: 0}
 --- !u!1 &2127597322
 GameObject:
   m_ObjectHideFlags: 0
@@ -73566,6 +73701,8 @@ SceneRoots:
   - {fileID: 1546459267}
   - {fileID: 1397170913}
   - {fileID: 342592952}
+  - {fileID: 2127077129}
+  - {fileID: 541348588}
   - {fileID: 458947104}
   - {fileID: 1925008365}
   - {fileID: 1536935384}
