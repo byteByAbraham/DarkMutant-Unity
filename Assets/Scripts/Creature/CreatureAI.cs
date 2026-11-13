@@ -506,7 +506,55 @@ namespace DarkMutant
 
         public void Configure(Transform[] points)
         {
+            SetPatrolPoints(points);
+        }
+
+        // Cambia solo el circuito de patrullaje. Si Jereth está investigando,
+        // buscando o persiguiendo, no interrumpimos su comportamiento actual.
+        public void SetPatrolPoints(Transform[] points)
+        {
+            if (points == null || points.Length == 0) return;
             patrolPoints = points;
+            Debug.Log(
+                $"Jereth: nueva patrulla con {points.Length} puntos.",
+                this
+            );
+
+            foreach (Transform point in points)
+            {
+                if (point != null)
+                    Debug.Log($"Punto activo: {point.name}", point);
+            }
+            patrolIndex = 0;
+            waitTimer = 0f;
+            if (agent != null && agent.isOnNavMesh && State == CreatureState.Patrol)
+                EnterPatrol();
+        }
+
+        // Usar al cargar partida o reintentar: colocar al enemigo en su nueva
+        // zona, en vez de regresarlo siempre al inicio original del nivel.
+        public void ResetToPatrolZone(Transform[] points)
+        {
+            if (points == null || points.Length == 0) return;
+            SetPatrolPoints(points);
+            Transform arrival = null;
+            foreach (Transform p in points)
+            {
+                if (p != null) { arrival = p; break; }
+            }
+            if (arrival == null) return;
+            ResetToStart();
+            if (agent == null || !agent.isOnNavMesh) return;
+            // SamplePosition permite un pequeño margen si el waypoint no queda
+            // exactamente sobre el NavMesh, sin mover al agente arbitrariamente.
+            if (NavMesh.SamplePosition(arrival.position, out NavMeshHit hit, 2f, agent.areaMask))
+            {
+                agent.Warp(hit.position);
+                transform.rotation = arrival.rotation;
+                EnterPatrol();
+            }
+            else
+                Debug.LogWarning("CreatureAI: el primer punto de patrulla de la zona no está sobre el NavMesh.", arrival);
         }
 
         public void ResetToStart()

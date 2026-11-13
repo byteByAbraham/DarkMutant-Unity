@@ -99,8 +99,14 @@ namespace DarkMutant
 
         private FootstepSurface.SurfaceType DetectSurface()
         {
-            // El origen esta ligeramente por encima de los pies del jugador.
-            Vector3 origin = playerMotor.transform.position + Vector3.up * 0.35f;
+            // Las zonas Trigger (cabanas, escaleras) tienen prioridad sobre el suelo fisico.
+            // Se consulta el volumen directamente: no depende de OnTriggerEnter ni de un Rigidbody.
+            Vector3 feetPosition = playerMotor.transform.position + Vector3.up * 0.35f;
+            if (FootstepZone.TryGetSurface(feetPosition, out FootstepSurface.SurfaceType zoneSurface))
+                return zoneSurface;
+
+            // Fuera de las zonas, se conserva el Raycast original y sus colliders normales.
+            Vector3 origin = feetPosition;
             int count = Physics.RaycastNonAlloc(origin, Vector3.down, surfaceHits,
                 surfaceRayDistance, surfaceLayers, QueryTriggerInteraction.Ignore);
 
