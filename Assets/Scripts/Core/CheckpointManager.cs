@@ -13,6 +13,7 @@ namespace DarkMutant
         private bool hasCheckpoint;
         private GameProgress.Snapshot checkpointProgress;
         private float checkpointBattery = 100f;
+        private string checkpointPatrolZoneId = "";
 
         [Header("Audio de progreso")]
         [SerializeField] private AudioClip checkpointSavedClip;
@@ -46,7 +47,7 @@ namespace DarkMutant
             if (rig != null && !hasCheckpoint) SetCheckpoint(rig.transform, false);
         }
 
-        public bool SetCheckpoint(Transform point, bool persist = true)
+        public bool SetCheckpoint(Transform point, bool persist = true, string patrolZoneId = null)
         {
             if (Instance != this || point == null) return false;
             checkpointPosition = point.position;
@@ -55,6 +56,11 @@ namespace DarkMutant
             PlayerRig rig = PlayerRig.Instance;
             checkpointBattery = rig != null && rig.Flashlight != null ? rig.Flashlight.BatteryPercent : 100f;
             hasCheckpoint = true;
+            if (patrolZoneId != null)
+            {
+                checkpointPatrolZoneId = patrolZoneId.Trim();
+                ApplyPatrolZone(false);
+            }
             if (!persist) return true;
             bool saved = SaveCheckpointToDisk();
             if (saved) PlayFeedback(checkpointSavedClip, checkpointPitch);
@@ -74,6 +80,7 @@ namespace DarkMutant
                 yaw = checkpointYaw,
                 battery = checkpointBattery,
                 objective = checkpointProgress.Objective,
+                patrolZoneId = checkpointPatrolZoneId,
                 flags = new List<string>(checkpointProgress.Flags),
                 notes = new List<ArchiveEntry>(checkpointProgress.Notes),
                 keys = new List<ArchiveEntry>(checkpointProgress.Keys)
@@ -105,6 +112,7 @@ namespace DarkMutant
                 yaw = rig.transform.eulerAngles.y,
                 battery = rig.Flashlight != null ? rig.Flashlight.BatteryPercent : 100f,
                 objective = progress.Objective,
+                patrolZoneId = checkpointPatrolZoneId,
                 flags = new List<string>(progress.Flags),
                 notes = new List<ArchiveEntry>(progress.Notes),
                 keys = new List<ArchiveEntry>(progress.Keys)
@@ -144,7 +152,10 @@ namespace DarkMutant
                 rig.Flashlight.EnsureRespawnMinimum();
             }
             CreatureAI creature = FindAnyObjectByType<CreatureAI>();
-            if (creature != null) creature.ResetToStart();
+            if (creature != null)
+            {
+                if (!ApplyPatrolZone(true)) creature.ResetToStart();
+            }
             ResetPlayerFearFeedback(rig);
             gameState.Restart();
         }
@@ -169,7 +180,39 @@ namespace DarkMutant
             checkpointBattery = data.battery;
             checkpointProgress = GameProgress.TakeSnapshot();
             hasCheckpoint = true;
+            checkpointPatrolZoneId = data.patrolZoneId ?? "";
+            // La escena acaba de cargarse; conservamos la zona del guardado.
+            ApplyPatrolZone(true);
             ResetPlayerFearFeedback(rig);
+        }
+
+        private bool ApplyPatrolZone(bool relocateCreature)
+        {
+            if (string.IsNullOrWhiteSpace(checkpointPatrolZoneId)) return false;
+            CheckpointTrigger selected = null;
+            foreach (CheckpointTrigger checkpoint in FindObjectsByType<CheckpointTrigger>(FindObjectsSortMode.None))
+            {
+                if (checkpoint.PatrolZoneId != checkpointPatrolZoneId) continue;
+                if (selected != null)
+                {
+                    Debug.LogWarning("CheckpointManager: ID de zona duplicado: " + checkpointPatrolZoneId);
+                    return false;
+                }
+                selected = checkpoint;
+            }
+            if (selected == null || selected.CreaturePatrolPoints == null ||
+                selected.CreaturePatrolPoints.Length == 0)
+            {
+                Debug.LogWarning("CheckpointManager: no hay waypoints para la zona: " + checkpointPatrolZoneId);
+                return false;
+            }
+            CreatureAI creature = FindAnyObjectByType<CreatureAI>();
+            if (creature == null) return false;
+            if (relocateCreature)
+                creature.ResetToPatrolZone(selected.CreaturePatrolPoints);
+            else
+                creature.SetPatrolPoints(selected.CreaturePatrolPoints);
+            return true;
         }
 
         private static void ResetPlayerFearFeedback(PlayerRig rig)
