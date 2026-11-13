@@ -11,6 +11,10 @@ namespace DarkMutant
         [SerializeField] private float alturaSuelo = float.NaN;
         [SerializeField, Min(1)] private int cuadrosDeEspera = 5;
         [SerializeField] private float margen = 0.01f;
+        [Tooltip("Sigue ajustando cada 0.1 s (útil si la pose cambia, por ejemplo al caer muerto).")]
+        [SerializeField] private bool continuo = true;
+
+        private float siguiente;
 
         private int cuadros;
         private bool hecho;
@@ -20,8 +24,11 @@ namespace DarkMutant
 
         private void LateUpdate()
         {
-            if (hecho || ++cuadros < cuadrosDeEspera) return;
+            if (!continuo && hecho) return;
+            if (++cuadros < cuadrosDeEspera) return;
+            if (hecho && Time.time < siguiente) return;
             hecho = true;
+            siguiente = Time.time + 0.1f;
             float suelo = float.IsNaN(alturaSuelo) ? (transform.parent != null ? transform.parent.position.y : 0f) : alturaSuelo;
             float minY = float.MaxValue;
             Mesh baked = new Mesh();

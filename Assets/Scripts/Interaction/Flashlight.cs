@@ -29,7 +29,7 @@ namespace DarkMutant
         private bool isOn;
 
         public bool IsOn => isOn;
-        public float BatteryPercent => battery.Percent;
+        public float BatteryPercent => battery != null ? battery.Percent : 100f;
         public bool IsEmpty => battery.IsEmpty;
 
         public Transform BeamTransform => beam != null ? beam.transform : transform;

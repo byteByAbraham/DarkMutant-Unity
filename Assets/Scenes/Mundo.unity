@@ -288,7 +288,7 @@ RectTransform:
   m_GameObject: {fileID: 1374116}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1972957280}
@@ -4199,6 +4199,12 @@ MonoBehaviour:
   alturaSuelo: NaN
   cuadrosDeEspera: 5
   margen: 0.01
+  continuo: 1
+--- !u!95 &130286042 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 6c45804e0ca5eff4e94bfe7cb0a4289e, type: 3}
+  m_PrefabInstance: {fileID: 130286038}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &131399866
 GameObject:
   m_ObjectHideFlags: 0
@@ -8692,7 +8698,7 @@ RectTransform:
   m_GameObject: {fileID: 315001537}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1865150360}
@@ -9411,7 +9417,7 @@ RectTransform:
   m_GameObject: {fileID: 333677692}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1432454016}
@@ -14172,7 +14178,7 @@ RectTransform:
   m_GameObject: {fileID: 465790618}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 367377509}
@@ -17909,6 +17915,8 @@ GameObject:
   m_Component:
   - component: {fileID: 563665140}
   - component: {fileID: 563665139}
+  - component: {fileID: 563665142}
+  - component: {fileID: 563665141}
   m_Layer: 0
   m_Name: Cooper_Lab
   m_TagString: Untagged
@@ -17955,6 +17963,280 @@ Transform:
   - {fileID: 130286039}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &563665141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563665138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 501de79f77f9589488ff542a19460406, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.EventoTrasDialogo
+  conversacion: {fileID: 563665142}
+  alTerminar:
+    m_PersistentCalls:
+      m_Calls: []
+  retraso: 0
+  ocultar: []
+  collidersAQuitar: []
+  animator: {fileID: 130286042}
+  triggerAnimacion: Morir
+  estadoFinal: Morir
+  desactivarConversacion: 1
+  mensajes: []
+  intervaloMensajes: 3
+--- !u!114 &563665142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563665138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a9bbafbedb227468737f399133d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ConversationInteractable
+  objectName: Dr. Cooper
+  prompt: Hablar
+  conversationId: lab.cooper
+  onlyOnce: 1
+  requiredFlag: 
+  flagOnFinish: dialogue.cooper.done
+  nodes:
+  - speaker: VADRIK
+    text: "\xBFDoctor Cooper? \xBFQu\xE9 pas\xF3 aqu\xED?"
+    choices:
+    - text: Continuar
+      nextNode: 1
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "Vadrik... \xBFC\xF3mo lleg\xF3 hasta aqu\xED?"
+    choices:
+    - text: "Eso no importa. \xBFD\xF3nde est\xE1 mi hijo?"
+      nextNode: 2
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFQu\xE9 pas\xF3 con el laboratorio?"
+      nextNode: 3
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: Jereth... Necesito explicarle algo.
+    choices:
+    - text: Continuar
+      nextNode: 4
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: Hubo un problema con el experimento...
+    choices:
+    - text: Continuar
+      nextNode: 4
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "El tratamiento no funcion\xF3 como esperaba."
+    choices:
+    - text: "\xBFQu\xE9 quiere decir con eso?"
+      nextNode: 5
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFLe pas\xF3 algo a Jereth?"
+      nextNode: 6
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "Su cuerpo empez\xF3 a cambiar. Intent\xE9 detenerlo, pero no pude."
+    choices:
+    - text: Continuar
+      nextNode: 7
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "S\xED... Su organismo reaccion\xF3 mal al tratamiento."
+    choices:
+    - text: Continuar
+      nextNode: 7
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: VADRIK
+    text: "\xBFD\xF3nde est\xE1 ahora?"
+    choices:
+    - text: Continuar
+      nextNode: 8
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "Sali\xF3 del laboratorio despu\xE9s de atacarme."
+    choices:
+    - text: "\xBFJereth le hizo eso?"
+      nextNode: 9
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFPor qu\xE9 lo atac\xF3?"
+      nextNode: 10
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "S\xED. Pero ya no ten\xEDa el mismo aspecto."
+    choices:
+    - text: Continuar
+      nextNode: 11
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "No lo s\xE9. Dej\xF3 de responder a todo lo que le dec\xEDa."
+    choices:
+    - text: Continuar
+      nextNode: 11
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "\xBFSe encontr\xF3 con algo extra\xF1o mientras ven\xEDa?"
+    choices:
+    - text: "S\xED, algo me estuvo siguiendo por el bosque."
+      nextNode: 12
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "Vi una criatura. \xBFQu\xE9 tiene que ver con Jereth?"
+      nextNode: 13
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: Era Jereth, Vadrik.
+    choices:
+    - text: Continuar
+      nextNode: 14
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: Esa criatura... es su hijo.
+    choices:
+    - text: Continuar
+      nextNode: 14
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: VADRIK
+    text: "No entiendo... \xBFC\xF3mo pudo pasar eso?"
+    choices:
+    - text: Continuar
+      nextNode: 15
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "El experimento cambi\xF3 su cuerpo. No s\xE9 c\xF3mo revertirlo."
+    choices:
+    - text: "\xBFEntonces no puede hacer nada?"
+      nextNode: 16
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFMi hijo sigue vivo?"
+      nextNode: 17
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "No... Lo intent\xE9, pero no encontr\xE9 una soluci\xF3n."
+    choices:
+    - text: Continuar
+      nextNode: 18
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "S\xED, pero ya no es como antes."
+    choices:
+    - text: Continuar
+      nextNode: 18
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "Dej\xE9 los resultados del experimento en el escritorio."
+    choices:
+    - text: "\xBFPor qu\xE9 no me dijo lo que estaba haciendo?"
+      nextNode: 19
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFY ahora qu\xE9 se supone que haga?"
+      nextNode: 20
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "Pens\xE9 que podr\xEDa funcionar. Me equivoqu\xE9."
+    choices:
+    - text: Continuar
+      nextNode: 21
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: DR. COOPER
+    text: "No lo s\xE9, Vadrik... Lo siento."
+    choices:
+    - text: Continuar
+      nextNode: 21
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: "\u2014"
+    text: <i>Cooper baja la cabeza y deja de responder.</i>
+    choices:
+    - text: Continuar
+      nextNode: 22
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: VADRIK
+    text: "\xBFDoctor...?"
+    choices:
+    - text: Continuar
+      nextNode: 23
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: "\u2014"
+    text: <i>No hay respuesta.</i>
+    choices:
+    - text: Continuar
+      nextNode: 24
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: VADRIK
+    text: Mierda...
+    choices:
+    - text: Terminar
+      nextNode: -1
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
 --- !u!1 &566324501
 GameObject:
   m_ObjectHideFlags: 0
@@ -29283,6 +29565,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 025e8ce5e31a289448272ac53cdce777, type: 3}
   m_PrefabInstance: {fileID: 873089907}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &873089909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 025e8ce5e31a289448272ac53cdce777, type: 3}
+  m_PrefabInstance: {fileID: 873089907}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &873343740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29523,7 +29810,7 @@ RectTransform:
   m_GameObject: {fileID: 875853479}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 652932688}
@@ -29705,7 +29992,7 @@ RectTransform:
   m_GameObject: {fileID: 879532349}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1410187840}
@@ -30638,8 +30925,13 @@ MonoBehaviour:
     requirements:
     - kind: 4
       id: door.world.lab
+  - id: talk_cooper
+    objective: Habla con el Dr. Cooper.
+    requirements:
+    - kind: 2
+      id: dialogue.cooper.done
   - id: find_truth
-    objective: Busca respuestas en el laboratorio.
+    objective: Busca los resultados del experimento en el quirofano.
     requirements:
     - kind: 1
       id: file.world.lab_jereth_1
@@ -31425,7 +31717,7 @@ RectTransform:
   m_GameObject: {fileID: 943859858}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 155122302}
@@ -31820,7 +32112,7 @@ RectTransform:
   m_GameObject: {fileID: 963805674}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 179436226}
@@ -34993,7 +35285,7 @@ RectTransform:
   m_GameObject: {fileID: 1059945625}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 803958438}
@@ -38162,7 +38454,7 @@ RectTransform:
   m_GameObject: {fileID: 1166354875}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1678691860}
@@ -58411,7 +58703,7 @@ RectTransform:
   m_GameObject: {fileID: 1664406539}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2010300568}
@@ -63257,6 +63549,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1818144538}
   - component: {fileID: 1818144537}
+  - component: {fileID: 1818144540}
+  - component: {fileID: 1818144539}
   m_Layer: 0
   m_Name: Nino_Fogata
   m_TagString: Untagged
@@ -63303,6 +63597,135 @@ Transform:
   - {fileID: 873089908}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1818144539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818144536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 501de79f77f9589488ff542a19460406, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.EventoTrasDialogo
+  conversacion: {fileID: 1818144540}
+  alTerminar:
+    m_PersistentCalls:
+      m_Calls: []
+  retraso: 0.6
+  ocultar:
+  - {fileID: 873089909}
+  collidersAQuitar:
+  - {fileID: 1818144537}
+  animator: {fileID: 0}
+  triggerAnimacion: 
+  estadoFinal: 
+  desactivarConversacion: 1
+  mensajes:
+  - "Vadrik: \xA1\xBFQU\xC9 DEMONIOS?!"
+  - "Vadrik: Jereth... \xBFQu\xE9 est\xE1 pasando conmigo?"
+  intervaloMensajes: 3
+--- !u!114 &1818144540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818144536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a9bbafbedb227468737f399133d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ConversationInteractable
+  objectName: Jereth
+  prompt: Hablar
+  conversationId: fogata.jereth
+  onlyOnce: 1
+  requiredFlag: 
+  flagOnFinish: event.fogata.finished
+  nodes:
+  - speaker: VADRIK
+    text: "\xBFJereth...? \xA1Hijo! \xBFDe verdad eres t\xFA?"
+    choices:
+    - text: Continuar
+      nextNode: 1
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: JERETH
+    text: "\xA1Pap\xE1! Sab\xEDa que vendr\xEDas."
+    choices:
+    - text: "\xBFEst\xE1s bien? \xBFTe hicieron da\xF1o?"
+      nextNode: 2
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xA1Gracias a Dios! Te he estado buscando."
+      nextNode: 3
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: JERETH
+    text: "Estoy bien, pap\xE1. Ya no me duele nada."
+    choices:
+    - text: "\xBFQu\xE9 pas\xF3 despu\xE9s de que me dorm\xED?"
+      nextNode: 4
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFC\xF3mo lograste salir del laboratorio?"
+      nextNode: 5
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: JERETH
+    text: "Yo tambi\xE9n te buscaba. Te escuchaba llamarme entre los \xE1rboles."
+    choices:
+    - text: "\xBFQu\xE9 pas\xF3 despu\xE9s de que me dorm\xED?"
+      nextNode: 4
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: "\xBFC\xF3mo lograste salir del laboratorio?"
+      nextNode: 5
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: JERETH
+    text: "El doctor me dio otra medicina... y despu\xE9s todo se puso oscuro."
+    choices:
+    - text: "V\xE1monos de aqu\xED. No estamos seguros."
+      nextNode: 6
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: Ven, hijo. Quiero abrazarte.
+      nextNode: 6
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: JERETH
+    text: "La puerta se abri\xF3 sola. Corr\xED y corr\xED hasta llegar aqu\xED."
+    choices:
+    - text: "V\xE1monos de aqu\xED. No estamos seguros."
+      nextNode: 6
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+    - text: Ven, hijo. Quiero abrazarte.
+      nextNode: 6
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
+  - speaker: "\u2014"
+    text: <i>Jereth se levanta y extiende los brazos. Vadrik se acerca para abrazarlo...</i>
+    choices:
+    - text: Abrazarlo
+      nextNode: -1
+      requiredFlag: 
+      hiddenIfFlag: 
+      setFlag: 
 --- !u!1 &1820970602
 GameObject:
   m_ObjectHideFlags: 0
@@ -65227,7 +65650,7 @@ RectTransform:
   m_GameObject: {fileID: 1891033983}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.49166667, y: 0.49166667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1442743272}
