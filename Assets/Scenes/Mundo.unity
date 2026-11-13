@@ -7649,6 +7649,74 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 953.11005, y: 757.8947}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &289855047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 289855048}
+  - component: {fileID: 289855050}
+  - component: {fileID: 289855051}
+  m_Layer: 0
+  m_Name: FootstepZone_cabin01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &289855048
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289855047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.262, z: 0}
+  m_LocalScale: {x: 6.640268, y: 5.4645033, z: 7.650342}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1082160374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &289855050
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289855047}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &289855051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289855047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad4e94f3b00e2c4eb1c5bf3957642b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepZone
+  surfaceType: 1
+  priority: 0
 --- !u!1 &291950228
 GameObject:
   m_ObjectHideFlags: 0
@@ -8236,6 +8304,45 @@ Transform:
   - {fileID: 2066426043}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &299277971 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+  m_PrefabInstance: {fileID: 1514623888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &299277975
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299277971}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.0000005, y: 0.60317135, z: 2.5000002}
+  m_Center: {x: 0.0000004107058, y: 0.30158567, z: -5.2500005}
+--- !u!114 &299277976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299277971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ada48597da683c4a966d9a833a3cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepSurface
+  surfaceType: 1
 --- !u!1 &312704115
 GameObject:
   m_ObjectHideFlags: 0
@@ -11920,6 +12027,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413392960}
   m_CullTransparentMesh: 1
+--- !u!1 &416052642
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 416052643}
+  - component: {fileID: 416052645}
+  - component: {fileID: 416052644}
+  m_Layer: 0
+  m_Name: FootstepZone_cabin03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &416052643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416052642}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7002253, z: -0, w: 0.71392196}
+  m_LocalPosition: {x: 0.114, y: 3.262, z: 0.136}
+  m_LocalScale: {x: 8.420525, y: 5.4645033, z: 7.6503434}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1514623889}
+  m_LocalEulerAnglesHint: {x: 0, y: -178.89, z: 0}
+--- !u!114 &416052644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416052642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad4e94f3b00e2c4eb1c5bf3957642b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepZone
+  surfaceType: 1
+  priority: 0
+--- !u!65 &416052645
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416052642}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9400175, y: 1, z: 0.94892573}
+  m_Center: {x: -0.029991299, y: 0, z: -0.0045022164}
 --- !u!1001 &417353475
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34980,7 +35155,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 595038851}
-    m_AddedComponents: []
+    - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615984292}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2043186700}
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2043186701}
   m_SourcePrefab: {fileID: 100100000, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
 --- !u!4 &1074821015 stripped
 Transform:
@@ -51493,6 +51677,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495854658}
   m_CullTransparentMesh: 1
+--- !u!1 &1496104267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2915495801045263157, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+  m_PrefabInstance: {fileID: 8575490621395308044}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1496104271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496104267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ada48597da683c4a966d9a833a3cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepSurface
+  surfaceType: 1
 --- !u!1 &1499569280
 GameObject:
   m_ObjectHideFlags: 0
@@ -52559,7 +52761,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1194019639}
-    m_AddedComponents: []
+    - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 416052643}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 299277975}
+    - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 299277976}
   m_SourcePrefab: {fileID: 100100000, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
 --- !u!4 &1514623889 stripped
 Transform:
@@ -55760,6 +55971,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615527672}
   m_CullTransparentMesh: 1
+--- !u!1 &1615984291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1615984292}
+  - component: {fileID: 1615984294}
+  - component: {fileID: 1615984293}
+  m_Layer: 0
+  m_Name: FootstepZone_cabin02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1615984292
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615984291}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.99995315, z: -0, w: 0.0096850395}
+  m_LocalPosition: {x: 0.107, y: 3.262, z: 0.105}
+  m_LocalScale: {x: 6.640267, y: 5.4645033, z: 7.650341}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1074821015}
+  m_LocalEulerAnglesHint: {x: 0, y: -178.89, z: 0}
+--- !u!114 &1615984293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615984291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad4e94f3b00e2c4eb1c5bf3957642b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepZone
+  surfaceType: 1
+  priority: 0
+--- !u!65 &1615984294
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615984291}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1618268746
 GameObject:
   m_ObjectHideFlags: 0
@@ -68612,6 +68891,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2042349275}
   m_CullTransparentMesh: 1
+--- !u!1 &2043186696 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+  m_PrefabInstance: {fileID: 1074821014}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2043186700
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043186696}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.000001, y: 0.6024482, z: 2.4999998}
+  m_Center: {x: 0.0000013661733, y: 0.30122405, z: -5.2499933}
+--- !u!114 &2043186701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043186696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ada48597da683c4a966d9a833a3cff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.FootstepSurface
+  surfaceType: 1
 --- !u!1 &2044638552
 GameObject:
   m_ObjectHideFlags: 0
@@ -72731,6 +73049,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 232842094}
+    - targetCorrespondingSourceObject: {fileID: 5560851381769530649, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 289855048}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3458460564361687481, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
@@ -72738,6 +73059,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3458460564361687481, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1494887893}
+    - targetCorrespondingSourceObject: {fileID: 2915495801045263157, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1496104271}
     - targetCorrespondingSourceObject: {fileID: 8894950775167946355, guid: 22ab7ec48c523b347b52559f08c858f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1198102396}
