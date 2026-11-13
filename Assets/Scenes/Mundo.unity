@@ -1008,6 +1008,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &18893553
 GameObject:
   m_ObjectHideFlags: 0
@@ -9165,6 +9166,7 @@ MonoBehaviour:
   hoverFill: {r: 0, g: 0, b: 0, a: 0}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &374440267
 GameObject:
   m_ObjectHideFlags: 0
@@ -9369,6 +9371,7 @@ MonoBehaviour:
   hoverFill: {r: 0.1, g: 0.3, b: 0.42, a: 1}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &377394614
 GameObject:
   m_ObjectHideFlags: 0
@@ -17740,6 +17743,7 @@ MonoBehaviour:
   hoverFill: {r: 0.03137255, g: 0.40784314, b: 0.78431374, a: 1}
   idleText: {r: 0.88235295, g: 0.92156863, b: 0.9529412, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &632856411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19202,6 +19206,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &690974246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20605,6 +20610,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &729873313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21213,6 +21219,7 @@ MonoBehaviour:
   hoverFill: {r: 0.011764706, g: 0.23529412, b: 0.47058824, a: 0.95}
   idleText: {r: 0.88235295, g: 0.92156863, b: 0.9529412, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &749514104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21585,6 +21592,7 @@ MonoBehaviour:
   hoverFill: {r: 0, g: 0, b: 0, a: 0}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &761801995
 GameObject:
   m_ObjectHideFlags: 0
@@ -22943,6 +22951,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1001 &789894974
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23460,6 +23469,7 @@ MonoBehaviour:
   hoverFill: {r: 0, g: 0, b: 0, a: 0}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &803096512
 GameObject:
   m_ObjectHideFlags: 0
@@ -24372,6 +24382,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &830172874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25322,6 +25333,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &847637744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26732,6 +26744,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &878739102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29036,6 +29049,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &975494491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30058,6 +30072,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &1006744370
 GameObject:
   m_ObjectHideFlags: 0
@@ -35053,6 +35068,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &1190687461
 GameObject:
   m_ObjectHideFlags: 0
@@ -40183,6 +40199,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 1
 --- !u!1 &1358330612
 GameObject:
   m_ObjectHideFlags: 0
@@ -40381,6 +40398,7 @@ MonoBehaviour:
   hoverFill: {r: 0.1, g: 0.3, b: 0.42, a: 1}
   idleText: {r: 1, g: 1, b: 1, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1361265157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41147,6 +41165,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1374864748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41293,6 +41312,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1379570181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42955,6 +42975,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1409892210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44721,6 +44742,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1476668000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45267,6 +45289,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1499569283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45487,6 +45510,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1502730481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45820,6 +45844,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 1
 --- !u!1 &1509345857
 GameObject:
   m_ObjectHideFlags: 0
@@ -48773,6 +48798,7 @@ MonoBehaviour:
   hoverFill: {r: 0.011764706, g: 0.23529412, b: 0.47058824, a: 0.95}
   idleText: {r: 0.88235295, g: 0.92156863, b: 0.9529412, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1599736145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53508,6 +53534,7 @@ MonoBehaviour:
   hoverFill: {r: 0.1, g: 0.3, b: 0.42, a: 1}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1773285956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55198,6 +55225,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &1805427906
 GameObject:
   m_ObjectHideFlags: 0
@@ -55387,6 +55415,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1807954966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56718,6 +56747,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 1
 --- !u!1 &1863689120
 GameObject:
   m_ObjectHideFlags: 0
@@ -56970,6 +57000,7 @@ MonoBehaviour:
   hoverFill: {r: 0.03137255, g: 0.40784314, b: 0.78431374, a: 1}
   idleText: {r: 0.88235295, g: 0.92156863, b: 0.9529412, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1874861242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57788,6 +57819,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &1914863066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60603,6 +60635,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!114 &2020271432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61848,6 +61881,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 1
 --- !u!1 &2058639176
 GameObject:
   m_ObjectHideFlags: 0
@@ -62926,6 +62960,7 @@ MonoBehaviour:
   hoverFill: {r: 0, g: 0, b: 0, a: 0}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &2096364748
 GameObject:
   m_ObjectHideFlags: 0
@@ -63072,6 +63107,7 @@ MonoBehaviour:
   hoverFill: {r: 0.08, g: 0.14, b: 0.18, a: 0.9}
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
+  pointerHighlightOnly: 0
 --- !u!1 &2096528157
 GameObject:
   m_ObjectHideFlags: 0
