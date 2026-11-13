@@ -500,8 +500,13 @@ namespace DarkMutant
             State = CreatureState.Captured;
             agent.isStopped = true;
 
-            if (GameStateManager.Instance != null)
-                GameStateManager.Instance.SetCaptured();
+            CreatureCaptureJumpscare jumpscare = GetComponent<CreatureCaptureJumpscare>();
+            if (jumpscare == null || !jumpscare.BeginCapture())
+            {
+                // Compatible con escenas de prueba sin jumpscare configurado.
+                if (GameStateManager.Instance != null)
+                    GameStateManager.Instance.SetCaptured();
+            }
         }
 
         public void Configure(Transform[] points)
