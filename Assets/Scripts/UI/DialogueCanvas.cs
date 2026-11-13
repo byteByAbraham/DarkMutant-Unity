@@ -21,6 +21,10 @@ namespace DarkMutant
         [SerializeField] private Button closeButton;
         [SerializeField] private TMP_Text hintLabel;
 
+        [Header("Lectura y respuestas largas (opcional)")]
+        [SerializeField] private ScrollRect dialogueScroll;
+        [SerializeField] private ScrollRect choicesScroll;
+
         private readonly List<Button> spawnedChoices = new List<Button>();
         private ConversationInteractable conversation;
         private int currentNode = -1;
@@ -99,6 +103,8 @@ namespace DarkMutant
             if (speakerLabel != null) speakerLabel.text = string.IsNullOrWhiteSpace(node.speaker) ? "DESCONOCIDO" : node.speaker;
             if (dialogueBody != null) dialogueBody.text = node.text ?? string.Empty;
             ClearChoices();
+            ResetScroll(dialogueScroll);
+            ResetScroll(choicesScroll);
 
             int visibleCount = 0;
             if (node.choices != null)
@@ -125,6 +131,13 @@ namespace DarkMutant
                 EventSystem.current.SetSelectedGameObject(spawnedChoices[0].gameObject);
             if (hintLabel != null)
                 hintLabel.text = visibleCount == 0 ? "Sin respuestas disponibles. Usa CERRAR." : "Elige una respuesta";
+        }
+
+        private static void ResetScroll(ScrollRect scroll)
+        {
+            if (scroll == null || scroll.content == null) return;
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = Vector2.zero;
         }
 
         private void Choose(DialogueChoice choice)
