@@ -23,6 +23,10 @@ namespace DarkMutant
         [SerializeField] private Color idleText = Color.white;
         [SerializeField] private Color hoverText = Color.white;
 
+        [Tooltip("Resaltar solo mientras el ratón esté sobre el botón, conservando el foco de navegación.")]
+        [SerializeField] private bool pointerHighlightOnly;
+
+        private bool pointerInside;
         private Button button;
         private bool highlighted;
         private float amount;
@@ -48,6 +52,7 @@ namespace DarkMutant
 
         private void OnEnable()
         {
+            pointerInside = false;
             highlighted = false;
             amount = 0f;
             Apply();
@@ -71,17 +76,21 @@ namespace DarkMutant
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (button != null && !button.IsInteractable()) return;
+            pointerInside = true;
+            highlighted = true;
             EventSystem es = EventSystem.current;
             if (es != null) es.SetSelectedGameObject(gameObject);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            pointerInside = false;
+            highlighted = false;
             EventSystem es = EventSystem.current;
             if (es != null && es.currentSelectedGameObject == gameObject) es.SetSelectedGameObject(null);
         }
 
-        public void OnSelect(BaseEventData eventData) { highlighted = true; }
-        public void OnDeselect(BaseEventData eventData) { highlighted = false; }
+        public void OnSelect(BaseEventData eventData) { highlighted = !pointerHighlightOnly || pointerInside; }
+        public void OnDeselect(BaseEventData eventData) { highlighted = pointerHighlightOnly && pointerInside; }
     }
 }

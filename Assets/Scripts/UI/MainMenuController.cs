@@ -195,7 +195,7 @@ namespace DarkMutant
             {
                 confirm.Show(
                     "NUEVA PARTIDA",
-                    "Se reiniciará el progreso guardado actual. ¿Deseas continuar?",
+                    "Se reiniciará el progreso guardado.\nEsta acción no se puede deshacer.",
                     "INICIAR",
                     StartNewGameInternal);
                 return;
@@ -242,6 +242,21 @@ namespace DarkMutant
         }
 
         public void ExitGame()
+        {
+            if (confirm != null)
+            {
+                confirm.Show(
+                    "SALIR DEL JUEGO",
+                    "¿Seguro que quieres abandonar\nesta sesión?",
+                    "SALIR",
+                    QuitApplication);
+                return;
+            }
+
+            QuitApplication();
+        }
+
+        private void QuitApplication()
         {
 #if UNITY_EDITOR
             EditorApplication.isPlaying = false;

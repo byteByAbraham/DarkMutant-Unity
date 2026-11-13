@@ -3,15 +3,14 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace DarkMutant
 {
     /// <summary>
-    /// Pantalla de inventario: pestaña "Inventario" (llaves) y "Documentos" (notas), lista a la izquierda
-    /// y detalle a la derecha. Lee GameProgress.Keys / GameProgress.Notes. NotesUI la abre y la cierra
-    /// (es el panel de archivo); Esc lo gestiona GameStateManager.
-    /// Controles: Q / E cambian de pestaña, flechas o W / S mueven la selección,
-    /// F o Intro examinan (llave: acercar; documento: leer completo), clic con el ratón también funciona.
+    /// Inventario visual de objetos: linterna y entradas persistentes de GameProgress.Keys
+    /// (llaves y fusibles). NotesUI gestiona Tab y GameState.Reading; las notas se leen aparte.
+    /// Flechas/W/S seleccionan; F o Intro examinan; Escape cierra primero el examen.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class InventoryScreen : MonoBehaviour
@@ -61,6 +60,10 @@ namespace DarkMutant
         [SerializeField] private Sprite flashlightIcon;
         [Tooltip("Imagen propia para una llave o documento concreto, según su id (keyId / noteId del pickup).")]
         [SerializeField] private ItemArt[] itemArt = new ItemArt[0];
+
+        [Header("Etiquetas del rediseño (opcionales)")]
+        [SerializeField] private TMP_Text objectCountText;
+        [SerializeField] private TMP_Text selectionText;
 
         [Header("Colores de pestaña")]
         [SerializeField] private Color tabActiveColor = new Color(0.62f, 0.86f, 1f, 1f);
@@ -131,14 +134,22 @@ namespace DarkMutant
             next = kb.eKey.wasPressedThisFrame;
             up = kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame;
             down = kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame;
-            examine = kb.fKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame;
+            examine = kb.fKey.wasPressedThisFrame || (kb.enterKey.wasPressedThisFrame && HandleEnterDirectly());
 #elif ENABLE_LEGACY_INPUT_MANAGER
             prev = Input.GetKeyDown(KeyCode.Q);
             next = Input.GetKeyDown(KeyCode.E);
             up = Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W);
             down = Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S);
-            examine = Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Return);
+            examine = Input.GetKeyDown(KeyCode.F) || (Input.GetKeyDown(KeyCode.Return) && HandleEnterDirectly());
 #endif
+        }
+
+        // EventSystem procesa Intro sobre los botones del pie: evitar dos acciones en un fotograma.
+        private static bool HandleEnterDirectly()
+        {
+            GameObject selectedObject = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            return selectedObject == null || !selectedObject.activeInHierarchy ||
+                selectedObject.GetComponent<Button>() == null || selectedObject.GetComponent<InventoryRowView>() != null;
         }
 
         // ------------------------------------------------------------------ pestañas y lista
@@ -148,16 +159,18 @@ namespace DarkMutant
             tab = 0;
             StopExamining();
             objectEntries.Clear();
-            objectEntries.Add(new ArchiveEntry("item.flashlight", "Linterna", "Tu linterna. Necesita baterias para funcionar."));
+            objectEntries.Add(new ArchiveEntry("item.flashlight", "Linterna", "Tu linterna. Necesita baterías para funcionar."));
             foreach (ArchiveEntry entry in GameProgress.Keys) objectEntries.Add(entry);
             entries = objectEntries;
+            if (objectCountText != null)
+                objectCountText.text = entries.Count == 1 ? "1 OBJETO RECUPERADO" : entries.Count + " OBJETOS RECUPERADOS";
             // Mantener los objetos de UI existentes sin reconstruir el Canvas.
             for (int i = 0; i < tabButtons.Length; i++)
                 if (tabButtons[i] != null) tabButtons[i].gameObject.SetActive(i == 0);
             for (int i = 0; i < tabLabels.Length; i++)
             {
                 if (tabLabels[i] == null) continue;
-                tabLabels[i].text = i == 0 ? "OBJETOS" : "";
+                tabLabels[i].text = i == 0 ? "OBJETOS RECUPERADOS" : "";
                 tabLabels[i].color = tabActiveColor;
             }
             if (tabUnderline != null) tabUnderline.gameObject.SetActive(false);
@@ -190,6 +203,8 @@ namespace DarkMutant
                     string id = entries[i].Id ?? "";
                     Sprite rowIcon = id.StartsWith("fuse.", StringComparison.OrdinalIgnoreCase) ? fuseIcon :
                         id == "item.flashlight" ? flashlightIcon : keyIcon;
+                    Sprite specificArt = FindArt(entries[i].Id);
+                    if (specificArt != null) rowIcon = specificArt;
                     if (rowIcon == null) rowIcon = icon;
                     if (rowIcon != null) row.Icon.sprite = rowIcon;
                 }
@@ -228,6 +243,7 @@ namespace DarkMutant
             for (int i = 0; i < rows.Count; i++)
                 if (rows[i] != null) rows[i].SetSelected(i == selected);
 
+            if (selectionText != null) selectionText.text = "OBJETO // " + (selected + 1).ToString("00");
             ArchiveEntry entry = entries[selected];
             string title = string.IsNullOrWhiteSpace(entry.Title) ? "Sin título" : entry.Title;
             string body = string.IsNullOrWhiteSpace(entry.Body) ? "Sin descripción adicional." : entry.Body;
