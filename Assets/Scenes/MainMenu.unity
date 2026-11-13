@@ -16714,6 +16714,9 @@ MonoBehaviour:
   closeCreditsButton: {fileID: 1580681559}
   settings: {fileID: 1426955001}
   confirm: {fileID: 1426955002}
+  introVideo: {fileID: 32900000, guid: 5e0210e10df97f948bf358bdfa8509fc, type: 3}
+  introVolume: 1
+  introPrepareTimeout: 15
 --- !u!114 &1426955004
 MonoBehaviour:
   m_ObjectHideFlags: 0

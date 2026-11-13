@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -38,7 +39,14 @@ namespace DarkMutant
         [SerializeField] private SettingsCanvas settings;
         [SerializeField] private ConfirmCanvas confirm;
 
+        [Header("Video introductorio - nueva partida")]
+        [Tooltip("Arrastra aquí el .mp4 importado como VideoClip. Si queda vacío, inicia directamente el juego.")]
+        [SerializeField] private VideoClip introVideo;
+        [SerializeField, Range(0f, 1f)] private float introVolume = 1f;
+        [SerializeField, Min(3f)] private float introPrepareTimeout = 15f;
+
         private Action backCreditsHandler;
+        private IntroVideoPlayer activeIntro;
 
         private void Awake()
         {
@@ -191,6 +199,8 @@ namespace DarkMutant
 
         public void NewGame()
         {
+            if (activeIntro != null) return;
+
             if (SaveSystem.Exists && confirm != null)
             {
                 confirm.Show(
@@ -206,6 +216,31 @@ namespace DarkMutant
 
         private void StartNewGameInternal()
         {
+            // Evita pulsaciones dobles mientras la introducción está en curso.
+            if (activeIntro != null) return;
+
+            // Comprueba la escena antes del video. No se elimina la partida guardada
+            // hasta que finalice u omita la introducción.
+            if (!Application.CanStreamedLevelBeLoaded(GameFlow.GameScene))
+            {
+                SetStatus("Añade la escena '" + GameFlow.GameScene + "' a Build Profiles > Scene List.");
+                return;
+            }
+
+            if (introVideo == null)
+            {
+                Debug.LogWarning("[DarkMutant] No hay Intro Video asignado. Iniciando partida directamente.", this);
+                StartGameAfterIntro();
+                return;
+            }
+
+            SetStatus(string.Empty);
+            activeIntro = IntroVideoPlayer.Play(introVideo, introVolume, introPrepareTimeout, StartGameAfterIntro, newGameButton);
+        }
+
+        private void StartGameAfterIntro()
+        {
+            activeIntro = null;
             if (!GameFlow.StartNewGame(out string error))
             {
                 SetStatus(string.IsNullOrWhiteSpace(error) ? "No se pudo iniciar una partida nueva." : error);
