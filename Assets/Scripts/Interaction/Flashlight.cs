@@ -9,6 +9,8 @@ namespace DarkMutant
         [Header("Lights")]
         [SerializeField] private Light beam;
         [SerializeField] private Light ambientFallback;
+        [Tooltip("Luz_Mano: relleno del modelo, aislado del escenario por Rendering Layers.")]
+        [SerializeField] private Light modelFill;
 
         [Header("Batery")]
         [SerializeField] private float drainPercentPerSecond = 0.3f;
@@ -49,6 +51,8 @@ namespace DarkMutant
 
         private void OnEnable()
         {
+            if (hiding != null) hiding.HiddenChanged += OnHiddenChanged;
+            ApplyLights();
             if (flashlightAction != null && flashlightAction.action != null)
             {
                 flashlightAction.action.Enable();
@@ -57,6 +61,8 @@ namespace DarkMutant
 
         private void OnDisable()
         {
+            if (hiding != null) hiding.HiddenChanged -= OnHiddenChanged;
+            if (modelFill != null) modelFill.enabled = false;
             if (flashlightAction != null && flashlightAction.action != null)
             {
                 flashlightAction.action.Disable();
@@ -157,14 +163,19 @@ namespace DarkMutant
 
         private void ApplyLights()
         {
-            if (beam != null) beam.enabled = isOn;
+            bool hidden = hiding != null && hiding.IsHidden;
+            if (modelFill != null) modelFill.enabled = isActiveAndEnabled && !hidden;
+            if (beam != null) beam.enabled = isActiveAndEnabled && isOn && !hidden;
 
             if (ambientFallback != null)
             {
-                bool hidden = hiding != null && hiding.IsHidden;
-
                 ambientFallback.enabled = battery != null && battery.IsEmpty && !hidden;
             }
+        }
+
+        private void OnHiddenChanged(bool hidden, HidingSpot spot)
+        {
+            ApplyLights();
         }
 
         public void Configure(

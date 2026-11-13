@@ -11856,7 +11856,7 @@ MeshRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 3
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 9ae4015be2ea1024dbb00b6ccdf55a1b, type: 2}
@@ -17699,6 +17699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.Flashlight
   beam: {fileID: 523788834}
   ambientFallback: {fileID: 0}
+  modelFill: {fileID: 1757641522}
   drainPercentPerSecond: 0.3
   respawnMinimumPercent: 30
   flashlightAction: {fileID: 1683576369167182236, guid: f830297b34ac8c34fb63e4c5502dc59f, type: 3}
@@ -60700,15 +60701,15 @@ MonoBehaviour:
   m_SoftShadowQuality: 0
   m_RenderingLayersMask:
     serializedVersion: 0
-    m_Bits: 1
+    m_Bits: 2
   m_ShadowRenderingLayersMask:
     serializedVersion: 0
-    m_Bits: 1
+    m_Bits: 2
   m_Version: 4
-  m_LightLayerMask: 1
-  m_ShadowLayerMask: 1
-  m_RenderingLayers: 1
-  m_ShadowRenderingLayers: 1
+  m_LightLayerMask: 2
+  m_ShadowLayerMask: 2
+  m_RenderingLayers: 2
+  m_ShadowRenderingLayers: 2
 --- !u!108 &1757641522
 Light:
   m_ObjectHideFlags: 0
@@ -60716,7 +60717,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1757641519}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -60758,7 +60759,7 @@ Light:
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 2
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
@@ -73280,7 +73281,7 @@ MonoBehaviour:
   keyTitle: "Llave de la caba\xF1a inicial"
   keyDescription: "Abre la puerta de la primer caba\xF1a."
   objectiveAfterPickup: Encuentra y abre la puerta cerrada.
-  hideAfterPickup: 0
+  hideAfterPickup: 1
   pickupClip: {fileID: 8300000, guid: 6f1a8f5cdac447e19198c0a8d114d046, type: 3}
   pickupVolume: 0.85
 --- !u!23 &3000000003
