@@ -14,6 +14,8 @@ namespace DarkMutant
         public float px, py, pz, yaw;
         public float battery = 100f;
         public string objective = "";
+        // Adición opcional: guardados anteriores siguen siendo compatibles.
+        public string patrolZoneId = "";
         public List<string> flags = new List<string>();
         public List<ArchiveEntry> notes = new List<ArchiveEntry>();
         public List<ArchiveEntry> keys = new List<ArchiveEntry>();
