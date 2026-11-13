@@ -30652,22 +30652,22 @@ MonoBehaviour:
     - kind: 2
       id: item.flashlight
   - id: find_first_key
-    objective: Encuentra la llave de la primera cabana.
+    objective: "Encuentra la llave de la primera caba\xF1a."
     requirements:
     - kind: 0
       id: key.world.cabin01
   - id: open_first_door
-    objective: Abre la puerta de la primera cabana.
+    objective: "Abre la puerta de la primera caba\xF1a."
     requirements:
     - kind: 4
       id: door.world.cabin01
   - id: find_second_key
-    objective: Encuentra la llave de la segunda cabana.
+    objective: "Encuentra la llave de la segunda caba\xF1a."
     requirements:
     - kind: 0
       id: key.world.cabin02
   - id: open_second_door
-    objective: Abre la puerta de la segunda cabana.
+    objective: "Abre la puerta de la segunda caba\xF1a."
     requirements:
     - kind: 4
       id: door.world.cabin02
@@ -30679,7 +30679,7 @@ MonoBehaviour:
     - kind: 0
       id: key.world.cabin03
   - id: open_third_door
-    objective: Abre la puerta de la tercera cabana.
+    objective: "Abre la puerta de la tercera caba\xF1a."
     requirements:
     - kind: 4
       id: door.world.cabin03
@@ -73280,7 +73280,7 @@ MonoBehaviour:
   keyTitle: "Llave de la caba\xF1a inicial"
   keyDescription: "Abre la puerta de la primer caba\xF1a."
   objectiveAfterPickup: Encuentra y abre la puerta cerrada.
-  hideAfterPickup: 1
+  hideAfterPickup: 0
   pickupClip: {fileID: 8300000, guid: 6f1a8f5cdac447e19198c0a8d114d046, type: 3}
   pickupVolume: 0.85
 --- !u!23 &3000000003
