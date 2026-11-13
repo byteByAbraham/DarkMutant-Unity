@@ -19963,11 +19963,7 @@ Transform:
   m_GameObject: {fileID: 628520504}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-<<<<<<< HEAD
-  m_LocalPosition: {x: -0.91000366, y: -0.89273834, z: 26.669998}
-=======
   m_LocalPosition: {x: -49.78, y: 0, z: -71.94}
->>>>>>> origin/feature/gameplay-polished
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36684,9 +36680,6 @@ Transform:
   - {fileID: 1247887868}
   - {fileID: 2086097538}
   - {fileID: 628520505}
-  - {fileID: 1675262802}
-  - {fileID: 2053451115}
-  - {fileID: 1250915776}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1110502071
@@ -40741,42 +40734,7 @@ Transform:
   m_GameObject: {fileID: 1247887867}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-<<<<<<< HEAD
-  m_LocalPosition: {x: 18.089996, y: -0.9391918, z: -3.3300018}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1110305364}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1250915775
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1250915776}
-  m_Layer: 0
-  m_Name: PatrolPoint06
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1250915776
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250915775}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.0899963, y: -0.89273834, z: -39.33}
-=======
   m_LocalPosition: {x: -113.62, y: 0, z: -39.08}
->>>>>>> origin/feature/gameplay-polished
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58772,37 +58730,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1670090818}
   m_CullTransparentMesh: 1
---- !u!1 &1675262801
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1675262802}
-  m_Layer: 0
-  m_Name: PatrolPoint04
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1675262802
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1675262801}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.910004, y: -0.9388485, z: -7.330002}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1110305364}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1677371384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60226,9 +60153,6 @@ MonoBehaviour:
   - {fileID: 1247887868}
   - {fileID: 2086097538}
   - {fileID: 628520505}
-  - {fileID: 1675262802}
-  - {fileID: 2053451115}
-  - {fileID: 1250915776}
   patrolWait: 2
   patrolPointTolerance: 0.5
   visionAngle: 70
@@ -60366,13 +60290,8 @@ Transform:
   m_LocalPosition: {x: 115.8, y: 11.84, z: 145.2}
   m_LocalScale: {x: 1.5594002, y: 1.5594002, z: 1.5594002}
   m_ConstrainProportionsScale: 0
-<<<<<<< HEAD
   m_Children:
-  - {fileID: 1910651135}
   - {fileID: 1721357889}
-=======
-  m_Children: []
->>>>>>> origin/feature/gameplay-polished
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &1731413406
@@ -69908,11 +69827,7 @@ MonoBehaviour:
   idleText: {r: 0.78, g: 0.84, b: 0.87, a: 1}
   hoverText: {r: 1, g: 1, b: 1, a: 1}
   pointerHighlightOnly: 1
-<<<<<<< HEAD
---- !u!1 &2053451114
-=======
 --- !u!1 &2054411778
->>>>>>> origin/feature/gameplay-polished
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -69920,40 +69835,20 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< HEAD
-  - component: {fileID: 2053451115}
-  m_Layer: 0
-  m_Name: PatrolPoint05
-=======
   - component: {fileID: 2054411779}
   m_Layer: 0
   m_Name: PatrolPoint01
->>>>>>> origin/feature/gameplay-polished
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< HEAD
---- !u!4 &2053451115
-=======
 --- !u!4 &2054411779
->>>>>>> origin/feature/gameplay-polished
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
-  m_GameObject: {fileID: 2053451114}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.910004, y: -0.15315628, z: -51.33}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1110305364}
-=======
   m_GameObject: {fileID: 2054411778}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
@@ -69962,7 +69857,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 427220578}
->>>>>>> origin/feature/gameplay-polished
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2058639176
 GameObject:
@@ -70630,11 +70524,7 @@ Transform:
   m_GameObject: {fileID: 2086097537}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-<<<<<<< HEAD
-  m_LocalPosition: {x: 26.089996, y: -0.92038345, z: 20.669998}
-=======
   m_LocalPosition: {x: -63.53, y: 0, z: -37.39}
->>>>>>> origin/feature/gameplay-polished
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
