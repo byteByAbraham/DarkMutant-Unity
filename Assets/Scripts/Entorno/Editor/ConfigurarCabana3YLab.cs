@@ -13,11 +13,11 @@ namespace DarkMutant.EntornoEditor
     /// Menú: Dark Mutant > Entorno > Configurar Cabaña 3 y Laboratorio. Se puede ejecutar varias veces.
     public static class ConfigurarCabana3YLab
     {
-        private const string M = "Assets/Art/Environment/";
-        private static StringBuilder log;
+        internal const string M = "Assets/Art/Environment/";
+        internal static StringBuilder log;
 
         // Marco de cada FBX: Unity puede invertir ejes al importar. Se detecta con una pieza de referencia.
-        private sealed class Frame
+        internal sealed class Frame
         {
             public Transform root; public float sx = 1f, sz = 1f;
             public Vector3 P(float x, float y, float z) => root.TransformPoint(new Vector3(sx * x, y, sz * z));
@@ -44,7 +44,7 @@ namespace DarkMutant.EntornoEditor
 
         // =================================================================== CABAÑA 3
 
-        private static void CabanaTres()
+        internal static void CabanaTres()
         {
             GameObject cab3 = Find("Cabana_3");
             Transform interior = cab3 != null ? Deep(cab3.transform, "Cabana3_Interior") : null;
@@ -177,7 +177,7 @@ namespace DarkMutant.EntornoEditor
             else Fail("Checkpoint_World_forest01");
         }
 
-        private static void SetupHiding(Transform interior, Frame f)
+        internal static void SetupHiding(Transform interior, Frame f)
         {
             GameObject hs = Find("HidingSpot_World_cabin03");
             if (hs == null) { GameObject src = Find("HidingSpot_World_forest01"); if (src != null) hs = Clone(src, "HidingSpot_World_cabin03"); }
@@ -216,7 +216,7 @@ namespace DarkMutant.EntornoEditor
 
         // =================================================================== LABORATORIO
 
-        private static void Laboratorio()
+        internal static void Laboratorio()
         {
             GameObject lab = Find("Laboratorio_1");
             Transform jug = lab != null ? Deep(lab.transform, "Lab_Jugable") : null;
@@ -336,7 +336,7 @@ namespace DarkMutant.EntornoEditor
             }
         }
 
-        private static GameObject MakeLight(Transform group, Transform searchRoot, string pointName, Color color, float intensity, float range)
+        internal static GameObject MakeLight(Transform group, Transform searchRoot, string pointName, Color color, float intensity, float range)
         {
             Transform pt = Deep(searchRoot, pointName);
             if (pt == null) { Fail("punto de luz " + pointName); return null; }
@@ -356,7 +356,7 @@ namespace DarkMutant.EntornoEditor
             return t.gameObject;
         }
 
-        private static void SetupGenerator(GameObject gen, Transform jug, Transform group, int i, string id, string fuseId, List<GameObject> on)
+        internal static void SetupGenerator(GameObject gen, Transform jug, Transform group, int i, string id, string fuseId, List<GameObject> on)
         {
             Transform punto = Deep(jug, "Punto_Fusible_" + i);
             Transform model = Deep(jug, "Generador_" + i);
@@ -428,7 +428,7 @@ namespace DarkMutant.EntornoEditor
             Ok("Generador " + i + " (" + id + ", " + fuseId + ") en la caja de fusibles " + gen.transform.position.ToString("F2"));
         }
 
-        private static void SetupLabDoor(GameObject door, Transform puerta)
+        internal static void SetupLabDoor(GameObject door, Transform puerta)
         {
             Undo.RegisterFullObjectHierarchyUndo(door, "door");
             Undo.RecordObject(puerta.gameObject, "puerta");
@@ -487,7 +487,7 @@ namespace DarkMutant.EntornoEditor
             Ok("Puerta del laboratorio con bisagra " + door.transform.position.ToString("F2") + " (Puerta_Entrada original desactivada)");
         }
 
-        private static void SetupCodePanel(GameObject panel, Frame fj, GameObject door)
+        internal static void SetupCodePanel(GameObject panel, Frame fj, GameObject door)
         {
             Undo.RegisterFullObjectHierarchyUndo(panel, "panel");
             Undo.SetTransformParent(panel.transform, null, "panel root");
@@ -529,7 +529,7 @@ namespace DarkMutant.EntornoEditor
             Ok("Panel de código 1981 junto a la entrada " + pos.ToString("F2"));
         }
 
-        private static void OpenDoor(Transform jug, string name, Vector3 towardWorld)
+        internal static void OpenDoor(Transform jug, string name, Vector3 towardWorld)
         {
             Transform d = Deep(jug, name);
             MeshFilter mf = d != null ? d.GetComponent<MeshFilter>() : null;
@@ -550,7 +550,7 @@ namespace DarkMutant.EntornoEditor
             Ok("Puerta abierta: " + name);
         }
 
-        private static void SolidDoor(Transform jug, string name)
+        internal static void SolidDoor(Transform jug, string name)
         {
             Transform d = Deep(jug, name);
             MeshFilter mf = d != null ? d.GetComponent<MeshFilter>() : null;
@@ -563,7 +563,7 @@ namespace DarkMutant.EntornoEditor
 
         // =================================================================== OBJETIVOS
 
-        private static void Objetivos()
+        internal static void Objetivos()
         {
             GameObject go = Find("ProgressionDirector_World");
             Component pd = go != null ? go.GetComponent("ProgressionDirector") : null;
@@ -587,14 +587,14 @@ namespace DarkMutant.EntornoEditor
             Ok("Objetivos de C3 y del laboratorio agregados");
         }
 
-        private static int Index(SerializedProperty steps, string id)
+        internal static int Index(SerializedProperty steps, string id)
         {
             for (int i = 0; i < steps.arraySize; i++)
                 if (steps.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id) return i;
             return -1;
         }
 
-        private static int AddStep(SerializedProperty steps, int after, string id, string objective, (int kind, string id)[] reqs)
+        internal static int AddStep(SerializedProperty steps, int after, string id, string objective, (int kind, string id)[] reqs)
         {
             steps.InsertArrayElementAtIndex(after);
             SerializedProperty e = steps.GetArrayElementAtIndex(after + 1);
@@ -613,7 +613,7 @@ namespace DarkMutant.EntornoEditor
 
         // =================================================================== UTILIDADES
 
-        private static Frame MakeFrame(Transform root, string refA, Vector3 fbxA, string refB, Vector3 fbxB)
+        internal static Frame MakeFrame(Transform root, string refA, Vector3 fbxA, string refB, Vector3 fbxB)
         {
             Frame f = new Frame { root = root };
             Transform a = Deep(root, refA);
@@ -632,9 +632,9 @@ namespace DarkMutant.EntornoEditor
             return f;
         }
 
-        private static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+        internal static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
 
-        private static Vector3 SnapToAxis(Vector3 v, Transform root)
+        internal static Vector3 SnapToAxis(Vector3 v, Transform root)
         {
             Vector3 x = Flat(root.right).normalized, z = Flat(root.forward).normalized;
             float dx = Vector3.Dot(v, x), dz = Vector3.Dot(v, z);
@@ -642,7 +642,7 @@ namespace DarkMutant.EntornoEditor
         }
 
         /// Altura más alta (pieza visual o su colisión) bajo 'from' con un rayo hacia abajo.
-        private static float TopAt(Vector3 from, float length, params Transform[] targets)
+        internal static float TopAt(Vector3 from, float length, params Transform[] targets)
         {
             float best = float.NaN;
             Physics.SyncTransforms();
@@ -665,7 +665,7 @@ namespace DarkMutant.EntornoEditor
             return best;
         }
 
-        private static Vector3 FloorAt(Vector3 from, float fallbackY)
+        internal static Vector3 FloorAt(Vector3 from, float fallbackY)
         {
             Physics.SyncTransforms();
             if (Physics.Raycast(from, Vector3.down, out RaycastHit hit, 3f, ~0, QueryTriggerInteraction.Ignore))
@@ -673,13 +673,13 @@ namespace DarkMutant.EntornoEditor
             return new Vector3(from.x, fallbackY + 0.05f, from.z);
         }
 
-        private static void PlaceFlat(GameObject doc, Frame f, float x, float yTop, float z, Transform vis, Transform col, Vector3 topDir)
+        internal static void PlaceFlat(GameObject doc, Frame f, float x, float yTop, float z, Transform vis, Transform col, Vector3 topDir)
         {
             Vector3 q = f.P(x, yTop + 0.4f, z);
             PlaceFlatWorld(doc, q, vis, col, topDir, 0f);
         }
 
-        private static void PlaceFlatWorld(GameObject doc, Vector3 at, Transform vis, Transform col, Vector3 topDir, float extraYaw)
+        internal static void PlaceFlatWorld(GameObject doc, Vector3 at, Transform vis, Transform col, Vector3 topDir, float extraYaw)
         {
             float top = TopAt(new Vector3(at.x, at.y + 0.4f, at.z), 1.2f, vis, col);
             Vector3 p = new Vector3(at.x, float.IsNaN(top) ? at.y : top, at.z);
@@ -692,7 +692,7 @@ namespace DarkMutant.EntornoEditor
         }
 
         /// Busca en la cara superior un punto donde la pieza y su colisión estén a la misma altura (para que el rayo de [E] lo alcance).
-        private static void PlaceOnBest(GameObject doc, Frame f, string visName, string colName, Transform interior, Vector2 wantXZ, Vector3 topDir)
+        internal static void PlaceOnBest(GameObject doc, Frame f, string visName, string colName, Transform interior, Vector2 wantXZ, Vector3 topDir)
         {
             Transform vis = Deep(interior, visName); Transform col = FindT(colName);
             MeshFilter mf = vis != null ? vis.GetComponent<MeshFilter>() : null;
@@ -719,7 +719,7 @@ namespace DarkMutant.EntornoEditor
             PlaceFlatWorld(doc, best, vis, col, topDir, 10f);
         }
 
-        private static void Inspectable(string name, Vector3 face, Vector3 outward, Vector3 size, string id, string title, string text, string prompt)
+        internal static void Inspectable(string name, Vector3 face, Vector3 outward, Vector3 size, string id, string title, string text, string prompt)
         {
             GameObject go = Find(name);
             if (go == null) { go = new GameObject(name); Undo.RegisterCreatedObjectUndo(go, "insp"); }
@@ -742,7 +742,7 @@ namespace DarkMutant.EntornoEditor
             Ok(name + " inspeccionable " + face.ToString("F2"));
         }
 
-        private static void SetupCheckpoint(GameObject cp, Vector3 floor, Vector3 facing, Vector3 size)
+        internal static void SetupCheckpoint(GameObject cp, Vector3 floor, Vector3 facing, Vector3 size)
         {
             Undo.RegisterFullObjectHierarchyUndo(cp, "cp");
             Undo.SetTransformParent(cp.transform, null, "cp root");
@@ -758,7 +758,7 @@ namespace DarkMutant.EntornoEditor
             Ok("Punto de control " + cp.name + " " + floor.ToString("F2"));
         }
 
-        private static GameObject FindOrClone(string name, GameObject template)
+        internal static GameObject FindOrClone(string name, GameObject template)
         {
             GameObject g = Find(name);
             if (g == null && template != null) { g = Clone(template, name); Undo.SetTransformParent(g.transform, null, "root"); }
@@ -766,14 +766,14 @@ namespace DarkMutant.EntornoEditor
             return g;
         }
 
-        private static void SetArray(SerializedProperty p, List<GameObject> items)
+        internal static void SetArray(SerializedProperty p, List<GameObject> items)
         {
             if (p == null) return;
             p.arraySize = items.Count;
             for (int i = 0; i < items.Count; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
         }
 
-        private static Material MakeMaterial(string matPath, string texPath)
+        internal static Material MakeMaterial(string matPath, string texPath)
         {
             Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
             Material m = AssetDatabase.LoadAssetAtPath<Material>(matPath);
@@ -797,7 +797,7 @@ namespace DarkMutant.EntornoEditor
             return m;
         }
 
-        private static void SetupPickup(GameObject root, string modelPath, string childName, Vector3 pad)
+        internal static void SetupPickup(GameObject root, string modelPath, string childName, Vector3 pad)
         {
             Undo.RegisterFullObjectHierarchyUndo(root, "pickup");
             root.transform.localScale = Vector3.one;
@@ -818,7 +818,7 @@ namespace DarkMutant.EntornoEditor
             FitCollider(root, pad, new Vector3(0.12f, 0.06f, 0.12f));
         }
 
-        private static void SetupDoc(GameObject root, string modelPath, Material mat, string spritePath, float scale,
+        internal static void SetupDoc(GameObject root, string modelPath, Material mat, string spritePath, float scale,
             string id, string title, string text, string prompt)
         {
             ModelImporter mi = AssetImporter.GetAtPath(modelPath) as ModelImporter;
@@ -859,7 +859,7 @@ namespace DarkMutant.EntornoEditor
             so.ApplyModifiedProperties();
         }
 
-        private static Sprite LoadSprite(string path)
+        internal static Sprite LoadSprite(string path)
         {
             TextureImporter imp = AssetImporter.GetAtPath(path) as TextureImporter;
             if (imp == null) return null;
@@ -873,7 +873,7 @@ namespace DarkMutant.EntornoEditor
             return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
         }
 
-        private static void Lift(GameObject root, float surfaceY)
+        internal static void Lift(GameObject root, float surfaceY)
         {
             bool any = false; float minY = 0f;
             foreach (Renderer r in root.GetComponentsInChildren<Renderer>(false))
@@ -885,7 +885,7 @@ namespace DarkMutant.EntornoEditor
             if (any) root.transform.position += Vector3.up * (surfaceY - minY + 0.003f);
         }
 
-        private static void FitCollider(GameObject root, Vector3 pad, Vector3 min)
+        internal static void FitCollider(GameObject root, Vector3 pad, Vector3 min)
         {
             BoxCollider bc = root.GetComponent<BoxCollider>(); if (bc == null) bc = root.AddComponent<BoxCollider>();
             bool any = false; Bounds lb = new Bounds();
@@ -908,7 +908,7 @@ namespace DarkMutant.EntornoEditor
             bc.size = Vector3.Max(lb.size + pad, min);
         }
 
-        private static GameObject Clone(GameObject src, string name)
+        internal static GameObject Clone(GameObject src, string name)
         {
             GameObject c = Object.Instantiate(src, src.transform.parent);
             c.name = name;
@@ -916,7 +916,7 @@ namespace DarkMutant.EntornoEditor
             return c;
         }
 
-        private static void SetStr(GameObject go, string comp, string prop, string value)
+        internal static void SetStr(GameObject go, string comp, string prop, string value)
         {
             Component c = go.GetComponent(comp);
             if (c == null) { Fail(comp + " en " + go.name); return; }
@@ -927,15 +927,15 @@ namespace DarkMutant.EntornoEditor
             so.ApplyModifiedProperties();
         }
 
-        private static bool IsUnder(Transform t, string ancestorName)
+        internal static bool IsUnder(Transform t, string ancestorName)
         {
             for (Transform p = t; p != null; p = p.parent) if (p.name.StartsWith(ancestorName)) return true;
             return false;
         }
 
-        private static Transform FindT(string name) { GameObject g = Find(name); return g != null ? g.transform : null; }
+        internal static Transform FindT(string name) { GameObject g = Find(name); return g != null ? g.transform : null; }
 
-        private static GameObject Find(string name)
+        internal static GameObject Find(string name)
         {
             foreach (GameObject root in EditorSceneManager.GetActiveScene().GetRootGameObjects())
             {
@@ -945,7 +945,7 @@ namespace DarkMutant.EntornoEditor
             return null;
         }
 
-        private static Transform Deep(Transform t, string name)
+        internal static Transform Deep(Transform t, string name)
         {
             if (t == null) return null;
             if (t.name == name) return t;
@@ -957,8 +957,8 @@ namespace DarkMutant.EntornoEditor
             return null;
         }
 
-        private static void Ok(string s) => log.AppendLine("  OK  " + s);
-        private static void Fail(string s) { log.AppendLine("  !!  FALTA: " + s); Debug.LogWarning("[C3 + Lab] Falta: " + s); }
+        internal static void Ok(string s) => log.AppendLine("  OK  " + s);
+        internal static void Fail(string s) { log.AppendLine("  !!  FALTA: " + s); Debug.LogWarning("[C3 + Lab] Falta: " + s); }
     }
 }
 #endif

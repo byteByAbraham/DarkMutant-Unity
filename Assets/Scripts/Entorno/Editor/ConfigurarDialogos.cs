@@ -218,19 +218,39 @@ namespace DarkMutant.EntornoEditor
         {
             Itch();
             string dir = "Builds/DarkMutant_Windows";
+            // Si a la instalación de Unity le falta el reproductor final (Mono, no Development), se avisa
+            // y se construye en modo Development para poder probar (muestra la marca "Development Build").
+            string variante = EditorApplication.applicationContentsPath + "/PlaybackEngines/WindowsStandaloneSupport/Variations/win64_player_nondevelopment_mono/WindowsPlayer.exe";
+            bool falta = !System.IO.File.Exists(variante);
+            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
             var opts = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Scenes/MainMenu.unity", "Assets/Scenes/Mundo.unity" },
                 locationPathName = dir + "/DarkMutant.exe",
                 target = BuildTarget.StandaloneWindows64,
-                options = BuildOptions.None,
+                options = falta ? BuildOptions.Development : BuildOptions.None,
             };
             var report = BuildPipeline.BuildPlayer(opts);
             var s = report.summary;
-            string msg = "[Build] " + s.result + " | errores: " + s.totalErrors + " | advertencias: " + s.totalWarnings +
-                         " | tamaño: " + (s.totalSize / (1024f * 1024f)).ToString("F0") + " MB | tiempo: " + s.totalTime + "\n" + System.IO.Path.GetFullPath(dir);
-            Debug.Log(msg);
-            try { System.IO.File.WriteAllText("Logs/Build.txt", msg); } catch { }
+            var sb = new StringBuilder();
+            sb.AppendLine("[Build] " + s.result + " | errores: " + s.totalErrors + " | advertencias: " + s.totalWarnings +
+                          " | tamaño: " + (s.totalSize / (1024f * 1024f)).ToString("F0") + " MB | tiempo: " + s.totalTime);
+            sb.AppendLine(System.IO.Path.GetFullPath(dir));
+            if (falta) sb.AppendLine("AVISO: falta " + variante + " en la instalación de Unity. Se construyó en modo Development. Reinstala Unity 6000.6.4f1 desde Unity Hub para el build final.");
+            foreach (var step in report.steps)
+                foreach (var m in step.messages)
+                    if (m.type == LogType.Error || m.type == LogType.Exception) sb.AppendLine("  ERROR: " + m.content);
+            if (s.result == UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            {
+                // Quitar carpetas que no se publican y comprimir para subir a itch.io
+                foreach (string d in System.IO.Directory.GetDirectories(dir, "*DoNotShip*")) System.IO.Directory.Delete(d, true);
+                string zip = "Builds/DarkMutant_Windows.zip";
+                if (System.IO.File.Exists(zip)) System.IO.File.Delete(zip);
+                System.IO.Compression.ZipFile.CreateFromDirectory(dir, zip);
+                sb.AppendLine("ZIP para itch.io: " + System.IO.Path.GetFullPath(zip) + " (" + (new System.IO.FileInfo(zip).Length / (1024f * 1024f)).ToString("F0") + " MB)");
+            }
+            Debug.Log(sb.ToString());
+            try { System.IO.File.WriteAllText("Logs/Build.txt", sb.ToString()); } catch { }
         }
 
         // ------------------------------------------------------------------ utilidades
@@ -244,7 +264,7 @@ namespace DarkMutant.EntornoEditor
             so.FindProperty("prompt").stringValue = "Hablar";
             so.FindProperty("conversationId").stringValue = id;
             so.FindProperty("onlyOnce").boolValue = true;
-            so.FindProperty("requiredFlag").stringValue = "";
+            // requiredFlag lo controla "Ajustes finales" (la fogata pide la llave de la cabaña 3)
             so.FindProperty("flagOnFinish").stringValue = flag;
             SerializedProperty arr = so.FindProperty("nodes");
             arr.arraySize = nodos.Length;
