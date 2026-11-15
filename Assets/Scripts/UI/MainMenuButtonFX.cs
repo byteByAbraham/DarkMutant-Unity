@@ -30,6 +30,15 @@ namespace DarkMutant
         [Tooltip("Grupo con el relleno texturizado/borde que aparece al resaltar la opción.")]
         [SerializeField] private CanvasGroup highlight;
 
+        [Header("Linterna")]
+        [SerializeField] private CanvasGroup flashlight;
+        [SerializeField] private RectTransform flashlightRect;
+        [Tooltip("Velocidad de aparicion y desaparicion del haz. Usa tiempo independiente de la pausa.")]
+        [SerializeField, Min(0.1f)] private float flashlightSmoothing = 16f;
+        [Tooltip("Distancia que recorre la linterna desde la izquierda al aparecer, en unidades de canvas.")]
+        [SerializeField, Min(0f)] private float flashlightEntryShift = 10f;
+        private Vector2 flashlightBasePosition;
+
         [Header("Colores")]
         [SerializeField] private Color normalColor = new Color(0.91f, 0.85f, 0.65f, 1f);
         [SerializeField] private Color hoverColor = new Color(1f, 0.74f, 0.32f, 1f);
@@ -83,6 +92,8 @@ namespace DarkMutant
                 labelRect = label.rectTransform;
                 baseX = labelRect.anchoredPosition.x;
             }
+
+            if (flashlightRect != null) flashlightBasePosition = flashlightRect.anchoredPosition;
         }
 
         private void OnEnable()
@@ -93,6 +104,7 @@ namespace DarkMutant
 
             if (group != null) group.alpha = playIntro ? 0f : 1f;
             if (highlight != null) highlight.alpha = 0f;
+            if (flashlight != null) flashlight.alpha = 0f;
             if (label != null && button != null)
                 label.color = button.IsInteractable() ? normalColor : disabledColor;
         }
@@ -100,6 +112,7 @@ namespace DarkMutant
         private void OnDisable()
         {
             highlighted = false;
+            if (flashlight != null) flashlight.alpha = 0f;
         }
 
         private void Update()
@@ -121,19 +134,30 @@ namespace DarkMutant
             if (!Mathf.Approximately(group.alpha, intro)) group.alpha = intro;
 
             float k = 1f - Mathf.Exp(-smoothing * dt);
+            bool lit = highlighted && interactable && (flashlight == null || BackStackUI.Count == 0);
+
+            if (flashlight != null)
+            {
+                float target = lit ? 1f : 0f;
+                float flashlightK = 1f - Mathf.Exp(-flashlightSmoothing * dt);
+                float alpha = Mathf.Lerp(flashlight.alpha, target, flashlightK);
+                flashlight.alpha = Mathf.Abs(alpha - target) < 0.01f ? target : alpha;
+                if (flashlightRect != null)
+                    flashlightRect.anchoredPosition = flashlightBasePosition + Vector2.left * (flashlightEntryShift * (1f - flashlight.alpha));
+            }
 
             if (highlight != null)
             {
-                float targetAlpha = (highlighted && interactable) ? 1f : 0f;
+                float targetAlpha = (lit && flashlight == null) ? 1f : 0f;
                 float nextAlpha = Mathf.Lerp(highlight.alpha, targetAlpha, k);
                 if (Mathf.Abs(nextAlpha - targetAlpha) < 0.01f) nextAlpha = targetAlpha;
                 highlight.alpha = nextAlpha;
             }
 
-            float targetShift = (highlighted && interactable) ? hoverShift : 0f;
+            float targetShift = lit ? hoverShift : 0f;
             currentShift = Mathf.Lerp(currentShift, targetShift, k);
 
-            Color targetColor = !interactable ? disabledColor : (highlighted ? hoverColor : normalColor);
+            Color targetColor = !interactable ? disabledColor : (lit ? hoverColor : normalColor);
             Color next = Color.Lerp(label.color, targetColor, k);
             if (next != label.color) label.color = next;
 
