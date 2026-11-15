@@ -16180,7 +16180,10 @@ MonoBehaviour:
   respawnPoint: {fileID: 1516532065}
   oneTime: 1
   patrolZoneId: lab
-  creaturePatrolPoints: []
+  creaturePatrolPoints:
+  - {fileID: 2054411779}
+  - {fileID: 1501392423}
+  - {fileID: 9586448}
 --- !u!65 &462861050
 BoxCollider:
   m_ObjectHideFlags: 0
