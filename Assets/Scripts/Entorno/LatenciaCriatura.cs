@@ -23,6 +23,8 @@ namespace DarkMutant
         private AnimadorCriatura animador;
         private Renderer[] renderers;
         private Collider[] colliders;
+        private bool[] renderersOriginal;
+        private bool[] collidersOriginal;
         private Vector3 origen;
         private Quaternion origenRot;
         private bool dormida;
@@ -42,6 +44,12 @@ namespace DarkMutant
             animador = GetComponent<AnimadorCriatura>();
             renderers = GetComponentsInChildren<Renderer>(true);
             colliders = GetComponentsInChildren<Collider>(true);
+            // Recordar cuáles estaban encendidos: la cápsula de prueba de la criatura está apagada
+            // y no debe aparecer al despertar.
+            renderersOriginal = new bool[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++) renderersOriginal[i] = renderers[i] != null && renderers[i].enabled;
+            collidersOriginal = new bool[colliders.Length];
+            for (int i = 0; i < colliders.Length; i++) collidersOriginal[i] = colliders[i] != null && colliders[i].enabled;
             origen = transform.position;
             origenRot = transform.rotation;
         }
@@ -75,8 +83,8 @@ namespace DarkMutant
         {
             dormida = false;
             transform.SetPositionAndRotation(origen, origenRot);
-            foreach (Renderer r in renderers) if (r != null) r.enabled = true;
-            foreach (Collider c in colliders) if (c != null) c.enabled = true;
+            for (int i = 0; i < renderers.Length; i++) if (renderers[i] != null) renderers[i].enabled = renderersOriginal[i];
+            for (int i = 0; i < colliders.Length; i++) if (colliders[i] != null) colliders[i].enabled = collidersOriginal[i];
             if (agente != null)
             {
                 agente.enabled = true;
@@ -91,7 +99,7 @@ namespace DarkMutant
 
         private Transform[] PuntosZona()
         {
-            foreach (CheckpointTrigger c in FindObjectsByType<CheckpointTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (CheckpointTrigger c in FindObjectsByType<CheckpointTrigger>(FindObjectsInactive.Include))
                 if (c.PatrolZoneId == zonaAlDespertar && c.CreaturePatrolPoints != null && c.CreaturePatrolPoints.Length > 0)
                     return c.CreaturePatrolPoints;
             return null;
