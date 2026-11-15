@@ -17887,6 +17887,10 @@ PrefabInstance:
       value: event.fogata.finished
       objectReference: {fileID: 0}
     - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
+      propertyPath: missingProgressMessage
+      value: Primero ve a la fogata y termina la conversación antes de encender el generador.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329963580563456951, guid: d918562d9339c0e47ab6e9e9ee7557e2, type: 3}
       propertyPath: objectiveAfterActivation
       value: 
       objectReference: {fileID: 0}
@@ -29250,6 +29254,7 @@ MonoBehaviour:
   requiredKeyId: 
   requiredFuseId: fuse.world.lab02
   requiredProgressFlag: event.fogata.finished
+  missingProgressMessage: Primero ve a la fogata y termina la conversación antes de encender el generador.
   activatedMessage: Colocas el fusible y bajas la palanca. El generador arranca.
   missingRequirementMessage: "La caja de fusibles est\xE1 vac\xEDa. Necesitas un fusible."
   objectiveAfterActivation: 

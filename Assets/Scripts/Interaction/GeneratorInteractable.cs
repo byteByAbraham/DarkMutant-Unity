@@ -19,6 +19,8 @@ namespace DarkMutant
         [Header("Respuesta")]
         [SerializeField] private string activatedMessage = "Generador encendido.";
         [SerializeField] private string missingRequirementMessage = "No puedes arrancar este generador todavia.";
+        [Tooltip("Aviso al intentar activar el generador sin completar el paso de historia requerido.")]
+        [SerializeField] private string missingProgressMessage = "Primero completa el objetivo pendiente antes de encender este generador.";
         [SerializeField] private string objectiveAfterActivation;
         [SerializeField, Min(0f)] private float noiseRadius = 8f;
         [SerializeField] private GameObject[] enabledWhenActive;
@@ -74,7 +76,11 @@ namespace DarkMutant
         {
             bool now = GameProgress.HasFlag(ActiveFlag(GeneratorId));
             bool stateChanged = active != now;
-            if (!stateChanged && block != null && audioInitialized) return;
+            if (!stateChanged && block != null && audioInitialized)
+            {
+                if (now) GameProgress.ConsumeFuse(requiredFuseId);
+                return;
+            }
 
             active = now;
             if (enabledWhenActive != null)
@@ -100,6 +106,7 @@ namespace DarkMutant
                 else if (!activatingManually) PlayRunningAudio();
                 audioInitialized = true;
             }
+            if (active) GameProgress.ConsumeFuse(requiredFuseId);
         }
 
         private AudioSource GetGeneratorAudio()
@@ -198,8 +205,12 @@ namespace DarkMutant
         {
             failMessage = null;
             if (active) { failMessage = "Este generador ya esta encendido."; return false; }
+            if (!string.IsNullOrWhiteSpace(requiredProgressFlag) && !GameProgress.HasFlag(requiredProgressFlag))
+            {
+                failMessage = missingProgressMessage;
+                return false;
+            }
             if ((!string.IsNullOrWhiteSpace(requiredKeyId) && !GameProgress.HasKey(requiredKeyId)) ||
-                (!string.IsNullOrWhiteSpace(requiredProgressFlag) && !GameProgress.HasFlag(requiredProgressFlag)) ||
                 (!string.IsNullOrWhiteSpace(requiredFuseId) && !GameProgress.HasFuse(requiredFuseId)))
             {
                 failMessage = missingRequirementMessage;
@@ -219,7 +230,7 @@ namespace DarkMutant
             // Changed se emite sincronicamente al guardar el flag; evitamos que
             // Restore inicie el motor antes de reproducir el arranque.
             activatingManually = true;
-            bool activated = GameProgress.SetFlag(ActiveFlag(GeneratorId));
+            bool activated = GameProgress.ActivateGenerator(GeneratorId, requiredFuseId);
             activatingManually = false;
             if (!activated) return;
             PlayActivationAudio();

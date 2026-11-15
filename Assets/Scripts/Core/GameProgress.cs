@@ -94,6 +94,39 @@ namespace DarkMutant
         // compatibilidad con los guardados y checkpoints existentes.
         public static bool HasFuse(string id) => !string.IsNullOrWhiteSpace(id) && HasKey(id);
         public static bool AddFuse(ArchiveEntry entry) => AddKey(entry);
+
+        // Activacion y consumo se notifican juntos para no guardar un estado intermedio.
+        public static bool ActivateGenerator(string generatorId, string fuseId)
+        {
+            if (string.IsNullOrWhiteSpace(generatorId)) return false;
+            string flag = GeneratorInteractable.ActiveFlag(generatorId);
+            if (HasFlag(flag)) return false;
+            if (!string.IsNullOrWhiteSpace(fuseId) && !RemoveFuse(fuseId)) return false;
+
+            flags.Add(flag);
+            Changed?.Invoke();
+            return true;
+        }
+
+        // Reconciliar guardados anteriores donde el generador ya estaba encendido.
+        public static bool ConsumeFuse(string id)
+        {
+            if (!RemoveFuse(id)) return false;
+            Changed?.Invoke();
+            return true;
+        }
+
+        private static bool RemoveFuse(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return false;
+            int index = keys.FindIndex(entry => entry.Id == id);
+            if (index < 0) return false;
+            keys.RemoveAt(index);
+            // Haberlo usado no permite volver a recogerlo ni perder ese paso de la historia.
+            flags.Add(PickupFlag(id));
+            return true;
+        }
+
         public static string DoorUnlockedFlag(string id) => "door.unlocked:" + id;
         public static string DoorOpenFlag(string id) => "door.open:" + id;
 
