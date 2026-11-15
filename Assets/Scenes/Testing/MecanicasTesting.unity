@@ -42366,7 +42366,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Voces
+  m_text: Música
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -70077,7 +70077,7 @@ MonoBehaviour:
   confirm: {fileID: 1802564618}
   master: {fileID: 1534299178}
   ambient: {fileID: 640208169}
-  voices: {fileID: 511446150}
+  music: {fileID: 511446150}
   screenModeButtons:
   - {fileID: 568855305}
   - {fileID: 56220147}

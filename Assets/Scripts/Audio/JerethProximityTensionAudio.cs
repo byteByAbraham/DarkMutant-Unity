@@ -125,10 +125,10 @@ namespace DarkMutant
             chaseLevel = Mathf.MoveTowards(chaseLevel, desiredChase, dt / (desiredChase > chaseLevel ? chaseFadeInSeconds : chaseFadeOutSeconds));
 
             // El MasterVolume lo aplica GameSettings a AudioListener.volume.
-            float ambient = GameSettings.AmbientVolume;
-            UpdateLoop(droneSource, proximityDrone, droneLevel * droneMaxVolume * ambient);
-            UpdateLoop(pulseSource, tensionPulse, pulseLevel * pulseMaxVolume * ambient);
-            UpdateLoop(chaseSource, chaseTension, chaseLevel * chaseMaxVolume * ambient);
+            float music = GameSettings.MusicVolume;
+            UpdateLoop(droneSource, proximityDrone, droneLevel * droneMaxVolume * music);
+            UpdateLoop(pulseSource, tensionPulse, pulseLevel * pulseMaxVolume * music);
+            UpdateLoop(chaseSource, chaseTension, chaseLevel * chaseMaxVolume * music);
         }
 
         private static void UpdateLoop(AudioSource source, AudioClip clip, float volume)

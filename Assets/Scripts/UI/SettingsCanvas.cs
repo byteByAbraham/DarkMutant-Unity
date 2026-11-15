@@ -22,7 +22,7 @@ namespace DarkMutant
         [Header("Audio")]
         [SerializeField] private Slider master;
         [SerializeField] private Slider ambient;
-        [SerializeField] private Slider voices;
+        [SerializeField] private Slider music;
 
         [Header("Video")]
         [SerializeField] private Button[] screenModeButtons = new Button[3];
@@ -67,7 +67,7 @@ namespace DarkMutant
 
             if (master != null) master.onValueChanged.AddListener(v => { if (!syncing) GameSettings.MasterVolume = v; });
             if (ambient != null) ambient.onValueChanged.AddListener(v => { if (!syncing) GameSettings.AmbientVolume = v; });
-            if (voices != null) voices.onValueChanged.AddListener(v => { if (!syncing) GameSettings.VoicesVolume = v; });
+            if (music != null) music.onValueChanged.AddListener(v => { if (!syncing) GameSettings.MusicVolume = v; });
             if (vsync != null) vsync.onValueChanged.AddListener(v => { if (!syncing) GameSettings.VSync = v; });
             if (sensitivity != null) sensitivity.onValueChanged.AddListener(v => { if (!syncing) GameSettings.SensitivityMultiplier = v; });
             if (invertY != null) invertY.onValueChanged.AddListener(v => { if (!syncing) GameSettings.InvertY = v; });
@@ -137,7 +137,7 @@ namespace DarkMutant
             syncing = true;
             if (master != null) master.SetValueWithoutNotify(GameSettings.MasterVolume);
             if (ambient != null) ambient.SetValueWithoutNotify(GameSettings.AmbientVolume);
-            if (voices != null) voices.SetValueWithoutNotify(GameSettings.VoicesVolume);
+            if (music != null) music.SetValueWithoutNotify(GameSettings.MusicVolume);
             if (sensitivity != null)
             {
                 sensitivity.minValue = GameSettings.MinSensitivity;
