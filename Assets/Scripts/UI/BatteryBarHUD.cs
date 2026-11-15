@@ -12,7 +12,7 @@ namespace DarkMutant
 
         private Flashlight flashlight;
         private float nextBindAttempt;
-        private static readonly Color BatteryBlue = new Color(0.36f, 0.80f, 0.88f, 1f);
+        private static readonly Color BatteryBlue = new Color(0.53f, 0.69f, 0.77f, 1f);
         private static readonly Color BatteryLow = new Color(0.88f, 0.70f, 0.40f, 1f);
 
         private void OnEnable()
