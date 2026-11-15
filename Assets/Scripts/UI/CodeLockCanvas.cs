@@ -78,6 +78,11 @@ namespace DarkMutant
         {
             GameStateManager manager = GameStateManager.Instance;
             if (panel == null || source == null || manager == null || manager.State != GameState.Playing) return;
+            if (!source.CanInteract(PlayerRig.Instance, out string message))
+            {
+                if (!string.IsNullOrWhiteSpace(message)) GameEvents.ShowMessage(message);
+                return;
+            }
             if (!manager.OpenReading()) return;
             activeLock = source;
             digits = "";

@@ -132,3 +132,7 @@ MonoBehaviour:
   codeLockCanvas: {fileID: 0}
   objectiveAfterUnlock: Entra por la puerta desbloqueada.
   alreadyUnlockedMessage: El candado ya esta abierto.
+  noPowerMessage: Primero enciende los generadores
+  requiredGeneratorIds:
+  - generator.world.lab01
+  - generator.world.lab02

@@ -79657,6 +79657,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2009763209}
     - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: requiredGeneratorIds.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: requiredGeneratorIds.Array.data[0]
+      value: generator.demo.power.a
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
+      propertyPath: requiredGeneratorIds.Array.data[1]
+      value: generator.demo.power.b
+      objectReference: {fileID: 0}
+    - target: {fileID: 3399595767287987846, guid: 02ba211478013264a80eb7eaa3f6f9bc, type: 3}
       propertyPath: codeLockCanvas
       value: 
       objectReference: {fileID: 1802564623}
