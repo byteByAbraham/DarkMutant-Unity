@@ -183,7 +183,7 @@ namespace DarkMutant
                 Debug.LogWarning("Dark Mutant: ConfirmCanvas no esta asignado.");
                 return;
             }
-            confirm.Show("RESTABLECER OPCIONES", "Se restauraran los valores predeterminados.", "RESTABLECER", () =>
+            confirm.Show("¿Restablecer opciones?", "Audio, vídeo y controles volverán a sus valores originales. Tus cambios actuales se perderán.", "RESTABLECER", () =>
             {
                 GameSettings.ResetToDefaults();
                 SyncFromSettings();

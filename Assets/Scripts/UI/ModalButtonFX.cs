@@ -26,6 +26,10 @@ namespace DarkMutant
         [Tooltip("Resaltar solo mientras el ratón esté sobre el botón, conservando el foco de navegación.")]
         [SerializeField] private bool pointerHighlightOnly;
 
+        [Header("Haz de luz (opcional)")]
+        [Tooltip("Grupo del haz guardado en la jerarquía. Su opacidad sigue el resalte del botón.")]
+        [SerializeField] private CanvasGroup hoverBeam;
+
         private bool pointerInside;
         private Button button;
         private bool highlighted;
@@ -60,7 +64,9 @@ namespace DarkMutant
 
         private void Update()
         {
-            float target = highlighted ? 1f : 0f;
+            bool available = button == null || button.IsInteractable();
+            bool unobstructed = hoverBeam == null || BackStackUI.Count == 0;
+            float target = highlighted && available && unobstructed ? 1f : 0f;
             if (Mathf.Approximately(amount, target)) return;
             amount = Mathf.MoveTowards(amount, target, Time.unscaledDeltaTime * 10f);
             Apply();
@@ -71,6 +77,19 @@ namespace DarkMutant
             if (border != null) border.color = Color.Lerp(idleBorder, hoverBorder, amount);
             if (fill != null) fill.color = Color.Lerp(idleFill, hoverFill, amount);
             if (label != null) label.color = Color.Lerp(idleText, hoverText, amount);
+            if (hoverBeam != null) hoverBeam.alpha = amount;
+        }
+
+        private void OnDisable() => ClearHighlight();
+
+        private void OnApplicationFocus(bool focused) { if (!focused) ClearHighlight(); }
+
+        private void ClearHighlight()
+        {
+            pointerInside = false;
+            highlighted = false;
+            amount = 0;
+            Apply();
         }
 
         public void OnPointerEnter(PointerEventData eventData)

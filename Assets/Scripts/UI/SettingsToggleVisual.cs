@@ -17,6 +17,10 @@ namespace DarkMutant
         [SerializeField] private TMP_Text label;
         [SerializeField] private string onText = "SÍ";
         [SerializeField] private string offText = "NO";
+        [Header("Interruptor (opcional)")]
+        [SerializeField] private RectTransform thumb;
+        [SerializeField] private Vector2 offPosition = new Vector2(14, 0);
+        [SerializeField] private Vector2 onPosition = new Vector2(40, 0);
 
         private static readonly Color OnBorder = new Color(0.45f, 0.85f, 1f, 1f);
         private static readonly Color OffBorder = new Color(0.23f, 0.38f, 0.51f, 1f);
@@ -46,8 +50,17 @@ namespace DarkMutant
             if (state == lastState) return;
             lastState = state;
             bool on = state == 1;
-            if (border != null) border.color = on ? OnBorder : OffBorder;
-            if (fill != null) fill.color = on ? OnFill : OffFill;
+            if (thumb != null)
+            {
+                thumb.anchoredPosition = on ? onPosition : offPosition;
+                if (border != null) border.color = on ? new Color(0, .62f, .84f, 1) : new Color(.4f, .46f, .51f, 1);
+                if (fill != null) fill.color = on ? new Color(.92f, .9f, .83f, 1) : new Color(.53f, .59f, .64f, 1);
+            }
+            else
+            {
+                if (border != null) border.color = on ? OnBorder : OffBorder;
+                if (fill != null) fill.color = on ? OnFill : OffFill;
+            }
             if (label != null)
             {
                 label.text = on ? onText : offText;
