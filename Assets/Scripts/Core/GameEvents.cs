@@ -7,6 +7,7 @@ namespace DarkMutant
     {
         public static event Action<string> MessageRequested;
         public static event Action<string, string> ReadRequested;
+        public static event Action<InspectionContent> InspectionRequested;
         public static event Action<string> PromptChanged;
         public static event Action<string, float> SubtitleRequested;
 
@@ -19,6 +20,12 @@ namespace DarkMutant
         public static void ShowReader(string title, string body)
         {
             ReadRequested?.Invoke(title, body);
+        }
+
+        public static void ShowReader(InspectionContent content)
+        {
+            if (InspectionRequested != null) InspectionRequested.Invoke(content);
+            else ShowReader(content.title, content.documentText ?? content.description);
         }
 
         public static void SetPrompt(string text)
@@ -37,6 +44,7 @@ namespace DarkMutant
         {
             MessageRequested = null;
             ReadRequested = null;
+            InspectionRequested = null;
             PromptChanged = null;
             SubtitleRequested = null;
         }

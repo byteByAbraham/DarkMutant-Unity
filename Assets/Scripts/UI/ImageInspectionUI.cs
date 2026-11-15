@@ -13,6 +13,7 @@ namespace DarkMutant
     {
         [Header("Inspector de imágenes")]
         [SerializeField] private GameObject panel;
+        [SerializeField] private ObjectInspectionView inspectionView;
         [SerializeField] private Image picture;
         [SerializeField] private TMP_Text titleLabel;
         [SerializeField] private Button closeButton;
@@ -42,19 +43,24 @@ namespace DarkMutant
 
         public static bool Show(Sprite sprite, string title)
         {
+            return sprite != null && Show(new InspectionContent { image = sprite, title = title });
+        }
+
+        public static bool Show(InspectionContent content)
+        {
             GameStateManager manager = GameStateManager.Instance;
-            if (sprite == null || manager == null || manager.State != GameState.Playing) return false;
+            if (manager == null || manager.State != GameState.Playing) return false;
             if (instance == null) instance = FindAnyObjectByType<ImageInspectionUI>();
-            if (instance == null || !instance.isActiveAndEnabled || instance.panel == null ||
-                instance.picture == null || instance.titleLabel == null || instance.closeButton == null) return false;
+            if (instance == null || !instance.isActiveAndEnabled || instance.panel == null) return false;
+            if (instance.inspectionView == null && (content.image == null || instance.picture == null || instance.titleLabel == null)) return false;
             if (!manager.OpenReading()) return false;
-            instance.picture.sprite = sprite;
-            instance.picture.preserveAspect = true;
-            instance.titleLabel.text = string.IsNullOrWhiteSpace(title) ? "Imagen" : title;
+            if (instance.picture != null) { instance.picture.sprite = content.image; instance.picture.preserveAspect = true; }
+            if (instance.titleLabel != null) instance.titleLabel.text = string.IsNullOrWhiteSpace(content.title) ? "Imagen" : content.title;
             instance.openedFrame = Time.frameCount;
             instance.visible = true;
             instance.panel.transform.SetAsLastSibling();
             instance.panel.SetActive(true);
+            if (instance.inspectionView != null) instance.inspectionView.Present(content, instance.Close);
             return true;
         }
 
@@ -84,6 +90,7 @@ namespace DarkMutant
 
         private void Hide()
         {
+            if (inspectionView != null) inspectionView.Hide();
             visible = false;
             if (panel != null) panel.SetActive(false);
         }

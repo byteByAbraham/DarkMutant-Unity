@@ -9,6 +9,7 @@ namespace DarkMutant
     {
         [Header("Reader (compatibilidad)")]
         [SerializeField] private GameObject readerPanel;
+        [SerializeField] private ObjectInspectionView inspectionView;
         [SerializeField] private TMP_Text readerTitle;
         [SerializeField] private TMP_Text readerBody;
         [SerializeField] private Button closeReaderButton;
@@ -51,6 +52,7 @@ namespace DarkMutant
         {
             inputActions?.Session.Enable();
             GameEvents.ReadRequested += ShowReader;
+            GameEvents.InspectionRequested += ShowInspection;
             GameStateManager.StateChanged += OnStateChanged;
         }
 
@@ -58,6 +60,7 @@ namespace DarkMutant
         {
             inputActions?.Session.Disable();
             GameEvents.ReadRequested -= ShowReader;
+            GameEvents.InspectionRequested -= ShowInspection;
             GameStateManager.StateChanged -= OnStateChanged;
         }
 
@@ -73,15 +76,21 @@ namespace DarkMutant
 
         private void ShowReader(string title, string body)
         {
+            ShowInspection(new InspectionContent { title = title, documentText = body });
+        }
+
+        private void ShowInspection(InspectionContent content)
+        {
             GameStateManager manager = GameStateManager.Instance;
             if (manager == null || manager.State != GameState.Playing) return;
-            if (readerTitle != null) readerTitle.text = title ?? "DOCUMENTO";
-            if (readerBody != null) readerBody.text = body ?? "";
+            if (readerTitle != null) readerTitle.text = content.title ?? "DOCUMENTO";
+            if (readerBody != null) readerBody.text = content.documentText ?? "";
             if (!manager.OpenReading()) return;
             archiveWasOpen = false;
             readerWasOpen = true;
             if (archivePanel != null) archivePanel.SetActive(false);
             if (readerPanel != null) { readerPanel.SetActive(true); readerPanel.transform.SetAsLastSibling(); }
+            if (inspectionView != null) inspectionView.Present(content, CloseReading);
         }
 
         public void OpenArchive()
@@ -178,6 +187,7 @@ namespace DarkMutant
 
         private void HidePanels()
         {
+            if (inspectionView != null) inspectionView.Hide();
             archiveWasOpen = false;
             readerWasOpen = false;
             if (readerPanel != null) readerPanel.SetActive(false);

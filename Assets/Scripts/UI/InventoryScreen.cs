@@ -20,6 +20,8 @@ namespace DarkMutant
         {
             public string id;
             public Sprite sprite;
+            public GameObject inspectionModel;
+            public Vector3 inspectionRotation;
         }
 
         [Header("Pestañas")]
@@ -35,6 +37,15 @@ namespace DarkMutant
 
         [Header("Detalle")]
         [SerializeField] private GameObject detailGroup;
+        [Header("Examen de modelos")]
+        [SerializeField] private ObjectInspectionView inspectionView;
+        [SerializeField] private CanvasGroup archivePresentation;
+        [SerializeField] private GameObject defaultKeyModel;
+        [SerializeField] private GameObject defaultFuseModel;
+        [SerializeField] private GameObject defaultFlashlightModel;
+        [SerializeField] private Vector3 defaultKeyRotation;
+        [SerializeField] private Vector3 defaultFuseRotation = new Vector3(15, -60, 10);
+        [SerializeField] private Vector3 defaultFlashlightRotation = new Vector3(15, -65, 10);
         [SerializeField] private RectTransform artRect;
         [SerializeField] private Image artImage;
         [SerializeField] private TMP_Text titleText;
@@ -77,6 +88,9 @@ namespace DarkMutant
         private bool examining;
         private Action examineBackHandler;
         private bool wired;
+        private float archiveAlpha;
+        private bool archiveInteractable;
+        private bool archiveRaycasts;
 
         public int Tab => tab;
 
@@ -109,12 +123,15 @@ namespace DarkMutant
 
         private void OnDisable()
         {
+            RestoreArchivePresentation();
+            if (inspectionView != null) inspectionView.Hide();
             BackStackUI.Remove(examineBackHandler);
             examining = false;
         }
 
         private void Update()
         {
+            if (examining) return;
             bool prev, next, up, down, examine;
             ReadInput(out prev, out next, out up, out down, out examine);
 
@@ -310,16 +327,50 @@ namespace DarkMutant
         {
             if (examining) return;
             examining = true;
+            if (inspectionView != null && archivePresentation != null)
+            {
+                archiveAlpha = archivePresentation.alpha;
+                archiveInteractable = archivePresentation.interactable;
+                archiveRaycasts = archivePresentation.blocksRaycasts;
+                archivePresentation.alpha = 0;
+                archivePresentation.interactable = false;
+                archivePresentation.blocksRaycasts = false;
+            }
             BackStackUI.Push(examineBackHandler);
+            if (inspectionView != null)
+            {
+                ArchiveEntry entry = entries[selected];
+                string id = entry.Id ?? "";
+                GameObject model = id.StartsWith("fuse.", StringComparison.OrdinalIgnoreCase) ? defaultFuseModel :
+                    id == "item.flashlight" ? defaultFlashlightModel : defaultKeyModel;
+                Vector3 rotation = id.StartsWith("fuse.", StringComparison.OrdinalIgnoreCase) ? defaultFuseRotation :
+                    id == "item.flashlight" ? defaultFlashlightRotation : defaultKeyRotation;
+                foreach (ItemArt art in itemArt)
+                    if (art.id == id) { if (art.inspectionModel != null) model = art.inspectionModel; rotation = art.inspectionRotation; break; }
+                inspectionView.Present(new InspectionContent { title = entry.Title, description = entry.Body,
+                    model = model, image = artImage != null ? artImage.sprite : null, rotation = rotation }, StopExamining);
+            }
             ApplyExamineVisuals();
         }
 
         private void StopExamining()
         {
             if (!examining) { ApplyExamineVisuals(); return; }
+            RestoreArchivePresentation();
             examining = false;
             BackStackUI.Remove(examineBackHandler);
+            if (inspectionView != null) inspectionView.Hide();
             ApplyExamineVisuals();
+            if (EventSystem.current != null && examineButton != null && examineButton.gameObject.activeInHierarchy)
+                EventSystem.current.SetSelectedGameObject(examineButton.gameObject);
+        }
+
+        private void RestoreArchivePresentation()
+        {
+            if (!examining || archivePresentation == null || inspectionView == null) return;
+            archivePresentation.alpha = archiveAlpha;
+            archivePresentation.interactable = archiveInteractable;
+            archivePresentation.blocksRaycasts = archiveRaycasts;
         }
 
         private void ApplyExamineVisuals()
