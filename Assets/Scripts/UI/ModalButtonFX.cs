@@ -65,7 +65,8 @@ namespace DarkMutant
         private void Update()
         {
             bool available = button == null || button.IsInteractable();
-            bool unobstructed = hoverBeam == null || BackStackUI.Count == 0;
+            // Los botones de pausa no deben resaltarse debajo de otro panel, usen o no un haz.
+            bool unobstructed = (!pointerHighlightOnly && hoverBeam == null) || BackStackUI.Count == 0;
             float target = highlighted && available && unobstructed ? 1f : 0f;
             if (Mathf.Approximately(amount, target)) return;
             amount = Mathf.MoveTowards(amount, target, Time.unscaledDeltaTime * 10f);

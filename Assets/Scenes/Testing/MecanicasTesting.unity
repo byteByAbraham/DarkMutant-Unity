@@ -17593,7 +17593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.018, g: 0.022, b: 0.027, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -19889,7 +19889,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294439142
-  m_fontColor: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  m_fontColor: {r: 0.79, g: 0.79, b: 0.75, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -25350,7 +25350,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 514203873}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -27307,7 +27307,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294439142
-  m_fontColor: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  m_fontColor: {r: 0.79, g: 0.79, b: 0.75, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -32702,7 +32702,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294439142
-  m_fontColor: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  m_fontColor: {r: 0.79, g: 0.79, b: 0.75, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -33689,7 +33689,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 673073363}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -42276,7 +42276,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294439142
-  m_fontColor: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  m_fontColor: {r: 0.79, g: 0.79, b: 0.75, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -44205,10 +44205,9 @@ GameObject:
   m_Component:
   - component: {fileID: 956077432}
   - component: {fileID: 956077435}
-  - component: {fileID: 956077434}
   - component: {fileID: 956077433}
   m_Layer: 0
-  m_Name: HoverBeam
+  m_Name: HoverAccent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44229,9 +44228,9 @@ RectTransform:
   m_Father: {fileID: 1509100130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -18, y: 0}
-  m_SizeDelta: {x: 60, y: 20}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1, y: 0}
+  m_SizeDelta: {x: 2, y: -24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &956077433
 MonoBehaviour:
@@ -44242,43 +44241,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 956077431}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ed63294fa8d4bbdbd67ce13b9e9c7e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.MenuFlashlightGraphic
-  m_Material: {fileID: 2100000, guid: db710d5d33e8aa34b88604ef6ec750c8, type: 2}
-  m_Color: {r: 0.1, g: 0.48, b: 1, a: 1}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  originOffset: {x: 0, y: 0}
-  direction: 0
-  reachPercent: 100
-  sourceHeight: 10
-  openingDistance: 110
-  heightMultiplier: 1
-  intensity: 1
-  sourceBrightness: 0.36
-  endBrightness: 0.12
-  edgeSoftness: 0.5
-  endFadeDistance: 100
-  warmTint: {r: 1, g: 1, b: 1, a: 1}
-  lengthFalloff: 1.6
-  coreStrength: 0.5
---- !u!225 &956077434
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956077431}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &956077435
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -45707,10 +45690,9 @@ GameObject:
   m_Component:
   - component: {fileID: 996075507}
   - component: {fileID: 996075510}
-  - component: {fileID: 996075509}
   - component: {fileID: 996075508}
   m_Layer: 0
-  m_Name: HoverBeam
+  m_Name: HoverAccent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45731,9 +45713,9 @@ RectTransform:
   m_Father: {fileID: 1863417446}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -18, y: 0}
-  m_SizeDelta: {x: 60, y: 20}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1, y: 0}
+  m_SizeDelta: {x: 2, y: -24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &996075508
 MonoBehaviour:
@@ -45744,43 +45726,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 996075506}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ed63294fa8d4bbdbd67ce13b9e9c7e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.MenuFlashlightGraphic
-  m_Material: {fileID: 2100000, guid: db710d5d33e8aa34b88604ef6ec750c8, type: 2}
-  m_Color: {r: 0.1, g: 0.48, b: 1, a: 1}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  originOffset: {x: 0, y: 0}
-  direction: 0
-  reachPercent: 100
-  sourceHeight: 10
-  openingDistance: 110
-  heightMultiplier: 1
-  intensity: 1
-  sourceBrightness: 0.36
-  endBrightness: 0.12
-  edgeSoftness: 0.5
-  endFadeDistance: 100
-  warmTint: {r: 1, g: 1, b: 1, a: 1}
-  lengthFalloff: 1.6
-  coreStrength: 0.5
---- !u!225 &996075509
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 996075506}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &996075510
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -48001,7 +47967,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.018, g: 0.022, b: 0.027, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -50706,10 +50672,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1142839720}
   - component: {fileID: 1142839723}
-  - component: {fileID: 1142839722}
   - component: {fileID: 1142839721}
   m_Layer: 0
-  m_Name: HoverBeam
+  m_Name: HoverAccent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50730,9 +50695,9 @@ RectTransform:
   m_Father: {fileID: 2052166668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -18, y: 0}
-  m_SizeDelta: {x: 60, y: 20}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1, y: 0}
+  m_SizeDelta: {x: 2, y: -24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1142839721
 MonoBehaviour:
@@ -50743,43 +50708,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 1142839719}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ed63294fa8d4bbdbd67ce13b9e9c7e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.MenuFlashlightGraphic
-  m_Material: {fileID: 2100000, guid: db710d5d33e8aa34b88604ef6ec750c8, type: 2}
-  m_Color: {r: 0.1, g: 0.48, b: 1, a: 1}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  originOffset: {x: 0, y: 0}
-  direction: 0
-  reachPercent: 100
-  sourceHeight: 10
-  openingDistance: 110
-  heightMultiplier: 1
-  intensity: 1
-  sourceBrightness: 0.36
-  endBrightness: 0.12
-  edgeSoftness: 0.5
-  endFadeDistance: 100
-  warmTint: {r: 1, g: 1, b: 1, a: 1}
-  lengthFalloff: 1.6
-  coreStrength: 0.5
---- !u!225 &1142839722
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1142839719}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1142839723
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -51050,7 +50999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.018, g: 0.022, b: 0.027, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -59343,17 +59292,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 712eb1df7086c0f43baba9fc7d842308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ModalButtonFX
-  border: {fileID: 514203875}
+  border: {fileID: 1730763425}
   fill: {fileID: 1151642424}
   label: {fileID: 479918278}
-  idleBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  hoverBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  idleFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  hoverFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  idleText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
-  hoverText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  idleBorder: {r: 0, g: 0, b: 0, a: 0}
+  hoverBorder: {r: 0, g: 0.62, b: 0.84, a: 1}
+  idleFill: {r: 0, g: 0, b: 0, a: 0}
+  hoverFill: {r: 0.01, g: 0.055, b: 0.08, a: 0.72}
+  idleText: {r: 0.79, g: 0.79, b: 0.75, a: 1}
+  hoverText: {r: 0.92, g: 0.9, b: 0.83, a: 1}
   pointerHighlightOnly: 1
-  hoverBeam: {fileID: 1730763426}
+  hoverBeam: {fileID: 0}
 --- !u!43 &1351945387
 Mesh:
   m_ObjectHideFlags: 0
@@ -63792,7 +63741,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435819689}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -66406,17 +66355,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 712eb1df7086c0f43baba9fc7d842308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ModalButtonFX
-  border: {fileID: 1435819691}
+  border: {fileID: 956077433}
   fill: {fileID: 1759170324}
   label: {fileID: 653626376}
-  idleBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  hoverBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  idleFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  hoverFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  idleText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
-  hoverText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  idleBorder: {r: 0, g: 0, b: 0, a: 0}
+  hoverBorder: {r: 0, g: 0.62, b: 0.84, a: 1}
+  idleFill: {r: 0, g: 0, b: 0, a: 0}
+  hoverFill: {r: 0.01, g: 0.055, b: 0.08, a: 0.72}
+  idleText: {r: 0.79, g: 0.79, b: 0.75, a: 1}
+  hoverText: {r: 0.92, g: 0.9, b: 0.83, a: 1}
   pointerHighlightOnly: 1
-  hoverBeam: {fileID: 956077434}
+  hoverBeam: {fileID: 0}
 --- !u!1 &1509189819
 GameObject:
   m_ObjectHideFlags: 0
@@ -72567,10 +72516,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1730763424}
   - component: {fileID: 1730763427}
-  - component: {fileID: 1730763426}
   - component: {fileID: 1730763425}
   m_Layer: 0
-  m_Name: HoverBeam
+  m_Name: HoverAccent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -72591,9 +72539,9 @@ RectTransform:
   m_Father: {fileID: 1351286453}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -18, y: 0}
-  m_SizeDelta: {x: 60, y: 20}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1, y: 0}
+  m_SizeDelta: {x: 2, y: -24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1730763425
 MonoBehaviour:
@@ -72604,43 +72552,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 1730763423}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ed63294fa8d4bbdbd67ce13b9e9c7e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.MenuFlashlightGraphic
-  m_Material: {fileID: 2100000, guid: db710d5d33e8aa34b88604ef6ec750c8, type: 2}
-  m_Color: {r: 0.1, g: 0.48, b: 1, a: 1}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  originOffset: {x: 0, y: 0}
-  direction: 0
-  reachPercent: 100
-  sourceHeight: 10
-  openingDistance: 110
-  heightMultiplier: 1
-  intensity: 1
-  sourceBrightness: 0.36
-  endBrightness: 0.12
-  edgeSoftness: 0.5
-  endFadeDistance: 100
-  warmTint: {r: 1, g: 1, b: 1, a: 1}
-  lengthFalloff: 1.6
-  coreStrength: 0.5
---- !u!225 &1730763426
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730763423}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 0
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1730763427
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -72768,7 +72700,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1743804382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -72986,7 +72918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.018, g: 0.022, b: 0.027, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -77912,17 +77844,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 712eb1df7086c0f43baba9fc7d842308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ModalButtonFX
-  border: {fileID: 673073365}
+  border: {fileID: 996075508}
   fill: {fileID: 369270943}
   label: {fileID: 546888035}
-  idleBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  hoverBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  idleFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  hoverFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  idleText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
-  hoverText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  idleBorder: {r: 0, g: 0, b: 0, a: 0}
+  hoverBorder: {r: 0, g: 0.62, b: 0.84, a: 1}
+  idleFill: {r: 0, g: 0, b: 0, a: 0}
+  hoverFill: {r: 0.01, g: 0.055, b: 0.08, a: 0.72}
+  idleText: {r: 0.79, g: 0.79, b: 0.75, a: 1}
+  hoverText: {r: 0.92, g: 0.9, b: 0.83, a: 1}
   pointerHighlightOnly: 1
-  hoverBeam: {fileID: 996075509}
+  hoverBeam: {fileID: 0}
 --- !u!1 &1863689120
 GameObject:
   m_ObjectHideFlags: 0
@@ -82707,17 +82639,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 712eb1df7086c0f43baba9fc7d842308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.ModalButtonFX
-  border: {fileID: 1743804384}
+  border: {fileID: 1142839721}
   fill: {fileID: 1047552099}
   label: {fileID: 875755335}
-  idleBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  hoverBorder: {r: 0.2, g: 0.25, b: 0.28, a: 0.3}
-  idleFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  hoverFill: {r: 0.018, g: 0.022, b: 0.027, a: 1}
-  idleText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
-  hoverText: {r: 0.9, g: 0.92, b: 0.93, a: 1}
+  idleBorder: {r: 0, g: 0, b: 0, a: 0}
+  hoverBorder: {r: 0, g: 0.62, b: 0.84, a: 1}
+  idleFill: {r: 0, g: 0, b: 0, a: 0}
+  hoverFill: {r: 0.01, g: 0.055, b: 0.08, a: 0.72}
+  idleText: {r: 0.79, g: 0.79, b: 0.75, a: 1}
+  hoverText: {r: 0.92, g: 0.9, b: 0.83, a: 1}
   pointerHighlightOnly: 1
-  hoverBeam: {fileID: 1142839722}
+  hoverBeam: {fileID: 0}
 --- !u!1 &2058639176
 GameObject:
   m_ObjectHideFlags: 0
