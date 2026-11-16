@@ -3516,7 +3516,7 @@ Transform:
   m_GameObject: {fileID: 83794894}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.86602545, z: -0, w: 0.49999997}
-  m_LocalPosition: {x: 0, y: 0.4979992, z: 0}
+  m_LocalPosition: {x: 0.011, y: 0.313, z: -0.088}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3564,7 +3564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 124490063}
-  intensidad: 2.4
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -3579,7 +3579,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.78, b: 0.45, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 0.09
   m_Range: 2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6106,7 +6106,7 @@ Transform:
   m_GameObject: {fileID: 161260326}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6015731, y: -0.37163135, z: 0.37163135, w: -0.6015731}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.25480083}
+  m_LocalPosition: {x: 0, y: -0, z: -0.2}
   m_LocalScale: {x: 0.9999999, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6154,7 +6154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 2111192654}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -6169,7 +6169,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6604,7 +6604,7 @@ Transform:
   m_GameObject: {fileID: 177146207}
   serializedVersion: 2
   m_LocalRotation: {x: -0.18301274, y: 0.6830127, z: -0.6830127, w: 0.18301274}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.2535992}
+  m_LocalPosition: {x: 0, y: -0, z: -0.183}
   m_LocalScale: {x: 0.9999995, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6652,7 +6652,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 351996404}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -6667,7 +6667,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -7667,7 +7667,7 @@ Transform:
   m_GameObject: {fileID: 217203844}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.5, z: -0, w: 0.8660254}
-  m_LocalPosition: {x: -0.000009781099, y: 0.45000076, z: -0.0012037617}
+  m_LocalPosition: {x: -0.017, y: 0.004, z: 0.22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7715,7 +7715,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1321676039}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -7730,7 +7730,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -11521,7 +11521,7 @@ Transform:
   m_GameObject: {fileID: 326586410}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.81915206, z: -0, w: 0.57357645}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalPosition: {x: 0.011, y: 0.056, z: -0.199}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11569,7 +11569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1742215506}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -11584,7 +11584,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -16870,7 +16870,7 @@ Transform:
   m_GameObject: {fileID: 448149937}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.4226183, z: -0, w: 0.9063078}
-  m_LocalPosition: {x: -0.0000004172325, y: 0.31150055, z: -0.04963763}
+  m_LocalPosition: {x: 0.0391, y: 0.1554, z: 0.0204}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16918,7 +16918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1276752972}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -16933,7 +16933,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -19402,7 +19402,7 @@ Transform:
   m_GameObject: {fileID: 511345570}
   serializedVersion: 2
   m_LocalRotation: {x: -0.11061589, y: -0.69840115, z: 0.69840115, w: 0.11061589}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.25180057}
+  m_LocalPosition: {x: 0.1083, y: -0.395, z: -0.197}
   m_LocalScale: {x: 0.9999995, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19450,7 +19450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 895989045}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -19465,7 +19465,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -21267,7 +21267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1905978924}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -21282,7 +21282,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -21705,7 +21705,7 @@ Transform:
   m_GameObject: {fileID: 547817086}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.17364816, z: 0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 0.37400055, z: 0}
+  m_LocalPosition: {x: 0, y: 0.169, z: 0}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21753,7 +21753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 338878731}
-  intensidad: 2.4
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -21768,7 +21768,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.78, b: 0.45, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 0.09
   m_Range: 2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -24784,7 +24784,7 @@ Transform:
   m_GameObject: {fileID: 600899108}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5141929, y: 0.4853923, z: -0.4853923, w: 0.5141929}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25180054}
+  m_LocalPosition: {x: 0, y: 0, z: -0.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24832,7 +24832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 869169251}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -24847,7 +24847,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -28581,7 +28581,7 @@ Transform:
   m_GameObject: {fileID: 726339848}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000022408465, y: -0.97798276, z: 0.11656497, w: 0.17309643}
-  m_LocalPosition: {x: -0.018201496, y: 0.4390234, z: -0.10409534}
+  m_LocalPosition: {x: 0.005, y: 0.009, z: -0.199}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28629,7 +28629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 889329387}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -28644,7 +28644,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -29711,7 +29711,7 @@ Transform:
   m_GameObject: {fileID: 758503480}
   serializedVersion: 2
   m_LocalRotation: {x: -0.028587993, y: -0.81865305, z: -0.020017529, w: 0.57322705}
-  m_LocalPosition: {x: 0.022576071, y: 0.32294807, z: 0.0004197722}
+  m_LocalPosition: {x: 0.0072, y: -0.0011, z: -0.0952}
   m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29759,7 +29759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1877160616}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -29774,8 +29774,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
-  m_Range: 1.6
+  m_Intensity: 0.09
+  m_Range: 0.16
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -34507,7 +34507,7 @@ Transform:
   m_GameObject: {fileID: 851199043}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.92387956, z: -0, w: 0.38268346}
-  m_LocalPosition: {x: 0.0000053979456, y: 0.3729992, z: -0.04146981}
+  m_LocalPosition: {x: -0.073, y: 0.22, z: -0.06}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34555,7 +34555,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 424463125}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -34570,7 +34570,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -37278,7 +37278,7 @@ Transform:
   m_GameObject: {fileID: 894357517}
   serializedVersion: 2
   m_LocalRotation: {x: -0.40399382, y: 0.26137683, z: -0.6570252, w: -0.5803353}
-  m_LocalPosition: {x: -0.294361, y: -0.06309274, z: 0.04695126}
+  m_LocalPosition: {x: 0.11, y: -0.13, z: -0.001}
   m_LocalScale: {x: 1, y: 0.99999976, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -37326,7 +37326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 854917435}
-  intensidad: 2.4
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -37341,7 +37341,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.78, b: 0.45, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 0.09
   m_Range: 2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -41938,7 +41938,7 @@ Transform:
   m_GameObject: {fileID: 1019739766}
   serializedVersion: 2
   m_LocalRotation: {x: -0.46390378, y: -0.53366023, z: 0.53366023, w: 0.46390378}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25359917}
+  m_LocalPosition: {x: 0, y: 0, z: -0.245}
   m_LocalScale: {x: 1.0000002, y: 1.0000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41986,7 +41986,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1296392174}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -42001,7 +42001,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -46912,7 +46912,7 @@ Transform:
   m_GameObject: {fileID: 1159597441}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.2690525, z: 0}
+  m_LocalPosition: {x: -0.007, y: 0.132, z: -0.02}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46960,7 +46960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 3000000001}
-  intensidad: 2.4
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -46975,7 +46975,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.78, b: 0.45, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 0.09
   m_Range: 2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -49230,7 +49230,7 @@ Transform:
   m_GameObject: {fileID: 1201807177}
   serializedVersion: 2
   m_LocalRotation: {x: -0.61237246, y: 0.3535534, z: -0.3535534, w: 0.61237246}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.25239947}
+  m_LocalPosition: {x: -0.025, y: 0.02, z: -0.233}
   m_LocalScale: {x: 0.9999999, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49278,7 +49278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 865295843}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -49293,7 +49293,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -51357,7 +51357,7 @@ Transform:
   m_GameObject: {fileID: 1265641665}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5336603, y: 0.46390378, z: -0.46390378, w: 0.5336603}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.2535992}
+  m_LocalPosition: {x: 0, y: -0, z: -0.16}
   m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -51405,7 +51405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 8410895}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -51420,7 +51420,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -53201,7 +53201,7 @@ Transform:
   m_GameObject: {fileID: 1293291940}
   serializedVersion: 2
   m_LocalRotation: {x: -0.46390378, y: -0.53366023, z: 0.53366023, w: 0.46390378}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25359917}
+  m_LocalPosition: {x: 0, y: 0, z: -0.136}
   m_LocalScale: {x: 1.0000002, y: 1.0000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -53249,7 +53249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 2011599262}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -53264,7 +53264,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -66719,7 +66719,7 @@ Transform:
   m_GameObject: {fileID: 1554520434}
   serializedVersion: 2
   m_LocalRotation: {x: -0.46390378, y: -0.53366023, z: 0.53366023, w: 0.46390378}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25180054}
+  m_LocalPosition: {x: 0, y: 0, z: -0.226}
   m_LocalScale: {x: 1.0000002, y: 1.0000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66767,7 +66767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1889759105}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -66782,7 +66782,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -67453,7 +67453,7 @@ Transform:
   m_GameObject: {fileID: 1560679852}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.57357645, z: -0, w: 0.81915206}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalPosition: {x: -0.018, y: 0.061, z: -0.145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67501,7 +67501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 998878316}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -67516,7 +67516,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -68538,7 +68538,7 @@ Transform:
   m_GameObject: {fileID: 1596876324}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.9659258, z: -0, w: 0.25881907}
-  m_LocalPosition: {x: 0, y: 0.2690525, z: 0}
+  m_LocalPosition: {x: 0.0223, y: 0.1106, z: -0.0245}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -68586,7 +68586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 343158645}
-  intensidad: 2.4
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -68601,7 +68601,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.78, b: 0.45, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 0.09
   m_Range: 2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -69644,7 +69644,7 @@ Transform:
   m_GameObject: {fileID: 1621836665}
   serializedVersion: 2
   m_LocalRotation: {x: -0.46390378, y: -0.53366023, z: 0.53366023, w: 0.46390378}
-  m_LocalPosition: {x: 0, y: 0, z: -0.25180054}
+  m_LocalPosition: {x: 0, y: 0, z: -0.191}
   m_LocalScale: {x: 1.0000002, y: 1.0000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -69692,7 +69692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 897809191}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -69707,7 +69707,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -71548,7 +71548,7 @@ Transform:
   m_GameObject: {fileID: 1662793044}
   serializedVersion: 2
   m_LocalRotation: {x: 0.59636784, y: -0.37992823, z: 0.37992823, w: -0.59636784}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.25180057}
+  m_LocalPosition: {x: 0, y: -0, z: -0.176}
   m_LocalScale: {x: 0.99999976, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -71596,7 +71596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1068295468}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -71611,7 +71611,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -73660,7 +73660,7 @@ Transform:
   m_GameObject: {fileID: 1741278079}
   serializedVersion: 2
   m_LocalRotation: {x: -0.12278784, y: 0.6963643, z: -0.6963643, w: 0.12278784}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.2535992}
+  m_LocalPosition: {x: 0, y: -0, z: -0.207}
   m_LocalScale: {x: 0.9999995, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -73708,7 +73708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1659312963}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -73723,7 +73723,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -82734,7 +82734,7 @@ Transform:
   m_GameObject: {fileID: 2009991022}
   serializedVersion: 2
   m_LocalRotation: {x: -0.028066847, y: -0.8781704, z: 0.053341705, w: 0.47453544}
-  m_LocalPosition: {x: -0.001080658, y: 1.1731689, z: -0.07820622}
+  m_LocalPosition: {x: -0.063, y: 0.144, z: -0.42}
   m_LocalScale: {x: 1.8821605, y: 2.7376897, z: 1.5057286}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -82782,7 +82782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 389895477}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -82797,7 +82797,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -85260,7 +85260,7 @@ Transform:
   m_GameObject: {fileID: 2066450107}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.17364816, z: -0, w: 0.9848078}
-  m_LocalPosition: {x: -0.000015287864, y: 0.4499998, z: -0.001207181}
+  m_LocalPosition: {x: 0.017, y: 0.023, z: -0.245}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -85308,7 +85308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1953672175}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -85323,7 +85323,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -85405,7 +85405,7 @@ Transform:
   m_GameObject: {fileID: 2068358794}
   serializedVersion: 2
   m_LocalRotation: {x: -0.47314677, y: 0.52548283, z: -0.52548283, w: 0.47314677}
-  m_LocalPosition: {x: 0, y: -0.000000029802322, z: -0.2535992}
+  m_LocalPosition: {x: 0, y: -0, z: -0.181}
   m_LocalScale: {x: 0.99999964, y: 0.99999976, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -85453,7 +85453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.BrilloInteractuable
   objetivo: {fileID: 1267208771}
-  intensidad: 1.8
+  intensidad: 0.09
   pulso: 0.3
   velocidadPulso: 2.2
   distanciaMaxima: 28
@@ -85468,7 +85468,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.9, b: 0.72, a: 1}
-  m_Intensity: 1.8
+  m_Intensity: 0.09
   m_Range: 1.6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

@@ -11,7 +11,7 @@ namespace DarkMutant
     {
         [Tooltip("Objeto al que pertenece el brillo. Si está vacío se usa el padre.")]
         [SerializeField] private Transform objetivo;
-        [SerializeField, Min(0f)] private float intensidad = 1.2f;
+        [SerializeField, Min(0f)] private float intensidad = 0.09f;
         [SerializeField, Range(0f, 0.9f)] private float pulso = 0.3f;
         [SerializeField, Min(0.1f)] private float velocidadPulso = 2.2f;
         [Tooltip("Distancia al jugador a partir de la cual la luz se apaga (rendimiento).")]
