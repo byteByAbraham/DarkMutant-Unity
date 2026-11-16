@@ -10,13 +10,19 @@ namespace DarkMutant
         [SerializeField] private TMP_Text percentageLabel;
         [SerializeField] private Image fillImage;
 
+        [Header("Colores")]
+        [SerializeField] private Color normalColor = new Color(0.53f, 0.69f, 0.77f, 1f);
+        [SerializeField] private Color lowBatteryColor = new Color(0.88f, 0.70f, 0.40f, 1f);
+        [Tooltip("Porcentaje máximo que se considera batería baja.")]
+        [SerializeField, Range(0f, 100f)] private float lowBatteryThreshold = 20f;
+
         private Flashlight flashlight;
         private float nextBindAttempt;
-        private static readonly Color BatteryBlue = new Color(0.53f, 0.69f, 0.77f, 1f);
-        private static readonly Color BatteryLow = new Color(0.88f, 0.70f, 0.40f, 1f);
+        private float lastPercentage = 100f;
 
         private void OnEnable()
         {
+            ApplyColors();
             TryBind();
         }
 
@@ -55,6 +61,7 @@ namespace DarkMutant
 
         private void OnBatteryChanged(float percentage)
         {
+            lastPercentage = Mathf.Clamp(percentage, 0f, 100f);
             float amount = Mathf.Clamp01(percentage / 100f);
             if (fill != null)
             {
@@ -68,8 +75,19 @@ namespace DarkMutant
             if (percentageLabel != null)
                 percentageLabel.text = Mathf.CeilToInt(Mathf.Clamp(percentage, 0f, 100f)) + "%";
 
+            ApplyColors();
+        }
+
+        private void ApplyColors()
+        {
             if (fillImage != null)
-                fillImage.color = amount <= 0.2f ? BatteryLow : BatteryBlue;
+                fillImage.color = lastPercentage <= lowBatteryThreshold ? lowBatteryColor : normalColor;
+        }
+
+        private void OnValidate()
+        {
+            lowBatteryThreshold = Mathf.Clamp(lowBatteryThreshold, 0f, 100f);
+            ApplyColors();
         }
     }
 }
