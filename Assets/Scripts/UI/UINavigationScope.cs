@@ -14,6 +14,8 @@ namespace DarkMutant
         private static readonly List<UINavigationScope> OpenScopes = new List<UINavigationScope>();
         private readonly Dictionary<Selectable, Navigation> original = new Dictionary<Selectable, Navigation>();
         private readonly List<Selectable> controls = new List<Selectable>();
+        private readonly List<Selectable> hierarchyControls = new List<Selectable>();
+        private Selectable[] selectableBuffer = new Selectable[32];
         private GameObject previous;
         private int signature;
 
@@ -42,10 +44,7 @@ namespace DarkMutant
         private void LateUpdate()
         {
             if (OpenScopes.Count == 0 || OpenScopes[OpenScopes.Count - 1] != this) return;
-            int current = 17;
-            foreach (Selectable control in GetComponentsInChildren<Selectable>())
-                if (control.IsInteractable() && control.navigation.mode != Navigation.Mode.None)
-                    current = unchecked(current * 31 + control.GetEntityId().GetHashCode());
+            int current = CurrentSignature();
             if (signature != current) { signature = current; Rebuild(); }
             GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             Selectable selectable = selected != null ? selected.GetComponent<Selectable>() : null;
@@ -56,9 +55,10 @@ namespace DarkMutant
         private void Rebuild()
         {
             controls.Clear();
-            foreach (Selectable control in GetComponentsInChildren<Selectable>())
+            GetComponentsInChildren<Selectable>(false, hierarchyControls);
+            foreach (Selectable control in hierarchyControls)
             {
-                if (!control.IsInteractable() || control.navigation.mode == Navigation.Mode.None) continue;
+                if (!control.IsActive() || !control.IsInteractable() || control.navigation.mode == Navigation.Mode.None) continue;
                 if (!original.ContainsKey(control)) original.Add(control, control.navigation);
                 controls.Add(control);
             }
@@ -77,6 +77,26 @@ namespace DarkMutant
                 }
                 control.navigation = nav;
             }
+            signature = CurrentSignature();
+        }
+
+        private int CurrentSignature()
+        {
+            int total = Selectable.allSelectableCount;
+            if (total > selectableBuffer.Length)
+                System.Array.Resize(ref selectableBuffer, Mathf.NextPowerOfTwo(total));
+            int count = Selectable.AllSelectablesNoAlloc(selectableBuffer);
+            int current = 17;
+            for (int i = 0; i < count; i++)
+            {
+                Selectable control = selectableBuffer[i];
+                if (!control.IsInteractable() || control.navigation.mode == Navigation.Mode.None ||
+                    !control.transform.IsChildOf(transform)) continue;
+                // El registro cambia de orden al cerrar otros paneles. La firma depende
+                // de los controles de esta ventana, no de ese orden global.
+                current = unchecked(current + control.GetEntityId().GetHashCode());
+            }
+            return current;
         }
 
         private Selectable Nearest(Selectable from, Vector2 direction)
@@ -113,6 +133,8 @@ namespace DarkMutant
             foreach (var entry in original) if (entry.Key != null) entry.Key.navigation = entry.Value;
             original.Clear();
             controls.Clear();
+            hierarchyControls.Clear();
+            System.Array.Clear(selectableBuffer, 0, selectableBuffer.Length);
             if (wasTop && previous != null && previous.activeInHierarchy && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(previous);
         }

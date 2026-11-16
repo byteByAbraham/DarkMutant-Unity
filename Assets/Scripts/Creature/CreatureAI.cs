@@ -78,6 +78,7 @@ namespace DarkMutant
         private float nextSearchMoveTime;
         private bool hasTarget;
         private bool subscribedToHiding;
+        private RaycastHit[] sightHits = new RaycastHit[16];
 
         private void Awake()
         {
@@ -273,19 +274,23 @@ namespace DarkMutant
             if (distance <= 0.01f)
                 return true;
 
-            RaycastHit[] hits = Physics.RaycastAll(
-                origin,
-                direction.normalized,
-                distance,
-                obstacleMask,
-                QueryTriggerInteraction.Ignore
-            );
+            int hitCount;
+            // Un buffer lleno puede omitir el obstáculo más cercano. Ampliar y repetir
+            // conserva la detección incluso en zonas con muchos colliders.
+            while (true)
+            {
+                hitCount = Physics.RaycastNonAlloc(origin, direction.normalized, sightHits,
+                    distance, obstacleMask, QueryTriggerInteraction.Ignore);
+                if (hitCount < sightHits.Length) break;
+                System.Array.Resize(ref sightHits, sightHits.Length * 2);
+            }
 
             RaycastHit closestHit = default;
             bool foundHit = false;
 
-            foreach (RaycastHit hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                RaycastHit hit = sightHits[i];
                 Transform hitTransform = hit.transform;
 
                 if (hitTransform == ignoredRoot || hitTransform.IsChildOf(ignoredRoot))
