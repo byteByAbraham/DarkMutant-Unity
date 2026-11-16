@@ -1261,8 +1261,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 83.53291, y: 7, z: 52.47364}
-  m_Center: {x: 2.9216447, y: 0, z: 10.236832}
+  m_Size: {x: 83.53291, y: 7, z: 38.89276}
+  m_Center: {x: 2.9217503, y: 0, z: 22.75968}
 --- !u!1 &15492187
 GameObject:
   m_ObjectHideFlags: 0
@@ -8141,20 +8141,26 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
     distanceBehind: 5
     lateralOffset: 1.2
-  - id: cabin01.knocks
+  - id: cabin01.exterior_running
     enabled: 1
     kind: 3
     area: {fileID: 420977577}
     location: 1
     requiredFlag: 
-    maximumPlays: 2
-    entryDelay: {x: 17, y: 24}
-    repeatDelay: {x: 85, y: 120}
+    maximumPlays: 3
+    entryDelay: {x: 10, y: 15}
+    repeatDelay: {x: 65, y: 95}
     visual: {fileID: 0}
     lookTarget: {fileID: 0}
     visibleSeconds: 12
@@ -8172,15 +8178,21 @@ MonoBehaviour:
     crossingSeconds: 1.8
     source: {fileID: 1375345411}
     clips:
-    - {fileID: 8300000, guid: abba11fa4ba343aa934b0c2c06178759, type: 3}
-    - {fileID: 8300000, guid: a6aa6e8e2bf04bc4bf14953736321cc4, type: 3}
+    - {fileID: 8300000, guid: 07ce8acc0e3aab542ab0d8f4aedfc48a, type: 3}
+    - {fileID: 8300000, guid: 7523ee2ae2c50884caffef57e1aeeda1, type: 3}
     soundPoints:
     - {fileID: 1046083383}
     - {fileID: 272204146}
-    volume: 0.42
-    pitch: {x: 0.75, y: 0.88}
-    soundCount: 2
-    soundSpacing: 0.4
+    volume: 0.48
+    pitch: {x: 1.02, y: 1.12}
+    soundCount: 12
+    soundSpacing: 0.28
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 4.5
+    wallClearance: 10
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
@@ -8194,7 +8206,7 @@ MonoBehaviour:
     requiredFlag: 
     maximumPlays: 2
     entryDelay: {x: 1, y: 3}
-    repeatDelay: {x: 60, y: 90}
+    repeatDelay: {x: 3, y: 5}
     visual: {fileID: 0}
     lookTarget: {fileID: 0}
     visibleSeconds: 12
@@ -8219,11 +8231,61 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
     distanceBehind: 5
     lateralOffset: 1.2
+  - id: forest.running
+    enabled: 1
+    kind: 4
+    area: {fileID: 0}
+    location: 2
+    requiredFlag: 
+    maximumPlays: 6
+    entryDelay: {x: 18, y: 30}
+    repeatDelay: {x: 35, y: 65}
+    visual: {fileID: 0}
+    lookTarget: {fileID: 0}
+    visibleSeconds: 12
+    gazeAngle: 12
+    gazeSeconds: 0.4
+    retreatDistance: 0
+    avoidVisibleSpawn: 1
+    sightLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    transparentColliders: []
+    windowOpening: {fileID: 0}
+    windowMotion: 0
+    crossingEnd: {fileID: 0}
+    crossingSeconds: 1.8
+    source: {fileID: 2123456703}
+    clips:
+    - {fileID: 8300000, guid: 07ce8acc0e3aab542ab0d8f4aedfc48a, type: 3}
+    - {fileID: 8300000, guid: 7523ee2ae2c50884caffef57e1aeeda1, type: 3}
+    soundPoints: []
+    volume: 0.44
+    pitch: {x: 1.02, y: 1.12}
+    soundCount: 12
+    soundSpacing: 0.28
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
+    playerStepsRequired: 3
+    stoppedSeconds: 0.45
+    maximumStopSeconds: 3
+    distanceBehind: 6
+    lateralOffset: 2
   - id: forest.tree_watcher
     enabled: 1
     kind: 0
@@ -8255,6 +8317,12 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
@@ -8291,6 +8359,12 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
@@ -8327,6 +8401,12 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
@@ -8363,6 +8443,12 @@ MonoBehaviour:
     pitch: {x: 0.94, y: 1.04}
     soundCount: 2
     soundSpacing: 0.55
+    runningPath: 0
+    forestDistance: 14
+    stopWhenLookedAt: 1
+    runningLookAngle: 40
+    runningSpeed: 5
+    wallClearance: 2
     playerStepsRequired: 3
     stoppedSeconds: 0.45
     maximumStopSeconds: 3
@@ -11546,7 +11632,7 @@ GameObject:
   m_Component:
   - component: {fileID: 272204146}
   m_Layer: 0
-  m_Name: Golpe_Pared_Trasera
+  m_Name: Carrera_Pared_Trasera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47759,7 +47845,7 @@ Transform:
   m_GameObject: {fileID: 984305430}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.92416364, z: -0, w: 0.38199687}
-  m_LocalPosition: {x: 123.83388, y: 12, z: 123.74219}
+  m_LocalPosition: {x: 120.62, y: 12, z: 127.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50892,7 +50978,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1046083383}
   m_Layer: 0
-  m_Name: Golpe_Pared_Lateral
+  m_Name: Carrera_Pared_Lateral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55939,6 +56025,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2123456702}
   - {fileID: 14911443}
   - {fileID: 29068419}
   m_Father: {fileID: 183826307}
@@ -67565,13 +67652,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1370848904}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.8789165, z: -0, w: 0.47697568}
-  m_LocalPosition: {x: 129.00864, y: 12, z: 131.39438}
+  m_LocalRotation: {x: -0, y: 0.86593056, z: -0, w: 0.50016433}
+  m_LocalPosition: {x: 127.12, y: 12, z: 133.97}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1882568149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 119.978, z: 0}
 --- !u!65 &1370848906
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -68207,7 +68294,7 @@ GameObject:
   - component: {fileID: 1375345410}
   - component: {fileID: 1375345411}
   m_Layer: 0
-  m_Name: Audio_Golpes
+  m_Name: Audio_Carrera_Exterior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68222,7 +68309,7 @@ Transform:
   m_GameObject: {fileID: 1375345409}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 86.45359, y: 11.8, z: 163.31769}
+  m_LocalPosition: {x: 91.2, y: 11.8, z: 171.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -101618,6 +101705,135 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2123214103}
   m_CullTransparentMesh: 1
+--- !u!1 &2123456701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2123456702}
+  - component: {fileID: 2123456703}
+  m_Layer: 0
+  m_Name: Audio_Carreras_Bosque
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2123456702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2123456701}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 101.768875, y: 10, z: 149.10023}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1167948395}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &2123456703
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2123456701}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 160
+  DopplerLevel: 0
+  MinDistance: 3
+  MaxDistance: 22
+  Pan2D: 0
+  rolloffMode: 2
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: -1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2127077126
 GameObject:
   m_ObjectHideFlags: 0

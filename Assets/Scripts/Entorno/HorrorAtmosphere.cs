@@ -7,9 +7,11 @@ namespace DarkMutant
     [DisallowMultipleComponent]
     public sealed class HorrorAtmosphere : MonoBehaviour
     {
-        public enum EncounterKind { Apparition, Window, TrailingFootsteps, ExteriorKnocks }
+        // Mantener los valores: los encuentros existentes están serializados en Mundo.
+        public enum EncounterKind { Apparition, Window, TrailingFootsteps, ExteriorRunningFootsteps, RunningFootsteps }
         public enum LocationRule { Anywhere, InsideCabin, OutsideCabin }
         public enum WindowMotion { Peek, Cross }
+        public enum RunningPath { Random, LeftForest, RightForest }
 
         [Serializable]
         public sealed class Encounter
@@ -18,6 +20,7 @@ namespace DarkMutant
             public string id;
             public bool enabled = true;
             public EncounterKind kind;
+            [Tooltip("Zona de activación. Solo en Running Footsteps puede quedar vacía para funcionar durante toda la exploración exterior.")]
             public BoxCollider area;
             public LocationRule location;
             [Tooltip("Opcional. Bandera de GameProgress necesaria para activar este encuentro.")]
@@ -50,14 +53,27 @@ namespace DarkMutant
             public Transform[] soundPoints = new Transform[0];
             [Range(0, 1)] public float volume = .4f;
             public Vector2 pitch = new Vector2(.94f, 1.04f);
-            [Range(1, 4)] public int soundCount = 2;
+            [Range(1, 32)] public int soundCount = 2;
             [Min(.1f)] public float soundSpacing = .55f;
+
+            [Header("Carreras (bosque / exterior de la cabaña)")]
+            public RunningPath runningPath;
+            [Tooltip("Distancia lateral del recorrido del bosque respecto al jugador. Las carreras no se acercan por detrás.")]
+            [Min(5f)] public float forestDistance = 14f;
+            [Tooltip("Detener la carrera del bosque cuando el jugador mira hacia el sonido.")]
+            public bool stopWhenLookedAt = true;
+            [Range(5f, 90f)] public float runningLookAngle = 40f;
+            [Tooltip("Velocidad de desplazamiento del sonido en metros por segundo. La ruta queda fija al comenzar; no sigue los giros de la cámara.")]
+            [Min(.1f)] public float runningSpeed = 5f;
+            [Tooltip("Separación de la pared para las carreras exteriores de la cabaña.")]
+            [Min(.5f)] public float wallClearance = 2f;
 
             [Header("Pasos después de detenerse")]
             [Min(1)] public int playerStepsRequired = 3;
             [Min(.1f)] public float stoppedSeconds = .45f;
             [Tooltip("Después de este tiempo quieto se descartan los pasos pendientes; hay que volver a caminar.")]
             [Min(.2f)] public float maximumStopSeconds = 3;
+            [Tooltip("Distancia detrás del jugador para los pasos sueltos después de detenerse.")]
             [Min(1)] public float distanceBehind = 5;
             [Min(0)] public float lateralOffset = 1.2f;
 
@@ -65,6 +81,8 @@ namespace DarkMutant
             [NonSerialized] internal float readyAt, appearedAt, gaze, nextSoundAt, soundEndsAt;
             [NonSerialized] internal int steps, plays, soundsPlayed, lastClip = -1;
             [NonSerialized] internal Vector3 originalPosition, originalLocalPosition;
+            [NonSerialized] internal Vector3 runStart, runEnd;
+            [NonSerialized] internal float runDuration;
             [NonSerialized] internal bool pausedAudio;
         }
 
@@ -179,7 +197,8 @@ namespace DarkMutant
             }
             if (active != null)
             {
-                if (!Contains(active.area, player.transform.position + Vector3.up * .5f) || !LocationMatches(active)) EndEncounter();
+                if (!InArea(active, player.transform.position + Vector3.up * .5f) || !LocationMatches(active) ||
+                    (player.Hiding != null && player.Hiding.IsHidden)) EndEncounter();
                 else TickActive();
                 return;
             }
@@ -187,7 +206,7 @@ namespace DarkMutant
             foreach (Encounter e in encounters)
             {
                 if (e == null || !e.enabled) continue;
-                bool inside = Contains(e.area, player.transform.position + Vector3.up * .5f) && LocationMatches(e);
+                bool inside = InArea(e, player.transform.position + Vector3.up * .5f) && LocationMatches(e);
                 if (!inside) { e.inside = false; e.steps = 0; continue; }
                 if (!e.inside) { e.inside = true; e.readyAt = Mathf.Max(e.readyAt, clock + Delay(e.entryDelay)); }
                 if (e.kind == EncounterKind.TrailingFootsteps && clock - lastPlayerStep > Mathf.Max(e.stoppedSeconds + .1f, e.maximumStopSeconds)) e.steps = 0;
@@ -204,6 +223,7 @@ namespace DarkMutant
                     if (e.source == null || !HasClip(e)) continue;
                     if (e.kind == EncounterKind.TrailingFootsteps &&
                         (moving || e.steps < e.playerStepsRequired || clock - lastPlayerStep < e.stoppedSeconds)) continue;
+                    if (e.kind == EncounterKind.RunningFootsteps && e.steps < e.playerStepsRequired) continue;
                 }
                 BeginEncounter(e);
                 break;
@@ -215,7 +235,12 @@ namespace DarkMutant
             if (!IsVisual(e))
             {
                 Vector3 position = e.source.transform.position;
-                if (e.kind == EncounterKind.TrailingFootsteps)
+                if (IsRunning(e))
+                {
+                    if (!PrepareRun(e)) { e.readyAt = clock + 2f; return; }
+                    position = GroundSound(e.runStart);
+                }
+                else if (e.kind == EncounterKind.TrailingFootsteps)
                 {
                     Vector3 forward = Vector3.ProjectOnPlane(playerCamera.transform.forward, Vector3.up).normalized;
                     if (forward.sqrMagnitude < .1f) forward = player.transform.forward;
@@ -234,7 +259,7 @@ namespace DarkMutant
                 e.source.transform.position = position;
             }
             active = e;
-            e.appearedAt = clock; e.gaze = 0; e.steps = 0; e.soundsPlayed = 0;
+            e.appearedAt = clock; e.gaze = 0; e.steps = 0; e.soundsPlayed = 0; e.soundEndsAt = clock;
             if (IsVisual(e))
             {
                 e.originalPosition = e.visual.transform.position;
@@ -262,8 +287,86 @@ namespace DarkMutant
                 e.gaze = Visible(e, true) ? e.gaze + Time.deltaTime : 0;
                 if (e.gaze >= e.gazeSeconds || clock - e.appearedAt >= e.visibleSeconds) EndEncounter();
             }
-            else if (e.soundsPlayed < e.soundCount && clock >= e.nextSoundAt) PlaySound(e);
-            else if (e.soundsPlayed >= e.soundCount && clock >= e.soundEndsAt + .1f) EndEncounter();
+            else
+            {
+                if (e.source == null) { EndEncounter(); return; }
+                if (IsRunning(e))
+                {
+                    float t = Mathf.Clamp01((clock - e.appearedAt) / e.runDuration);
+                    Vector3 position = Vector3.Lerp(e.runStart, e.runEnd, t);
+                    position.y = e.source.transform.position.y;
+                    e.source.transform.position = position;
+                    if (e.kind == EncounterKind.RunningFootsteps && e.stopWhenLookedAt &&
+                        Vector3.Angle(playerCamera.transform.forward, position + Vector3.up * .8f - playerCamera.transform.position) <= e.runningLookAngle)
+                    { EndEncounter(); return; }
+                }
+                if (e.soundsPlayed < Mathf.Clamp(e.soundCount, 1, 32) && clock >= e.nextSoundAt) PlaySound(e);
+                else if (e.soundsPlayed >= Mathf.Clamp(e.soundCount, 1, 32) && clock >= e.soundEndsAt + .1f) EndEncounter();
+            }
+        }
+
+        private bool PrepareRun(Encounter e)
+        {
+            e.runDuration = Mathf.Max(.1f, (Mathf.Clamp(e.soundCount, 1, 32) - 1) * Mathf.Max(.1f, e.soundSpacing));
+            float length = e.runDuration * Mathf.Max(.1f, e.runningSpeed);
+            if (e.kind == EncounterKind.ExteriorRunningFootsteps)
+            {
+                if (cabinInterior == null) return false;
+                // Una sola pared por recorrido: nunca interpolar entre dos esquinas atravesando la casa.
+                Transform cabin = cabinInterior.transform;
+                Vector3 half = cabinInterior.size * .5f;
+                Vector3 local = Vector3.right;
+                if (e.soundPoints != null && e.soundPoints.Length > 0)
+                {
+                    Transform point = e.soundPoints[UnityEngine.Random.Range(0, e.soundPoints.Length)];
+                    if (point != null) local = cabin.InverseTransformPoint(point.position) - cabinInterior.center;
+                }
+                bool sideWall = Mathf.Abs(local.x) / Mathf.Max(.01f, half.x) > Mathf.Abs(local.z) / Mathf.Max(.01f, half.z);
+                Vector3 normal = sideWall ? Vector3.right * (local.x >= 0 ? 1 : -1) : Vector3.forward * (local.z >= 0 ? 1 : -1);
+                Vector3 tangent = sideWall ? Vector3.forward : Vector3.right;
+                float wallHalf = sideWall ? half.x : half.z;
+                Vector3 scale = cabin.lossyScale;
+                float normalScale = Mathf.Max(.01f, sideWall ? Mathf.Abs(scale.x) : Mathf.Abs(scale.z));
+                Vector3 center = cabin.TransformPoint(cabinInterior.center + normal * (wallHalf + Mathf.Max(.5f, e.wallClearance) / normalScale));
+                Vector3 direction = cabin.TransformDirection(tangent).normalized * (UnityEngine.Random.value < .5f ? -1 : 1);
+                e.runStart = center - direction * length * .5f;
+                e.runEnd = center + direction * length * .5f;
+            }
+            else
+            {
+                Vector3 forward = Vector3.ProjectOnPlane(playerCamera.transform.forward, Vector3.up).normalized;
+                if (forward.sqrMagnitude < .1f) forward = player.transform.forward;
+                Vector3 right = Vector3.Cross(Vector3.up, forward);
+                float side = e.runningPath == RunningPath.Random ? (UnityEngine.Random.value < .5f ? -1 : 1) :
+                    (e.runningPath == RunningPath.LeftForest ? -1 : 1);
+                Vector3 center = player.transform.position + right * side * Mathf.Max(5f, e.forestDistance);
+                // Cruce lejano entre los árboles, paralelo al jugador, sin aproximarse a su espalda.
+                Vector3 direction = forward * (UnityEngine.Random.value < .5f ? -1 : 1);
+                e.runStart = center - direction * length * .5f;
+                e.runEnd = center + direction * length * .5f;
+            }
+            // Rechazar rutas que cruzan la cabaña en lugar de hacer sonar pasos dentro.
+            return !RunCrossesCabin(e.runStart, e.runEnd);
+        }
+
+        private bool RunCrossesCabin(Vector3 start, Vector3 end)
+        {
+            if (cabinInterior == null) return false;
+            Vector3 a = cabinInterior.transform.InverseTransformPoint(start) - cabinInterior.center;
+            Vector3 b = cabinInterior.transform.InverseTransformPoint(end) - cabinInterior.center;
+            // Se comprueba la planta de la casa independientemente de la altura del suelo.
+            Bounds footprint = new Bounds(Vector3.zero, new Vector3(cabinInterior.size.x, 2, cabinInterior.size.z));
+            a.y = b.y = 0;
+            Vector3 delta = b - a;
+            return footprint.Contains(a) || footprint.Contains(b) ||
+                (delta.sqrMagnitude > .0001f && footprint.IntersectRay(new Ray(a, delta.normalized), out float distance) && distance <= delta.magnitude);
+        }
+
+        private static Vector3 GroundSound(Vector3 position)
+        {
+            if (Physics.Raycast(position + Vector3.up * 5, Vector3.down, out RaycastHit floor, 30, ~0, QueryTriggerInteraction.Ignore))
+                position.y = floor.point.y + .2f;
+            return position;
         }
 
         private bool Visible(Encounter e, bool requireGaze)
@@ -311,12 +414,14 @@ namespace DarkMutant
                 if (e.clips[index] != null && (valid == 1 || index != e.lastClip)) break;
             e.lastClip = index;
             AudioClip selected = e.clips[index];
+            if (IsRunning(e)) e.source.transform.position = GroundSound(e.source.transform.position);
             e.source.pitch = Mathf.Clamp(Delay(e.pitch), .25f, 2);
             e.source.volume = e.volume * GameSettings.AmbientVolume;
             e.source.PlayOneShot(selected);
             e.soundsPlayed++;
-            e.soundEndsAt = clock + selected.length / e.source.pitch;
-            e.nextSoundAt = Mathf.Max(clock + e.soundSpacing, e.soundEndsAt + .04f);
+            e.soundEndsAt = Mathf.Max(e.soundEndsAt, clock + selected.length / e.source.pitch);
+            // Los pasos pueden solapar su cola: esperar a que acabe cada clip convierte la carrera en una caminata.
+            e.nextSoundAt = IsRunning(e) ? clock + Mathf.Max(.1f, e.soundSpacing) : Mathf.Max(clock + e.soundSpacing, e.soundEndsAt + .04f);
         }
 
         private void EndEncounter()
@@ -334,7 +439,8 @@ namespace DarkMutant
             if ((position - player.transform.position).sqrMagnitude > 2.25f) return;
             lastPlayerStep = clock;
             foreach (Encounter e in encounters)
-                if (e != null && e.enabled && e.kind == EncounterKind.TrailingFootsteps && LocationMatches(e) && Contains(e.area, position)) e.steps++;
+                if (e != null && e.enabled && (e.kind == EncounterKind.TrailingFootsteps || e.kind == EncounterKind.RunningFootsteps) &&
+                    LocationMatches(e) && InArea(e, position)) e.steps++;
         }
 
         private void PauseAudio(bool pause)
@@ -383,6 +489,9 @@ namespace DarkMutant
             return Mathf.Abs(p.x) <= half.x && Mathf.Abs(p.y) <= half.y && Mathf.Abs(p.z) <= half.z;
         }
         private static bool IsVisual(Encounter e) => e.kind == EncounterKind.Apparition || e.kind == EncounterKind.Window;
+        private static bool IsRunning(Encounter e) => e.kind == EncounterKind.RunningFootsteps || e.kind == EncounterKind.ExteriorRunningFootsteps;
+        private static bool InArea(Encounter e, Vector3 point) =>
+            (e.kind == EncounterKind.RunningFootsteps && e.area == null) || Contains(e.area, point);
         private static bool HasClip(Encounter e)
         {
             if (e.clips != null) foreach (AudioClip clip in e.clips) if (clip != null) return true;
