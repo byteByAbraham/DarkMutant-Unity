@@ -84338,6 +84338,13 @@ MonoBehaviour:
   crouchBobFrequency: 5
   bobSmoothing: 10
   minimumMotionSpeed: 0.12
+  hudMotionRoot: {fileID: 879532350}
+  stationaryCrosshair: {fileID: 1410187840}
+  hudMotionIntensity: 0.6
+  hudPixelsPerMeter: {x: 250, y: 250}
+  flashlightModel: {fileID: 403369326}
+  flashlightMotionIntensity: 0.6
+  flashlightDegreesPerMeter: {x: 25, y: 80}
   motionIntensity: 1
   suppressEffectsWhenHidden: 1
   chaseShakePosition: 0.006

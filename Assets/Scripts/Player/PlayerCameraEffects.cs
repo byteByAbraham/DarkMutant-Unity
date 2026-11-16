@@ -31,6 +31,20 @@ namespace DarkMutant
         [SerializeField, Min(1f)] private float bobSmoothing = 10f;
         [SerializeField, Min(0.01f)] private float minimumMotionSpeed = 0.12f;
 
+        [Header("HUD sincronizado con los pasos")]
+        [SerializeField] private RectTransform hudMotionRoot;
+        [Tooltip("Punto de interacción que permanece centrado. Debe ser hijo directo de Hud Motion Root.")]
+        [SerializeField] private RectTransform stationaryCrosshair;
+        [SerializeField, Range(0f, 3f)] private float hudMotionIntensity = 1f;
+        [Tooltip("Convierte el movimiento de la cámara en unidades del Canvas. Respeta el escalado del HUD.")]
+        [SerializeField] private Vector2 hudPixelsPerMeter = new Vector2(250f, 250f);
+
+        [Header("Linterna en la mano sincronizada con los pasos")]
+        [SerializeField] private Transform flashlightModel;
+        [SerializeField, Range(0f, 3f)] private float flashlightMotionIntensity = 1f;
+        [Tooltip("Inclinación vertical (X) y lateral (Y), en grados por metro de tambaleo. Se suma a la pose del modelo.")]
+        [SerializeField] private Vector2 flashlightDegreesPerMeter = new Vector2(25f, 80f);
+
         [Header("Comodidad")]
         [SerializeField, Range(0f, 1f)] private float motionIntensity = 1f;
         [SerializeField] private bool suppressEffectsWhenHidden = true;
@@ -56,6 +70,11 @@ namespace DarkMutant
         private Vector3 lastAppliedPosition;
         private Quaternion lastAppliedRotation = Quaternion.identity;
         private bool applied;
+        private RectTransform appliedHudRoot, appliedCrosshair;
+        private Transform appliedFlashlight;
+        private Vector2 lastHudOffset, lastCrosshairOffset;
+        private Vector3 lastFlashlightOffset;
+        private Quaternion lastFlashlightRotation = Quaternion.identity;
 
         private void Awake()
         {
@@ -69,6 +88,7 @@ namespace DarkMutant
             // Retira primero solo el offset que este componente aplico el frame anterior.
             // Asi se respetan los cambios de postura / giro hechos por PlayerMotor.
             RemovePreviousEffect();
+            RemoveSecondaryMotion();
 
             if (motor == null || input == null || characterController == null)
                 return;
@@ -110,6 +130,7 @@ namespace DarkMutant
             }
             float bobBlend = 1f - Mathf.Exp(-bobSmoothing * dt);
             bobOffset = Vector3.Lerp(bobOffset, targetBob, bobBlend);
+            ApplySecondaryMotion();
 
             float chaseStrength = fearChase * intensity;
             float dangerStrength = fearDanger * intensity;
@@ -149,17 +170,64 @@ namespace DarkMutant
             bobPhase = 0f;
         }
 
+        private void ApplySecondaryMotion()
+        {
+            // Un único ciclo para cámara, HUD y mano. No añadir osciladores ni búsquedas por frame.
+            if (bobOffset.sqrMagnitude < 1e-10f) return;
+            if (hudMotionRoot != null && hudMotionRoot.gameObject.activeInHierarchy && hudMotionIntensity > 0f)
+            {
+                appliedHudRoot = hudMotionRoot;
+                lastHudOffset = Vector2.Scale(new Vector2(bobOffset.x, bobOffset.y), hudPixelsPerMeter) * hudMotionIntensity;
+                hudMotionRoot.anchoredPosition += lastHudOffset;
+                if (stationaryCrosshair != null && stationaryCrosshair.parent == hudMotionRoot)
+                {
+                    appliedCrosshair = stationaryCrosshair;
+                    Vector3 worldOffset = hudMotionRoot.parent != null ?
+                        hudMotionRoot.parent.TransformVector((Vector3)lastHudOffset) : (Vector3)lastHudOffset;
+                    lastCrosshairOffset = (Vector2)hudMotionRoot.InverseTransformVector(worldOffset);
+                    stationaryCrosshair.anchoredPosition -= lastCrosshairOffset;
+                }
+            }
+            if (flashlightModel != null && flashlightModel != transform && flashlightModel.gameObject.activeInHierarchy && flashlightMotionIntensity > 0f)
+            {
+                appliedFlashlight = flashlightModel;
+                lastFlashlightOffset = bobOffset * flashlightMotionIntensity;
+                lastFlashlightRotation = Quaternion.Euler(-bobOffset.y * flashlightDegreesPerMeter.x * flashlightMotionIntensity,
+                    0f, -bobOffset.x * flashlightDegreesPerMeter.y * flashlightMotionIntensity);
+                flashlightModel.localPosition += lastFlashlightOffset;
+                // Rotar en los ejes de la cámara, respetando la orientación original de la malla.
+                flashlightModel.localRotation = lastFlashlightRotation * flashlightModel.localRotation;
+            }
+        }
+
+        private void RemoveSecondaryMotion()
+        {
+            // Conservar las referencias usadas: también restaura al cambiar referencias en el Inspector.
+            if (appliedCrosshair != null) appliedCrosshair.anchoredPosition += lastCrosshairOffset;
+            if (appliedHudRoot != null) appliedHudRoot.anchoredPosition -= lastHudOffset;
+            if (appliedFlashlight != null)
+            {
+                appliedFlashlight.localPosition -= lastFlashlightOffset;
+                appliedFlashlight.localRotation = Quaternion.Inverse(lastFlashlightRotation) * appliedFlashlight.localRotation;
+            }
+            appliedCrosshair = null;
+            appliedHudRoot = null;
+            appliedFlashlight = null;
+        }
+
         private void OnDisable()
         {
             fearDanger = 0f;
             fearChase = 0f;
             RemovePreviousEffect();
+            RemoveSecondaryMotion();
             ResetMotion();
         }
 
         private void OnDestroy()
         {
             RemovePreviousEffect();
+            RemoveSecondaryMotion();
         }
 
         private void OnValidate()
