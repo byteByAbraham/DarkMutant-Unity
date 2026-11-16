@@ -87978,7 +87978,7 @@ MonoBehaviour:
   flashlightIcon: {fileID: 21300000, guid: d67af3dd6ec9ee44f8404e878b8b7db4, type: 3}
   itemArt:
   - id: key.world.cabin01
-    sprite: {fileID: 21300000, guid: bbcc2e9a306ea54439eb822ea8bb1247, type: 3}
+    sprite: {fileID: 21300000, guid: b2d273ef2844b5e4d885ace201b27384, type: 3}
     inspectionModel: {fileID: 919132149155446097, guid: 1b99f129257fc9f4f9950a5e487d3452, type: 3}
     inspectionRotation: {x: 0, y: 0, z: 0}
   - id: key.world.cabin02
@@ -87986,7 +87986,7 @@ MonoBehaviour:
     inspectionModel: {fileID: 919132149155446097, guid: d3460a4587393e14d81c0cf640ec7b61, type: 3}
     inspectionRotation: {x: 0, y: 0, z: 0}
   - id: key.world.cabin03
-    sprite: {fileID: 21300000, guid: db9c66aa1129d2a42a0fda9f56826a5f, type: 3}
+    sprite: {fileID: 21300000, guid: b2d273ef2844b5e4d885ace201b27384, type: 3}
     inspectionModel: {fileID: 919132149155446097, guid: 1065b5cc07079da47b153f6cee025587, type: 3}
     inspectionRotation: {x: 0, y: 0, z: 0}
   - id: fuse.world.lab01
