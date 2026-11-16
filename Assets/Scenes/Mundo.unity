@@ -4483,6 +4483,7 @@ GameObject:
   m_Component:
   - component: {fileID: 121722256}
   - component: {fileID: 121722255}
+  - component: {fileID: 121722257}
   m_Layer: 29
   m_Name: CoolFill
   m_TagString: Untagged
@@ -4570,6 +4571,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1109651346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &121722257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121722254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &124147698
 GameObject:
   m_ObjectHideFlags: 0
@@ -7605,6 +7635,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 212344670}
   m_CullTransparentMesh: 1
+--- !u!114 &213513268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213513267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &216063154
 GameObject:
   m_ObjectHideFlags: 0
@@ -8871,11 +8930,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.11
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.399
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8883,7 +8942,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalRotation.x
@@ -8891,19 +8950,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 06a81079883d6a442be2462efd5591e1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -12960,7 +13019,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9861a4ba097b7bb42b864bab82837733, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9861a4ba097b7bb42b864bab82837733, type: 3}
       propertyPath: m_LocalRotation.x
@@ -12968,7 +13027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9861a4ba097b7bb42b864bab82837733, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9861a4ba097b7bb42b864bab82837733, type: 3}
       propertyPath: m_LocalRotation.z
@@ -17702,6 +17761,7 @@ GameObject:
   m_Component:
   - component: {fileID: 467450689}
   - component: {fileID: 467450688}
+  - component: {fileID: 467450690}
   m_Layer: 29
   m_Name: RimLight
   m_TagString: Untagged
@@ -17789,6 +17849,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1109651346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &467450690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467450687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &467649789
 GameObject:
   m_ObjectHideFlags: 0
@@ -18014,6 +18103,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 473944256}
   m_CullTransparentMesh: 1
+--- !u!114 &475950046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475950045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &476934957
 GameObject:
   m_ObjectHideFlags: 0
@@ -19193,7 +19311,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd79b72ecb77465428de340b86b2085c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd79b72ecb77465428de340b86b2085c, type: 3}
       propertyPath: m_LocalRotation.x
@@ -19201,7 +19319,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd79b72ecb77465428de340b86b2085c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: dd79b72ecb77465428de340b86b2085c, type: 3}
       propertyPath: m_LocalRotation.z
@@ -24398,6 +24516,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &589685097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589685096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &592042454
 GameObject:
   m_ObjectHideFlags: 0
@@ -26713,43 +26860,43 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalScale.x
-      value: 14
+      value: 22.6618
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalScale.y
-      value: 14
+      value: 22.6618
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalScale.z
-      value: 14
+      value: 22.6618
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.0077061057
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.01850025
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.014504412
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: -0.000000029802326
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.020368202
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.9997926
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.0000000037252907
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -26757,11 +26904,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 2.334
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ea74148b5db512e4fb933f0c3f202466, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -33046,19 +33193,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: -0.072492756
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.000000104308114
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.000000029802319
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.99736893
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -33070,7 +33217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -188.314
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 821a3fd9da1843549b165f2f5c016d3d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -35260,7 +35407,7 @@ MonoBehaviour:
   documentTitle: Nota junto al catre
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 180}
   documentImage: {fileID: 9198228190762985574, guid: 65a2312c408212341bf3726fc8b7c53b, type: 3}
   transcription: "Si est\xE1s leyendo esto, ya despertaste. No intentes recordar c\xF3mo llegaste aqu\xED. Busca la llave. Sal antes de que vuelva."
   saveToInventory: 1
@@ -35643,7 +35790,7 @@ MonoBehaviour:
   documentTitle: Nota junto al radio
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 0}
   documentImage: {fileID: 8948356379504867638, guid: fde90295e5dfb7a4f8d71a517accabb7, type: 3}
   transcription: 'No abras si escuchas que alguien te llama.
 
@@ -35738,7 +35885,7 @@ Transform:
   m_GameObject: {fileID: 869169246}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5141929, y: -0.4853923, z: 0.4853923, w: 0.5141929}
-  m_LocalPosition: {x: 222.26854, y: 11.923001, z: 224.71716}
+  m_LocalPosition: {x: 222.26854, y: 11.587, z: 224.71716}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36194,6 +36341,35 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1b99f129257fc9f4f9950a5e487d3452, type: 3}
   m_PrefabInstance: {fileID: 873343740}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &874316824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874316823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &875755333
 GameObject:
   m_ObjectHideFlags: 0
@@ -36972,6 +37148,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Note_World_forest_key
       objectReference: {fileID: 0}
+    - target: {fileID: 3139852615974192819, guid: 9c15b2539d1456b42a68214c9e40c821, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4257348622298377350, guid: 9c15b2539d1456b42a68214c9e40c821, type: 3}
       propertyPath: noteId
       value: note.world.cabin01
@@ -37102,7 +37282,7 @@ MonoBehaviour:
   documentTitle: "Nota en el \xE1rbol"
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 357.97916, y: 0, z: 359.98874}
   documentImage: {fileID: -2780659856851380158, guid: c8d89891cf1eef04cbfd9db63728cb8f, type: 3}
   transcription: "Hay algo extra\xF1o en este bosque. Siempre lo hubo."
   saveToInventory: 1
@@ -37433,7 +37613,7 @@ MonoBehaviour:
   documentTitle: Nota arrugada
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 180}
   documentImage: {fileID: 4768262811882609049, guid: 82e0b50acca557144a93b3c1eed5aa43, type: 3}
   transcription: "Si alguna vez encuentras a alguien conocido en medio de estos \xE1rboles,\naseg\xFArate de que realmente sea esa persona."
   saveToInventory: 1
@@ -37507,8 +37687,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2600104, y: 0.31999752, z: 0.05}
-  m_Center: {x: 0, y: 0, z: -0.0008997917}
+  m_Size: {x: 0.24844265, y: 0.29461047, z: 0.05}
+  m_Center: {x: 0.105738945, y: -0.39431182, z: 3.9300033e-15}
 --- !u!33 &895989044
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -37665,7 +37845,7 @@ Transform:
   m_GameObject: {fileID: 897809186}
   serializedVersion: 2
   m_LocalRotation: {x: 0.46390378, y: 0.53366023, z: -0.53366023, w: 0.46390378}
-  m_LocalPosition: {x: 342.79996, y: 11.908011, z: 163.20009}
+  m_LocalPosition: {x: 342.475, y: 11.225, z: 163.219}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -38561,43 +38741,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.0000016914803
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.00004082137
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.000009567462
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 0.99984455
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.017634174
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: -0.0000017285347
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.00009809618
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 2.021
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 0.011
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 115f9536446438e428767a0677063ede, type: 3}
       propertyPath: m_Name
@@ -39495,11 +39675,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db7a7f17084e8d64689958dfe12d543e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.016
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db7a7f17084e8d64689958dfe12d543e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db7a7f17084e8d64689958dfe12d543e, type: 3}
       propertyPath: m_LocalRotation.x
@@ -39507,7 +39687,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db7a7f17084e8d64689958dfe12d543e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: db7a7f17084e8d64689958dfe12d543e, type: 3}
       propertyPath: m_LocalRotation.z
@@ -40742,6 +40922,35 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -43}
   m_SizeDelta: {x: 650, y: 86}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &992736978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992736977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &996190298
 GameObject:
   m_ObjectHideFlags: 0
@@ -43757,7 +43966,7 @@ MonoBehaviour:
   documentTitle: Nota junto a la entrada
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 188.31436}
   documentImage: {fileID: -1828062273031103038, guid: c221d6b74b90b9f448cd1834e3a623fd, type: 3}
   transcription: "La energ\xEDa fue interrumpida por seguridad.\nNecesitar\xE1s activar ambos generadores.\nAunque no estoy seguro de querer ver qu\xE9 ocurrir\xE1 cuando vuelva la luz."
   saveToInventory: 1
@@ -46852,15 +47061,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a9f1a5f148d1374cb126815cd3e896a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a9f1a5f148d1374cb126815cd3e896a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a9f1a5f148d1374cb126815cd3e896a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a9f1a5f148d1374cb126815cd3e896a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -50058,7 +50267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b72ba1f0c91dec8498536e8953113e16, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.069
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b72ba1f0c91dec8498536e8953113e16, type: 3}
       propertyPath: m_LocalPosition.y
@@ -50066,7 +50275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b72ba1f0c91dec8498536e8953113e16, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.059
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b72ba1f0c91dec8498536e8953113e16, type: 3}
       propertyPath: m_LocalRotation.w
@@ -70668,6 +70877,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1650335912}
   - component: {fileID: 1650335911}
+  - component: {fileID: 1650335913}
   m_Layer: 29
   m_Name: SoftKey
   m_TagString: Untagged
@@ -70755,6 +70965,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1109651346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1650335913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650335910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1651848020
 GameObject:
   m_ObjectHideFlags: 0
@@ -74025,6 +74264,35 @@ Transform:
   - {fileID: 1176950503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1755138064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755138063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1756445195
 GameObject:
   m_ObjectHideFlags: 0
@@ -78849,7 +79117,7 @@ Transform:
   m_GameObject: {fileID: 1877160611}
   serializedVersion: 2
   m_LocalRotation: {x: 0.028587993, y: 0.81865305, z: 0.020017529, w: 0.57322705}
-  m_LocalPosition: {x: 227.93617, y: 12.18, z: 223.55885}
+  m_LocalPosition: {x: 227.993, y: 12.061, z: 223.711}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -79189,7 +79457,7 @@ MonoBehaviour:
   documentTitle: Nota en la celda
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 0}
   documentImage: {fileID: -558415528136202089, guid: 83713f430a9b47e4f847541b2d13c756, type: 3}
   transcription: "No te preocupes por haber llegado tarde.\nEl procedimiento empez\xF3 antes de que salieras a buscarlo."
   saveToInventory: 1
@@ -81007,7 +81275,7 @@ MonoBehaviour:
   documentTitle: Nota junto a la cuna
   inspectionModel: {fileID: 0}
   inspectionDescription: 
-  inspectionRotation: {x: 0, y: 180, z: 0}
+  inspectionRotation: {x: 0, y: 0, z: 0}
   documentImage: {fileID: 21300000, guid: 153c9fc1285507247a36190af092fc91, type: 3}
   transcription: "\xBFCu\xE1nto tiempo ha pasado desde la \xFAltima vez que viste a tu hijo?\n\n\xBFEst\xE1s seguro de que todav\xEDa puedes reconocerlo?"
   saveToInventory: 1
@@ -86982,8 +87250,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.22000961, y: 0.32001206, z: 0.05}
-  m_Center: {x: 0, y: 0, z: -0.0018000603}
+  m_Size: {x: 0.27691537, y: 0.40808156, z: 0.05}
+  m_Center: {x: -0.000039443345, y: 0.0034386814, z: -0.0018000603}
 --- !u!33 &2111192653
 MeshFilter:
   m_ObjectHideFlags: 0

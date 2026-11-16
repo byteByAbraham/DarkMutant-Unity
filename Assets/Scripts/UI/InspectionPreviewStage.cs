@@ -97,9 +97,28 @@ namespace DarkMutant
                 else if (s.x < Mathf.Max(s.y, s.z) * .15f) modelPivot.localRotation = Quaternion.Euler(0, 90, 0);
             }
             modelPivot.localRotation *= Quaternion.Euler(rotation);
+            // Recenter after orientation and fit both dimensions of the actual preview viewport.
+            bounds = meshes[0].bounds;
+            foreach (Renderer r in meshes) bounds.Encapsulate(r.bounds);
+            visual.transform.position += modelPivot.position - bounds.center;
             initialRotation = modelPivot.localRotation;
             foreach (Transform t in visual.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = previewCamera.gameObject.layer;
-            distance = framingPadding * .5f / Mathf.Tan(previewCamera.fieldOfView * .5f * Mathf.Deg2Rad);
+            float verticalTangent = Mathf.Tan(previewCamera.fieldOfView * .5f * Mathf.Deg2Rad);
+            float horizontalTangent = verticalTangent * Mathf.Max(.01f, previewCamera.aspect);
+            Quaternion cameraSpace = Quaternion.Inverse(transform.rotation);
+            distance = .1f;
+            foreach (Renderer r in meshes)
+            {
+                Bounds b = r.bounds;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    Vector3 point = b.center + Vector3.Scale(b.extents, new Vector3(
+                        (corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1));
+                    Vector3 p = cameraSpace * (point - modelPivot.position);
+                    distance = Mathf.Max(distance, framingPadding * Mathf.Max(
+                        Mathf.Abs(p.x) / horizontalTangent, Mathf.Abs(p.y) / verticalTangent) - p.z, .02f - p.z);
+                }
+            }
             zoom = 1;
             cameraHeight = 0;
             PositionCamera();
@@ -150,7 +169,7 @@ namespace DarkMutant
             previewCamera.transform.position = modelPivot.position - transform.forward * distance * zoom + transform.up * cameraHeight;
             previewCamera.transform.rotation = transform.rotation;
             previewCamera.nearClipPlane = .01f;
-            previewCamera.farClipPlane = 10f;
+            previewCamera.farClipPlane = Mathf.Max(10f, distance * maximumZoom + 2f);
         }
         public void Release(Object requester) { if (owner == requester) Clear(); }
         private void Clear()
