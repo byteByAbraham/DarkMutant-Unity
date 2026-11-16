@@ -24,7 +24,11 @@ namespace DarkMutant
         [SerializeField] private AudioClip turnOffClip;
         [SerializeField, Range(0f, 1f)] private float toggleVolume = 0.85f;
 
-        public const float DetectionRange = 8f;
+        [Header("Detección de la criatura")]
+        [Tooltip("Distancia máxima en metros a la que la criatura detecta el haz de la linterna. No modifica el alcance visual de la luz.")]
+        [SerializeField, Min(0f)] private float detectionRange = 8f;
+
+        public float DetectionRange => Mathf.Max(0f, detectionRange);
 
         private BatteryModel battery;
         private PlayerHiding hiding;

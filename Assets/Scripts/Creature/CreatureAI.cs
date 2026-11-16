@@ -252,7 +252,7 @@ namespace DarkMutant
             Vector3 direction = target - beam.position;
             float distance = direction.magnitude;
 
-            if (distance > Flashlight.DetectionRange || distance <= 0.01f)
+            if (distance > flashlight.DetectionRange || distance <= 0.01f)
                 return false;
 
             if (Vector3.Angle(beam.forward, direction) > flashlight.BeamAngle * 0.5f)

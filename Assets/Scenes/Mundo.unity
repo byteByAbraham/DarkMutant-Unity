@@ -20311,8 +20311,8 @@ Light:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 20
   m_Range: 24
-  m_SpotAngle: 45
-  m_InnerSpotAngle: 20
+  m_SpotAngle: 54
+  m_InnerSpotAngle: 14
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -22388,7 +22388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DarkMutant.Flashlight
   beam: {fileID: 523788834}
-  ambientFallback: {fileID: 0}
+  ambientFallback: {fileID: 1766378946}
   modelFill: {fileID: 1757641522}
   drainPercentPerSecond: 0.3
   respawnMinimumPercent: 30
@@ -22396,6 +22396,7 @@ MonoBehaviour:
   turnOnClip: {fileID: 8300000, guid: 46578dae9dea3d24abe925510919c002, type: 3}
   turnOffClip: {fileID: 8300000, guid: c30a666a6aa26f04ca6251a49b6559fd, type: 3}
   toggleVolume: 0.85
+  detectionRange: 12
 --- !u!114 &555342190
 MonoBehaviour:
   m_ObjectHideFlags: 0
