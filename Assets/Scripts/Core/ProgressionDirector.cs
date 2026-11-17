@@ -25,7 +25,9 @@ namespace DarkMutant
             if (string.IsNullOrWhiteSpace(id)) return false;
             switch (kind)
             {
-                case ProgressRequirementKind.Key: return GameProgress.HasKey(id);
+                case ProgressRequirementKind.Key:
+                    // La recogida sigue completada aunque el fusible ya se haya instalado.
+                    return GameProgress.HasKey(id) || GameProgress.HasFlag(GameProgress.PickupFlag(id));
                 case ProgressRequirementKind.Note: return GameProgress.HasFlag(GameProgress.NoteReadFlag(id)) || GameProgress.HasNote(id);
                 case ProgressRequirementKind.Flag: return GameProgress.HasFlag(id);
                 case ProgressRequirementKind.DoorUnlocked:

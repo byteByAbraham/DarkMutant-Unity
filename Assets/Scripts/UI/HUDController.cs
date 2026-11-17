@@ -56,6 +56,13 @@ namespace DarkMutant
             }
         }
 
+        private void OnValidate()
+        {
+            crosshairStateKnown = false;
+            if (crosshair != null)
+                crosshair.color = Application.isPlaying && lastCrosshairInteractable ? interactDot : neutralDot;
+        }
+
         private void OnGameStateChanged(GameState state)
         {
             isPlayingState = state == GameState.Playing;

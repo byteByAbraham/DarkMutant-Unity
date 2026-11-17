@@ -11,6 +11,14 @@ namespace DarkMutant
         [SerializeField] private Image border;
         [SerializeField] private Image fill;
         [SerializeField] private TMP_Text label;
+        [SerializeField] private Image selectedIndicator;
+        [Header("Colores")]
+        [SerializeField] private Color selectedBorderColor = new Color(.45f, .85f, 1, 1);
+        [SerializeField] private Color idleBorderColor = new Color(.23f, .38f, .51f, 1);
+        [SerializeField] private Color selectedFillColor = new Color(.02f, .30f, .62f, .95f);
+        [SerializeField] private Color idleFillColor = new Color(.008f, .05f, .075f, .9f);
+        [SerializeField] private Color selectedTextColor = Color.white;
+        [SerializeField] private Color idleTextColor = new Color(.66f, .76f, .84f, 1);
 
         public void Configure(Image borderImage, Image fillImage, TMP_Text text)
         {
@@ -21,9 +29,10 @@ namespace DarkMutant
 
         public void SetSelected(bool selected)
         {
-            if (border != null) border.color = selected ? new Color(0.45f, 0.85f, 1f, 1f) : new Color(0.23f, 0.38f, 0.51f, 1f);
-            if (fill != null) fill.color = selected ? new Color(0.02f, 0.30f, 0.62f, 0.95f) : new Color(0.008f, 0.05f, 0.075f, 0.9f);
-            if (label != null) label.color = selected ? Color.white : new Color(0.66f, 0.76f, 0.84f, 1f);
+            if (border != null) border.color = selected ? selectedBorderColor : idleBorderColor;
+            if (fill != null) fill.color = selected ? selectedFillColor : idleFillColor;
+            if (label != null) label.color = selected ? selectedTextColor : idleTextColor;
+            if (selectedIndicator != null) selectedIndicator.enabled = selected;
         }
     }
 }

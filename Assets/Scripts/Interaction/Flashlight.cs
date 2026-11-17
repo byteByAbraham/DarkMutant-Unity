@@ -9,7 +9,8 @@ namespace DarkMutant
         [Header("Lights")]
         [SerializeField] private Light beam;
         [SerializeField] private Light ambientFallback;
-        [Tooltip("Luz_Mano: relleno del modelo, aislado del escenario por Rendering Layers.")]
+        [Header("Iluminación del modelo en la mano")]
+        [Tooltip("Luz_Mano: se enciende junto con la linterna. Ajusta intensidad, color y alcance en su componente Light, y posición en su Transform. Sus Rendering Layers aíslan la luz del escenario.")]
         [SerializeField] private Light modelFill;
 
         [Header("Batery")]
@@ -24,7 +25,11 @@ namespace DarkMutant
         [SerializeField] private AudioClip turnOffClip;
         [SerializeField, Range(0f, 1f)] private float toggleVolume = 0.85f;
 
-        public const float DetectionRange = 8f;
+        [Header("Detección de la criatura")]
+        [Tooltip("Distancia máxima en metros a la que la criatura detecta el haz de la linterna. No modifica el alcance visual de la luz.")]
+        [SerializeField, Min(0f)] private float detectionRange = 8f;
+
+        public float DetectionRange => Mathf.Max(0f, detectionRange);
 
         private BatteryModel battery;
         private PlayerHiding hiding;
@@ -164,8 +169,9 @@ namespace DarkMutant
         private void ApplyLights()
         {
             bool hidden = hiding != null && hiding.IsHidden;
-            if (modelFill != null) modelFill.enabled = isActiveAndEnabled && !hidden;
-            if (beam != null) beam.enabled = isActiveAndEnabled && isOn && !hidden;
+            bool lightEnabled = isActiveAndEnabled && isOn && !hidden;
+            if (modelFill != null) modelFill.enabled = lightEnabled;
+            if (beam != null) beam.enabled = lightEnabled;
 
             if (ambientFallback != null)
             {

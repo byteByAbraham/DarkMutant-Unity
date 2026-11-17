@@ -9,7 +9,7 @@ namespace DarkMutant
 
         public const float DefaultMaster = 1f;
         public const float DefaultAmbient = 0.8f;
-        public const float DefaultVoices = 1f;
+        public const float DefaultMusic = DefaultAmbient;
 
         public const float MinSensitivity = 0.2f;
         public const float MaxSensitivity = 2f;
@@ -21,7 +21,7 @@ namespace DarkMutant
 
         private static float master = DefaultMaster;
         private static float ambient = DefaultAmbient;
-        private static float voices = DefaultVoices;
+        private static float music = DefaultMusic;
         private static float sensitivity = 1f;
         private static bool invertY;
         private static bool subtitles = true;
@@ -36,7 +36,7 @@ namespace DarkMutant
         // ---------- Audio ----------
         public static float MasterVolume { get => master; set { master = Mathf.Clamp01(value); Commit(); } }
         public static float AmbientVolume { get => ambient; set { ambient = Mathf.Clamp01(value); Commit(); } }
-        public static float VoicesVolume { get => voices; set { voices = Mathf.Clamp01(value); Commit(); } }
+        public static float MusicVolume { get => music; set { music = Mathf.Clamp01(value); Commit(); } }
 
         // ---------- Controles (solo sensibilidad e inversión del eje) ----------
         public static float SensitivityMultiplier
@@ -88,7 +88,7 @@ namespace DarkMutant
         {
             master = DefaultMaster;
             ambient = DefaultAmbient;
-            voices = DefaultVoices;
+            music = DefaultMusic;
             sensitivity = 1f;
             invertY = false;
             subtitles = true;
@@ -104,7 +104,7 @@ namespace DarkMutant
         {
             PlayerPrefs.SetFloat(Prefix + "master", master);
             PlayerPrefs.SetFloat(Prefix + "ambient", ambient);
-            PlayerPrefs.SetFloat(Prefix + "voices", voices);
+            PlayerPrefs.SetFloat(Prefix + "music", music);
             PlayerPrefs.SetFloat(Prefix + "sensitivity", sensitivity);
             PlayerPrefs.SetInt(Prefix + "invertY", invertY ? 1 : 0);
             PlayerPrefs.SetInt(Prefix + "subtitles", subtitles ? 1 : 0);
@@ -120,7 +120,7 @@ namespace DarkMutant
         {
             master = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "master", DefaultMaster));
             ambient = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "ambient", DefaultAmbient));
-            voices = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "voices", DefaultVoices));
+            music = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "music", ambient));
             sensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "sensitivity", 1f), MinSensitivity, MaxSensitivity);
             invertY = PlayerPrefs.GetInt(Prefix + "invertY", 0) == 1;
             subtitles = PlayerPrefs.GetInt(Prefix + "subtitles", 1) == 1;

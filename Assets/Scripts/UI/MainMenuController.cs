@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.Video;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -40,13 +39,10 @@ namespace DarkMutant
         [SerializeField] private ConfirmCanvas confirm;
 
         [Header("Video introductorio - nueva partida")]
-        [Tooltip("Arrastra aquí el .mp4 importado como VideoClip. Si queda vacío, inicia directamente el juego.")]
-        [SerializeField] private VideoClip introVideo;
-        [SerializeField, Range(0f, 1f)] private float introVolume = 1f;
-        [SerializeField, Min(3f)] private float introPrepareTimeout = 15f;
+        [Tooltip("Overlay guardado en la jerarquia. El clip, el audio y el encuadre se editan en ese objeto.")]
+        [SerializeField] private IntroVideoPlayer introPlayer;
 
         private Action backCreditsHandler;
-        private IntroVideoPlayer activeIntro;
 
         private void Awake()
         {
@@ -60,6 +56,7 @@ namespace DarkMutant
             if (closeCreditsButton != null) closeCreditsButton.onClick.AddListener(CloseCredits);
 
             if (creditsPanel != null) creditsPanel.SetActive(false);
+            if (introPlayer != null) introPlayer.CancelWithoutStarting();
         }
 
         private void Start()
@@ -90,6 +87,7 @@ namespace DarkMutant
 
         private void Update()
         {
+            if (introPlayer != null && introPlayer.IsPlaying) return;
             bool backPressed = false;
 #if ENABLE_INPUT_SYSTEM
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
@@ -199,7 +197,7 @@ namespace DarkMutant
 
         public void NewGame()
         {
-            if (activeIntro != null) return;
+            if (introPlayer != null && introPlayer.IsPlaying) return;
 
             if (SaveSystem.Exists && confirm != null)
             {
@@ -217,7 +215,7 @@ namespace DarkMutant
         private void StartNewGameInternal()
         {
             // Evita pulsaciones dobles mientras la introducción está en curso.
-            if (activeIntro != null) return;
+            if (introPlayer != null && introPlayer.IsPlaying) return;
 
             // Comprueba la escena antes del video. No se elimina la partida guardada
             // hasta que finalice u omita la introducción.
@@ -227,7 +225,13 @@ namespace DarkMutant
                 return;
             }
 
-            if (introVideo == null)
+            if (introPlayer == null)
+            {
+                SetStatus("Asigna IntroVideoOverlay en el MainMenuController.");
+                return;
+            }
+
+            if (!introPlayer.HasClip)
             {
                 Debug.LogWarning("[DarkMutant] No hay Intro Video asignado. Iniciando partida directamente.", this);
                 StartGameAfterIntro();
@@ -235,12 +239,12 @@ namespace DarkMutant
             }
 
             SetStatus(string.Empty);
-            activeIntro = IntroVideoPlayer.Play(introVideo, introVolume, introPrepareTimeout, StartGameAfterIntro, newGameButton);
+            if (!introPlayer.TryPlay(StartGameAfterIntro, newGameButton != null ? newGameButton.gameObject : null))
+                SetStatus("Revisa las referencias de IntroVideoOverlay en el Inspector.");
         }
 
         private void StartGameAfterIntro()
         {
-            activeIntro = null;
             if (!GameFlow.StartNewGame(out string error))
             {
                 SetStatus(string.IsNullOrWhiteSpace(error) ? "No se pudo iniciar una partida nueva." : error);
@@ -310,6 +314,7 @@ namespace DarkMutant
         private void OnDisable()
         {
             BackStackUI.Remove(backCreditsHandler);
+            if (introPlayer != null && introPlayer.IsPlaying) introPlayer.CancelWithoutStarting();
         }
     }
 }

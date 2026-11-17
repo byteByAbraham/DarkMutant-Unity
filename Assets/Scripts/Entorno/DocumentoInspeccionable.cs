@@ -8,6 +8,11 @@ namespace DarkMutant
         [Header("Documento")]
         [SerializeField] private string documentId = "note.world.cabin01";
         [SerializeField] private string documentTitle = "Nota";
+        [Header("Vista de examen")]
+        [Tooltip("Opcional. Vacío: utiliza las mallas de este documento en la escena.")]
+        [SerializeField] private GameObject inspectionModel;
+        [TextArea] [SerializeField] private string inspectionDescription;
+        [SerializeField] private Vector3 inspectionRotation = new Vector3(0, 180, 0);
         [Tooltip("Imagen que se ve al inspeccionar (Texture Type: Sprite).")]
         [SerializeField] private Sprite documentImage;
         [Tooltip("Texto que aparece en el inventario de notas.")]
@@ -28,8 +33,10 @@ namespace DarkMutant
         {
             if (player == null) return;
 
-            bool shown = documentImage != null && ImageInspectionUI.Show(documentImage, documentTitle);
-            if (!shown) GameEvents.ShowReader(documentTitle, transcription);
+            var content = new InspectionContent { title = documentTitle, description = inspectionDescription,
+                documentText = transcription, image = documentImage,
+                model = inspectionModel != null ? inspectionModel : gameObject, rotation = inspectionRotation };
+            if (documentImage == null || !ImageInspectionUI.Show(content)) GameEvents.ShowReader(content);
 
             if (!string.IsNullOrWhiteSpace(documentId))
             {

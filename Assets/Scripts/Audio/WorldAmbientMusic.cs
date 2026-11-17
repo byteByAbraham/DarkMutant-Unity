@@ -108,7 +108,7 @@ namespace DarkMutant
             float seconds = shouldPlay ? fadeInSeconds : fadeOutSeconds;
             float target = shouldPlay ? 1f : 0f;
             fade = seconds <= 0f ? target : Mathf.MoveTowards(fade, target, Time.unscaledDeltaTime / seconds);
-            musicSource.volume = fade * musicVolume * chaseLevel * GameSettings.AmbientVolume;
+            musicSource.volume = fade * musicVolume * chaseLevel * GameSettings.MusicVolume;
 
             if (!shouldPlay && fade <= 0f && musicSource.isPlaying)
                 musicSource.Stop();
