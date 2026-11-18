@@ -17,12 +17,23 @@ namespace DarkMutant
         [Tooltip("Escala inicial de la salpicadura (se reduce a 1 al aparecer).")]
         [SerializeField, Min(1f)] private float golpe = 1.25f;
 
+        private static float forzadoHasta = -1f;
+
+        // El proyecto entra a Play sin recargar el dominio: los estáticos sobreviven entre partidas
+        // y Time.unscaledTime vuelve a 0, así que hay que reiniciar el valor al empezar.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reiniciar() => forzadoHasta = -1f;
+
+        /// Muestra la sangre durante unos segundos aunque no sea una captura (sustos que no matan).
+        public static void Mostrar(float segundos) => forzadoHasta = Mathf.Max(forzadoHasta, Time.unscaledTime + segundos);
+
         private CanvasGroup grupo;
         private bool mostrando;
         private float tiempoMostrado;
 
         private void Awake()
         {
+            forzadoHasta = -1f; // cada carga de escena empieza sin sangre
             grupo = GetComponent<CanvasGroup>();
             grupo.alpha = 0f;
             grupo.interactable = false;
@@ -32,8 +43,9 @@ namespace DarkMutant
         private void Update()
         {
             if (criatura == null) criatura = FindAnyObjectByType<CreatureAI>();
-            bool atrapado = criatura != null && criatura.State == CreatureState.Captured
-                && GameStateManager.Instance != null && GameStateManager.Instance.State == GameState.Playing;
+            bool atrapado = (criatura != null && criatura.State == CreatureState.Captured
+                && GameStateManager.Instance != null && GameStateManager.Instance.State == GameState.Playing)
+                || Time.unscaledTime < forzadoHasta;
 
             if (atrapado && !mostrando) { mostrando = true; tiempoMostrado = 0f; }
             if (!atrapado) mostrando = false;

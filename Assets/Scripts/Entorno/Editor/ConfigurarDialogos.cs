@@ -246,7 +246,19 @@ namespace DarkMutant.EntornoEditor
                 foreach (string d in System.IO.Directory.GetDirectories(dir, "*DoNotShip*")) System.IO.Directory.Delete(d, true);
                 string zip = "Builds/DarkMutant_Windows.zip";
                 if (System.IO.File.Exists(zip)) System.IO.File.Delete(zip);
-                System.IO.Compression.ZipFile.CreateFromDirectory(dir, zip);
+                // Rutas con "/" dentro del ZIP: con "\\" (lo que genera Mono en Windows) itch.io no lo descomprime bien
+                string raiz = System.IO.Path.GetFullPath(dir);
+                using (var fs = new System.IO.FileStream(zip, System.IO.FileMode.Create))
+                using (var za = new System.IO.Compression.ZipArchive(fs, System.IO.Compression.ZipArchiveMode.Create))
+                {
+                    foreach (string f in System.IO.Directory.GetFiles(raiz, "*", System.IO.SearchOption.AllDirectories))
+                    {
+                        string entrada = f.Substring(raiz.Length).TrimStart('\\', '/').Replace('\\', '/');
+                        var e = za.CreateEntry(entrada, System.IO.Compression.CompressionLevel.Optimal);
+                        using (var dst = e.Open())
+                        using (var src = System.IO.File.OpenRead(f)) src.CopyTo(dst);
+                    }
+                }
                 sb.AppendLine("ZIP para itch.io: " + System.IO.Path.GetFullPath(zip) + " (" + (new System.IO.FileInfo(zip).Length / (1024f * 1024f)).ToString("F0") + " MB)");
             }
             Debug.Log(sb.ToString());
