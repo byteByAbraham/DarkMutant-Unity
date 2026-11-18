@@ -42,6 +42,10 @@ namespace DarkMutant
         [Tooltip("Overlay guardado en la jerarquia. El clip, el audio y el encuadre se editan en ese objeto.")]
         [SerializeField] private IntroVideoPlayer introPlayer;
 
+        [Header("Introducción tipo cómic - nueva partida")]
+        [Tooltip("Si está asignado, se muestra el cómic (páginas con clic) en lugar del video.")]
+        [SerializeField] private IntroComic introComic;
+
         private Action backCreditsHandler;
 
         private void Awake()
@@ -57,6 +61,7 @@ namespace DarkMutant
 
             if (creditsPanel != null) creditsPanel.SetActive(false);
             if (introPlayer != null) introPlayer.CancelWithoutStarting();
+            if (introComic != null) introComic.CancelWithoutStarting();
         }
 
         private void Start()
@@ -198,6 +203,7 @@ namespace DarkMutant
         public void NewGame()
         {
             if (introPlayer != null && introPlayer.IsPlaying) return;
+            if (introComic != null && introComic.IsPlaying) return;
 
             if (SaveSystem.Exists && confirm != null)
             {
@@ -216,6 +222,7 @@ namespace DarkMutant
         {
             // Evita pulsaciones dobles mientras la introducción está en curso.
             if (introPlayer != null && introPlayer.IsPlaying) return;
+            if (introComic != null && introComic.IsPlaying) return;
 
             // Comprueba la escena antes del video. No se elimina la partida guardada
             // hasta que finalice u omita la introducción.
@@ -223,6 +230,13 @@ namespace DarkMutant
             {
                 SetStatus("Añade la escena '" + GameFlow.GameScene + "' a Build Profiles > Scene List.");
                 return;
+            }
+
+            // Cómic de introducción (páginas con clic y opción de omitir)
+            if (introComic != null && introComic.HasPages)
+            {
+                SetStatus(string.Empty);
+                if (introComic.TryPlay(StartGameAfterIntro, newGameButton != null ? newGameButton.gameObject : null)) return;
             }
 
             if (introPlayer == null)

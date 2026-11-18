@@ -1016,7 +1016,7 @@ namespace DarkMutant.EntornoEditor
             ot.text = "Continuar";
 
             TMP_Text ind = Texto("Indicacion", bloque.transform, fuenteTexto, 15, new Color(0.72f, 0.78f, 0.82f, 0.85f), TextAlignmentOptions.Center);
-            ind.text = "[Espacio / E] continuar     [1-9] elegir respuesta     [Esc] salir";
+            ind.text = "Clic o [E] para continuar     [Esc] salir";
 
             // Sonido de letras
             AudioSource src = raiz.AddComponent<AudioSource>();

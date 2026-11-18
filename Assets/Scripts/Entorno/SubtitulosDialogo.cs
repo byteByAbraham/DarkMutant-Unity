@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +11,7 @@ namespace DarkMutant
     /// - El texto aparece letra por letra con un pequeño sonido.
     /// - Espacio, E o clic: termina de escribir la línea; si ya terminó y solo hay "Continuar", avanza.
     /// - Teclas 1-9: eligen la respuesta con ese número.
+    /// - La respuesta elegida se escribe como subtítulo de Vadrik antes de seguir la conversación.
     /// No modifica DialogueCanvas: solo observa el texto que muestra.
     [DisallowMultipleComponent]
     public sealed class SubtitulosDialogo : MonoBehaviour
@@ -21,6 +24,16 @@ namespace DarkMutant
         [SerializeField, Min(5f)] private float letrasPorSegundo = 42f;
         [SerializeField, Min(1)] private int sonidoCadaLetras = 2;
         [SerializeField, Range(0f, 1f)] private float volumen = 0.35f;
+
+        [Header("Respuesta elegida como subtítulo")]
+        [SerializeField] private TMP_Text hablante;
+        [SerializeField] private string nombreJugador = "VADRIK";
+        [Tooltip("Segundos que se queda la respuesta escrita antes de continuar (clic o E la adelanta).")]
+        [SerializeField, Min(0f)] private float esperaRespuesta = 1.1f;
+
+        private readonly HashSet<Button> envueltos = new HashSet<Button>();
+        private bool eco;
+        private bool adelantarEco;
 
         private CanvasGroup grupoRespuestas;
         private string ultimoTexto;
@@ -41,7 +54,9 @@ namespace DarkMutant
             if (fuenteAudio != null) { fuenteAudio.ignoreListenerPause = true; fuenteAudio.playOnAwake = false; }
         }
 
-        private void OnEnable() { ultimoTexto = null; }
+        private void OnEnable() { ultimoTexto = null; eco = false; adelantarEco = false; }
+
+        private void OnDisable() { StopAllCoroutines(); eco = false; }
 
         private void Update()
         {
@@ -93,6 +108,7 @@ namespace DarkMutant
 
         private void MostrarRespuestas(bool mostrar)
         {
+            if (eco) mostrar = false;
             if (grupoRespuestas != null)
             {
                 grupoRespuestas.alpha = mostrar ? 1f : 0f;
@@ -118,7 +134,46 @@ namespace DarkMutant
                 if (l == null) continue;
                 string prefijo = n + ".  ";
                 if (!l.text.StartsWith(prefijo)) l.text = prefijo + l.text;
+                Envolver(t.GetComponent<Button>(), l, prefijo);
             }
+        }
+
+        // Cambia el clic de la respuesta: primero se escribe como línea de Vadrik y después
+        // se ejecuta la acción original del DialogueCanvas (que avanza o cierra la conversación).
+        private void Envolver(Button b, TMP_Text etiqueta, string prefijo)
+        {
+            if (b == null || !envueltos.Add(b)) return;
+            envueltos.RemoveWhere(x => x == null); // botones de nodos anteriores ya destruidos
+            Button.ButtonClickedEvent original = b.onClick;
+            b.onClick = new Button.ButtonClickedEvent();
+            b.onClick.AddListener(() =>
+            {
+                if (eco) return;
+                string texto = etiqueta != null ? etiqueta.text : "";
+                if (texto.StartsWith(prefijo)) texto = texto.Substring(prefijo.Length);
+                texto = texto.Trim();
+                if (string.IsNullOrEmpty(texto) || texto.ToLowerInvariant().StartsWith("continuar") || texto.ToLowerInvariant().StartsWith("cerrar"))
+                {
+                    original.Invoke();
+                    return;
+                }
+                StartCoroutine(Eco(texto, original));
+            });
+        }
+
+        private IEnumerator Eco(string texto, Button.ButtonClickedEvent original)
+        {
+            eco = true;
+            adelantarEco = false;
+            MostrarRespuestas(false);
+            if (hablante != null) hablante.text = nombreJugador;
+            cuerpo.text = "<i>" + texto + "</i>";
+            yield return null;                          // Update detecta el texto nuevo y empieza a escribirlo
+            while (escribiendo) yield return null;
+            float fin = Time.unscaledTime + esperaRespuesta;
+            while (Time.unscaledTime < fin && !adelantarEco) yield return null;
+            eco = false;
+            original.Invoke();
         }
 
         private void Teclado()
@@ -126,6 +181,13 @@ namespace DarkMutant
             if (Time.unscaledTime < bloqueo) return;
             Keyboard k = Keyboard.current;
             Mouse m = Mouse.current;
+            if (eco)
+            {
+                bool pulso = (k != null && (k.spaceKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
+                             || (m != null && m.leftButton.wasPressedThisFrame);
+                if (pulso) { if (escribiendo) Terminar(); else adelantarEco = true; }
+                return;
+            }
             bool saltar = (k != null && (k.spaceKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
                           || (m != null && m.leftButton.wasPressedThisFrame);
             if (escribiendo)
